@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Communication &amp; Computer Network Notes - By Aakash Sen 📓</title>
+
+    <!-- Google Fonts: Kalam (Handwritten Hindi/English) & Cascadia Code (Technical Labels/Diagrams) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Cascadia+Code:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==================== GLOBAL RESET & BODY ==================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            font-family: 'Kalam', cursive;
+            color: #0000a0; /* Blue gel pen ink */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px 14px;
+            font-size: 1.2rem;
+            line-height: 1.65;
+        }
+
+        /* ==================== NOTEBOOK PAGE (CLEAN WHITE PAPER + COLOR ACCENT) ==================== */
+        .notebook-page {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 920px;
+            margin-bottom: 36px;
+            padding: 44px 48px;
+            position: relative;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+            border-radius: 12px;
+            border-top: 7px solid #2563eb;
+            overflow-wrap: break-word;
+        }
+
+        /* Page Accent Themes */
+        .notebook-page.theme-blue    { border-top-color: #2563eb; }
+        .notebook-page.theme-teal    { border-top-color: #0d9488; }
+        .notebook-page.theme-amber   { border-top-color: #d97706; }
+        .notebook-page.theme-emerald { border-top-color: #059669; }
+        .notebook-page.theme-rose    { border-top-color: #e11d48; }
+        .notebook-page.theme-purple  { border-top-color: #7c3aed; }
+
+        /* Title Banner */
+        .title-banner {
+            background: linear-gradient(135deg, #0f766e 0%, #2563eb 55%, #4f46e5 100%);
+            color: #ffffff;
+            padding: 22px 26px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 26px;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+        }
+
+        .title-banner h1 {
+            color: #ffffff;
+            margin: 0 0 6px 0;
+            font-size: 2.25rem;
+            line-height: 1.22;
+        }
+
+        .title-banner p {
+            color: #e0f2fe;
+            margin: 0;
+            font-size: 1.08rem;
+        }
+
+        /* ==================== TYPOGRAPHY & HANDWRITTEN ANNOTATIONS ==================== */
+        h1, h2, h3 {
+            color: #d32f2f; /* Red marker */
+            font-weight: 700;
+            margin-top: 26px;
+            margin-bottom: 11px;
+            line-height: 1.28;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            border-bottom: 2.5px dashed #d32f2f;
+            display: inline-block;
+            padding-bottom: 2px;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            color: #b91c1c;
+            margin-top: 18px;
+        }
+
+        p, ul, ol {
+            margin-bottom: 14px;
+        }
+
+        ul, ol {
+            padding-left: 28px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        /* Realistic Yellow Highlighter */
+        .highlight {
+            background: linear-gradient(104deg, rgba(254, 240, 138, 0) 0.9%, rgba(254, 240, 138, 1) 2.5%, rgba(254, 240, 138, 0.7) 5.8%, rgba(254, 240, 138, 0.95) 93%, rgba(254, 240, 138, 0) 96%);
+            border-radius: 4px;
+            padding: 0 5px;
+            color: #111827;
+            font-weight: 700;
+        }
+
+        /* Hand-drawn Red Circle */
+        .rough-circle {
+            border: 2px solid #d32f2f;
+            border-radius: 50% 42% 52% 48% / 58% 48% 42% 52%;
+            padding: 1px 9px;
+            display: inline-block;
+            color: #b91c1c;
+            font-weight: 700;
+        }
+
+        /* Red Underline */
+        .underline-red {
+            text-decoration: underline;
+            text-decoration-color: #d32f2f;
+            text-decoration-thickness: 2.2px;
+            text-underline-offset: 4px;
+        }
+
+        /* Technical Keyword Pill */
+        .tech-pill {
+            display: inline-block;
+            font-family: 'Cascadia Code', Consolas, monospace;
+            font-size: 0.85rem;
+            background: #eff6ff;
+            color: #1e40af;
+            border: 1px solid #bfdbfe;
+            padding: 1px 7px;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+
+        /* ==================== SHORT & CORNERED STICKY MARGIN NOTES ==================== */
+        .margin-note {
+            float: right;
+            clear: right;
+            width: 192px;
+            padding: 11px 13px;
+            margin: 4px -14px 14px 20px;
+            background-color: #fef08a;
+            box-shadow: 3px 5px 12px rgba(0, 0, 0, 0.16);
+            font-size: 0.93rem;
+            line-height: 1.38;
+            color: #1f2937;
+            transform: rotate(-2deg);
+            border-radius: 6px;
+            z-index: 10;
+            position: relative;
+            transition: transform 0.25s ease;
+        }
+
+        .margin-note:hover {
+            transform: rotate(0deg) scale(1.04);
+            z-index: 40;
+        }
+
+        .margin-note.pink  { background-color: #fbcfe8; transform: rotate(2deg); }
+        .margin-note.green { background-color: #bbf7d0; transform: rotate(-1.5deg); }
+        .margin-note.blue  { background-color: #bae6fd; transform: rotate(1.5deg); }
+
+        .note-title {
+            font-weight: 700;
+            color: #b91c1c;
+            margin-bottom: 4px;
+            border-bottom: 1.5px solid rgba(185, 28, 28, 0.45);
+            font-size: 0.96rem;
+        }
+
+        /* ==================== SVG DIAGRAM CONTAINERS ==================== */
+        .diagram-box {
+            margin: 20px 0;
+            padding: 16px;
+            background: #f8fafc;
+            border: 2px dashed #93c5fd;
+            border-radius: 12px;
+            text-align: center;
+            overflow-x: auto;
+            clear: both;
+        }
+
+        .diagram-caption {
+            font-family: 'Cascadia Code', Consolas, monospace;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #1e3a8a;
+            margin-bottom: 12px;
+            background: #e0e7ff;
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 20px;
+        }
+
+        .diagram-box svg {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* ==================== COLORFUL CARDS & GRIDS ==================== */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 13px;
+            margin: 16px 0 20px 0;
+            clear: both;
+        }
+
+        .info-card {
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-left: 5px solid #2563eb;
+            border-radius: 8px;
+            padding: 12px 14px;
+            line-height: 1.45;
+            font-size: 1.04rem;
+        }
+
+        .info-card.c2 { border-left-color: #0d9488; }
+        .info-card.c3 { border-left-color: #d97706; }
+        .info-card.c4 { border-left-color: #7c3aed; }
+        .info-card.c5 { border-left-color: #e11d48; }
+        .info-card.c6 { border-left-color: #059669; }
+        .info-card.c7 { border-left-color: #0284c7; }
+
+        .info-card strong {
+            color: #0f172a;
+            display: block;
+            margin-bottom: 3px;
+            font-size: 1.12rem;
+        }
+
+        /* ==================== TABLES ==================== */
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            margin: 16px 0 20px 0;
+            clear: both;
+        }
+
+        .notes-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #ffffff;
+            border: 2px solid #1e40af;
+            font-size: 1.03rem;
+            line-height: 1.45;
+        }
+
+        .notes-table th {
+            background: linear-gradient(90deg, #1e3a8a, #2563eb);
+            color: #ffffff;
+            padding: 9px 11px;
+            text-align: left;
+            border: 1px solid #1e40af;
+            font-weight: 700;
+        }
+
+        .notes-table td {
+            border: 1px solid #93c5fd;
+            padding: 8px 11px;
+            vertical-align: top;
+            color: #0f172a;
+        }
+
+        .notes-table tr:nth-child(even) td {
+            background-color: #f8fafc;
+        }
+
+        /* Formula / Highlighted Key Box */
+        .formula-box {
+            background: #fffbeb;
+            border: 2px dashed #f59e0b;
+            border-radius: 10px;
+            padding: 13px 16px;
+            margin: 16px 0;
+            font-family: 'Cascadia Code', Consolas, monospace;
+            font-size: 0.88rem;
+            color: #78350f;
+            line-height: 1.65;
+            clear: both;
+        }
+
+        /* Device Card Styling */
+        .device-badge {
+            display: inline-block;
+            font-family: 'Cascadia Code', Consolas, monospace;
+            font-size: 0.78rem;
+            background: #1e293b;
+            color: #fef08a;
+            padding: 1px 8px;
+            border-radius: 12px;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
+        /* Sequential Section Divider (For Topologies & Network Devices) */
+        .topic-section {
+            padding-bottom: 14px;
+            margin-bottom: 18px;
+            border-bottom: 1.5px dashed #cbd5e1;
+            clear: both;
+        }
+
+        .topic-section:last-of-type {
+            border-bottom: none;
+            margin-bottom: 6px;
+        }
+
+        .pros-cons-inline {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 10px;
+            font-size: 1.02rem;
+            line-height: 1.45;
+        }
+
+        .pc-pro {
+            background: #f0fdf4;
+            border: 1.5px solid #86efac;
+            border-radius: 8px;
+            padding: 9px 12px;
+            color: #14532d;
+        }
+
+        .pc-con {
+            background: #fef2f2;
+            border: 1.5px solid #fca5a5;
+            border-radius: 8px;
+            padding: 9px 12px;
+            color: #991b1b;
+        }
+
+        /* ==================== PAGE FOOTER ==================== */
+        .page-footer {
+            text-align: right;
+            margin-top: 34px;
+            font-size: 1rem;
+            color: #475569;
+            font-style: italic;
+            border-top: 1.5px dashed #cbd5e1;
+            padding-top: 10px;
+            clear: both;
+        }
+
+        /* ==================== RESPONSIVE DESIGN ==================== */
+        @media (max-width: 850px) {
+            .notebook-page { padding: 28px 20px; }
+            .margin-note {
+                float: none;
+                width: 100%;
+                margin: 14px 0;
+                transform: rotate(0deg);
+            }
+            .title-banner h1 { font-size: 1.75rem; }
+            h2 { font-size: 1.48rem; }
+            .pros-cons-inline { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 520px) {
+            body { padding: 12px 8px; font-size: 1.06rem; }
+            .notebook-page { padding: 20px 14px; }
+            .notes-table { font-size: 0.92rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== PAGE 1: INTRO, COMPONENTS & DATA REPRESENTATION ==================== -->
+    <div class="notebook-page theme-blue">
+        <div class="title-banner">
+            <h1>🌐 Data Communication &amp; Computer Networks</h1>
+            <p>Fundamentals, Transmission Modes, Topologies, Media, Network Types, Devices &amp; Applications</p>
+        </div>
+
+        <div class="margin-note pink">
+            <div class="note-title">📌 Exam Tip!</div>
+            Data Communication की <b>4 Characteristics</b> याद रखो: <br><b>D - A - T - J</b> (Delivery, Accuracy, Timeliness, Jitter)।
+        </div>
+
+        <h2>1. Introduction to Data Communication</h2>
+        <p><span class="highlight">Data Communication</span> का अर्थ है किसी <b>Transmission Medium</b> (जैसे तार/केबल या वायरलेस हवा) की मदद से दो या दो से अधिक उपकरणों (Devices) के बीच डिजिटल या एनालॉग डेटा का आदान-प्रदान करना।</p>
+        <p>किसी डेटा कम्युनिकेशन सिस्टम की प्रभावशीलता (Effectiveness) <b>4 मुख्य गुणों</b> पर निर्भर करती है:</p>
+        <ul>
+            <li><b>1. Delivery (सही गंतव्य):</b> डेटा केवल उसी सही डिवाइस या यूज़र तक पहुंचना चाहिए जिसके लिए वह भेजा गया है।</li>
+            <li><b>2. Accuracy (सटीकता):</b> डेटा बिना किसी बदलाव या त्रुटि (Corruption) के बिल्कुल वैसा ही पहुंचना चाहिए जैसा भेजा गया था।</li>
+            <li><b>3. Timeliness (समयबद्धता):</b> डेटा सही समय पर पहुंचना चाहिए। लेट पहुंचा डेटा (खासकर Live Audio/Video में) बेकार हो जाता है।</li>
+            <li><b>4. Jitter (जिटर):</b> डेटा पैकेट्स के पहुंचने के समय में होने वाला असमान अंतर (Variation in arrival time)। कम Jitter मतलब स्मूद वीडियो कॉल!</li>
+        </ul>
+
+        <h2>2. Components of Data Communication (5 मुख्य घटक)</h2>
+        <p>एक पूर्ण डेटा कम्युनिकेशन सिस्टम के <span class="rough-circle">5 अनिवार्य घटक</span> होते हैं:</p>
+
+        <!-- SVG Diagram 1.1: Five Components of Data Communication -->
+        <div class="diagram-box">
+            <div class="diagram-caption">📐 Fig 1.1: Five Components of Data Communication System</div>
+            <svg viewBox="0 0 740 185" width="705" xmlns="http://www.w3.org/2000/svg" font-family="'Cascadia Code', sans-serif">
+                <defs>
+                    <marker id="dc-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+                    </marker>
+                </defs>
+
+                <!-- Protocol Box Top Left -->
+                <rect x="35" y="12" width="165" height="44" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+                <text x="117" y="30" text-anchor="middle" fill="#92400e" font-size="11.5" font-weight="bold">5. Protocol (Rules)</text>
+                <text x="117" y="46" text-anchor="middle" fill="#78350f" font-size="10">Rule 1, Rule 2...</text>
+                <line x1="117" y1="56" x2="117" y2="82" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4,3"/>
+
+                <!-- Protocol Box Top Right -->
+                <rect x="540" y="12" width="165" height="44" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+                <text x="622" y="30" text-anchor="middle" fill="#92400e" font-size="11.5" font-weight="bold">5. Protocol (Rules)</text>
+                <text x="622" y="46" text-anchor="middle" fill="#78350f" font-size="10">Rule 1, Rule 2...</text>
+                <line x1="622" y1="56" x2="622" y2="82" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4,3"/>
+
+                <!-- Sender -->
+                <rect x="35" y="84" width="165" height="68" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2"/>
+                <text x="117" y="112" text-anchor="middle" fill="#1e3a8a" font-size="13.5" font-weight="bold">💻 1. SENDER</text>
+                <text x="117" y="133" text-anchor="middle" fill="#1e40af" font-size="10.5">(Source / Transmitter)</text>
+
+                <!-- Receiver -->
+                <rect x="540" y="84" width="165" height="68" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"/>
+                <text x="622" y="112" text-anchor="middle" fill="#14532d" font-size="13.5" font-weight="bold">🖥️ 2. RECEIVER</text>
+                <text x="622" y="133" text-anchor="middle" fill="#166534" font-size="10.5">(Destination)</text>
+
+                <!-- Message Badge above medium -->
+                <rect x="290" y="64" width="160" height="32" rx="16" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8"/>
+                <text x="370" y="85" text-anchor="middle" fill="#9f1239" font-size="12" font-weight="bold">✉️ 3. MESSAGE (Data)</text>
+
+                <!-- Transmission Medium Arrow -->
+                <line x1="204" y1="118" x2="532" y2="118" stroke="#2563eb" stroke-width="4" marker-end="url(#dc-arrow)"/>
+                <rect x="255" y="130" width="230" height="34" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+                <text x="370" y="151" text-anchor="middle" fill="#5b21b6" font-size="11.5" font-weight="bold">⚡ 4. TRANSMISSION MEDIUM</text>
+            </svg>
+        </div>
+
+        <ol>
+            <li><b>Message (संदेश):</b> वह जानकारी (Text, Numbers, Photo, Audio, Video) जिसे एक जगह से दूसरी जगह भेजा जा रहा है।</li>
+            <li><b>Sender (प्रेषक):</b> वह डिवाइस जो डेटा मैसेज भेजता है (जैसे Computer, Mobile, Camera, Workstation)।</li>
+            <li><b>Receiver (प्राप्तकर्ता):</b> वह डिवाइस जो भेजे गए डेटा को प्राप्त करता है (जैसे Server, Printer, Mobile, TV)।</li>
+            <li><b>Transmission Medium (माध्यम):</b> वह भौतिक रास्ता जिससे मैसेज गुजरता है (जैसे Twisted Pair, Fiber Optic, Radio Waves)।</li>
+            <li><b>Protocol (नियमों का समूह):</b> संचार को नियंत्रित करने वाले नियम (Rules &amp; Agreements)। बिना प्रोटोकॉल के दो डिवाइस जुड़े तो हो सकते हैं, पर एक-दूसरे की भाषा नहीं समझ सकते (उदा: <span class="tech-pill">TCP/IP</span>, <span class="tech-pill">HTTP</span>)।</li>
+        </ol>
+
+        <h2>3. Data Representation (डेटा का निरूपण)</h2>
+        <p>कंप्यूटर नेटवर्क में सूचना (Information) कई अलग-अलग रूपों में मौजूद होती है, जिन्हें अंततः <span class="underline-red">Binary Bits (0 और 1)</span> के रूप में दर्शाया जाता है:</p>
+
+        <div class="card-grid">
+            <div class="info-card">
+                <strong>📝 1. Text (टेक्स्ट)</strong>
+                अक्षरों को Bit Patterns में बदला जाता है। इसके लिए <b>ASCII</b> (7/8-bit) और <b>Unicode</b> (32-bit, सभी भाषाओं व इमोजी के लिए) कोडिंग सिस्टम उपयोग होते हैं।
+            </div>
+            <div class="info-card c2">
+                <strong>🔢 2. Numbers (संख्याएँ)</strong>
+                संख्याओं को ASCII के बजाय सीधे <b>Binary Number System</b> (Base-2) में बदला जाता है ताकि गणितीय गणना (Calculations) तेज़ हो सके।
+            </div>
+            <div class="info-card c3">
+                <strong>🖼️ 3. Images (चित्र)</strong>
+                तस्वीर छोटे-छोटे बिंदुओं यानी <b>Pixels (Picture Elements)</b> के मैट्रिक्स से बनती है। रंगों को <b>RGB</b> (Red, Green, Blue) या Grayscale बिट्स में सेव करते हैं।
+            </div>
+            <div class="info-card c4">
+                <strong>🎵 4. Audio (ध्वनि)</strong>
+                ध्वनि एक सतत (Continuous/Analog) तरंग है। इसे माइक्रोफ़ोन द्वारा विद्युत सिग्नल और फिर डिजिटल बिट्स (MP3, WAV) में बदला जाता है।
+            </div>
+            <div class="info-card c5">
+                <strong>🎬 5. Video (वीडियो)</strong>
+                तेज़ी से चलने वाली तस्वीरों (Frames per second) और ऑडियो का संयोजन। यह लगातार सिग्नल या फ्रेम्स की श्रृंखला (MP4, MKV) के रूप में होता है।
+            </div>
+        </div>
+
+        <div class="page-footer">निर्माता: Aakash Sen ✨ (पेज 1)</div>
+    </div>
+
+    <!-- ==================== PAGE 2: TRANSMISSION MODES & NETWORK CRITERIA ==================== -->
+    <div class="notebook-page theme-teal">
+        <h2>4. Transmission Modes (डेटा प्रवाह की दिशा)</h2>
+
+        <div class="margin-note green">
+            <div class="note-title">🛣️ Road Analogy</div>
+            <b>Simplex</b> = One-Way Road<br>
+            <b>Half-Duplex</b> = पतला पुल (एक बार में एक गाड़ी)<br>
+            <b>Full-Duplex</b> = Two-Way Highway!
+        </div>
+
+        <p><span class="highlight">Transmission Mode</span> (जिसे Communication Mode भी कहते हैं) यह तय करता है कि दो जुड़े हुए उपकरणों के बीच डेटा किस दिशा में बहेगा। इसके 3 मुख्य प्रकार हैं:</p>
+
+        <!-- SVG Diagram 2.1: Transmission Modes -->
+        <div class="diagram-box">
+            <div class="diagram-caption">📐 Fig 2.1: Three Modes of Data Transmission (Simplex, Half-Duplex, Full-Duplex)</div>
+            <svg viewBox="0 0 740 240" width="705" xmlns="http://www.w3.org/2000/svg" font-family="'Cascadia Code', sans-serif">
+                <defs>
+                    <marker id="tm-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+                    </marker>
+                    <marker id="tm-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+                    </marker>
+                    <marker id="tm-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+                    </marker>
+                </defs>
+
+                <!-- Row 1: Simplex -->
+                <rect x="20" y="14" width="130" height="50" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+                <text x="85" y="36" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="bold">Keyboard / CPU</text>
+                <text x="85" y="53" text-anchor="middle" fill="#1e40af" font-size="10">(Only Sender)</text>
+
+                <line x1="155" y1="39" x2="575" y2="39" stroke="#2563eb" stroke-width="3" marker-end="url(#tm-blue)"/>
+                <rect x="275" y="21" width="185" height="24" rx="12" fill="#eff6ff" stroke="#2563eb"/>
+                <text x="367" y="37" text-anchor="middle" fill="#1d4ed8" font-size="11.5" font-weight="bold">1. SIMPLEX (One-Way)</text>
+
+                <rect x="585" y="14" width="135" height="50" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+                <text x="652" y="36" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="bold">Monitor / TV</text>
+                <text x="652" y="53" text-anchor="middle" fill="#1e40af" font-size="10">(Only Receiver)</text>
+
+                <!-- Row 2: Half-Duplex -->
+                <rect x="20" y="94" width="130" height="50" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                <text x="85" y="116" text-anchor="middle" fill="#92400e" font-size="12" font-weight="bold">Walkie-Talkie A</text>
+                <text x="85" y="133" text-anchor="middle" fill="#78350f" font-size="10">(Send at Time T1)</text>
+
+                <line x1="155" y1="109" x2="575" y2="109" stroke="#d97706" stroke-width="2.5" marker-end="url(#tm-amber)"/>
+                <line x1="580" y1="131" x2="160" y2="131" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#tm-amber)"/>
+                <rect x="242" y="106" width="250" height="26" rx="12" fill="#fffbeb" stroke="#d97706"/>
+                <text x="367" y="123" text-anchor="middle" fill="#b45309" font-size="11" font-weight="bold">2. HALF-DUPLEX (One at a Time)</text>
+
+                <rect x="585" y="94" width="135" height="50" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                <text x="652" y="116" text-anchor="middle" fill="#92400e" font-size="12" font-weight="bold">Walkie-Talkie B</text>
+                <text x="652" y="133" text-anchor="middle" fill="#78350f" font-size="10">(Send at Time T2)</text>
+
+                <!-- Row 3: Full-Duplex -->
+                <rect x="20" y="174" width="130" height="50" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+                <text x="85" y="196" text-anchor="middle" fill="#14532d" font-size="12" font-weight="bold">Telephone A</text>
+                <text x="85" y="213" text-anchor="middle" fill="#166534" font-size="10">(Send &amp; Recv)</text>
+
+                <line x1="155" y1="189" x2="575" y2="189" stroke="#16a34a" stroke-width="3" marker-end="url(#tm-green)"/>
+                <line x1="580" y1="211" x2="160" y2="211" stroke="#16a34a" stroke-width="3" marker-end="url(#tm-green)"/>
+                <rect x="242" y="186" width="250" height="26" rx="12" fill="#f0fdf4" stroke="#16a34a"/>
+                <text x="367" y="203" text-anchor="middle" fill="#15803d" font-size="11" font-weight="bold">3. FULL-DUPLEX (Simultaneous)</text>
+
+                <rect x="585" y="174" width="135" height="50" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+                <text x="652" y="196" text-anchor="middle" fill="#14532d" font-size="12" font-weight="bold">Telephone B</text>
+                <text x="652" y="213" text-anchor="middle" fill="#166534" font-size="10">(Send &amp; Recv)</text>
+            </svg>
+        </div>
+
+        <div class="table-wrap">
+            <table class="notes-table">
+                <tr>
+                    <th width="18%">Mode</th>
+                    <th width="25%">Direction (दिशा)</th>
+                    <th width="34%">कार्यप्रणाली (Working)</th>
+                    <th width="23%">Examples (उदाहरण)</th>
+                </tr>
+                <tr>
+                    <td><b>1. Simplex</b></td>
+                    <td>Unidirectional (केवल एक दिशा)</td>
+                    <td>एक डिवाइस सिर्फ भेज सकता है और दूसरा सिर्फ प्राप्त कर सकता है। चैनल की पूरी क्षमता एक ही दिशा में उपयोग होती है।</td>
+                    <td>Keyboard to CPU, Monitor, TV &amp; Radio Broadcast</td>
+                </tr>
+                <tr>
+                    <td><b>2. Half-Duplex</b></td>
+                    <td>Bidirectional (एक समय में एक)</td>
+                    <td>दोनों डिवाइस डेटा भेज व प्राप्त कर सकते हैं, लेकिन <b>एक साथ नहीं</b>। जब एक बोल रहा हो तो दूसरे को रुकना पड़ता है।</td>
+                    <td>Walkie-Talkie, Police Wireless Radio, CB Radio</td>
+                </tr>
+                <tr>
+                    <td><b>3. Full-Duplex</b></td>
+                    <td>Bidirectional (एक साथ दोनों ओर)</td>
+                    <td>दोनों डिवाइस एक ही समय पर डेटा भेज भी सकते हैं और प्राप्त भी कर सकते हैं। सबसे तेज़ और आधुनिक तरीका।</td>
+                    <td>Mobile/Telephone Call, WhatsApp Call, Modern Ethernet</td>
+                </tr>
+            </table>
+        </div>
+
+        <h2>5. Computer Network &amp; Network Criteria</h2>
+        <p><span class="highlight">Computer Network</span> आपस में जुड़े हुए उपकरणों (Nodes जैसे Computer, Printer, Server) का एक समूह है जो संचार लिंक (Communication Links) के ज़रिए डेटा और संसाधन (Resources) साझा करते हैं।</p>
+        <p>एक अच्छे और प्रभावी कंप्यूटर नेटवर्क को परखने के लिए <span class="rough-circle">3 मुख्य मानदंड (Network Criteria)</span> होते हैं:</p>
+
+        <div class="card-grid">
+            <div class="info-card">
+                <strong>⚡ 1. Performance (प्रदर्शन)</strong>
+                इसे मुख्य रूप से <b>Transit Time</b> (मैसेज को एक डिवाइस से दूसरे तक जाने का समय) और <b>Response Time</b> (रिक्वेस्ट और जवाब के बीच का समय) से मापा जाता है। यह यूज़र्स की संख्या, माध्यम के प्रकार, हार्डवेयर और सॉफ्टवेयर की क्षमता पर निर्भर करता है। इसके दो प्रमुख पैमाने हैं: <b>Throughput</b> (ज़्यादा होना चाहिए) और <b>Delay</b> (कम होना चाहिए)।
+            </div>
+            <div class="info-card c2">
+                <strong>🛡️ 2. Reliability (विश्वसनीयता)</strong>
+                नेटवर्क कितना भरोसेमंद है? इसे इन बातों से मापा जाता है: (a) डेटा डिलीवरी की सटीकता, (b) <b>Frequency of Failure</b> (नेटवर्क कितनी बार फेल होता है), (c) <b>Recovery Time</b> (खराबी आने पर कितनी जल्दी ठीक होता है), और (d) प्राकृतिक आपदा में मजबूती।
+            </div>
+            <div class="info-card c5">
+                <strong>🔐 3. Security (सुरक्षा)</strong>
+                नेटवर्क के डेटा को <b>अनधिकृत पहुँच (Unauthorized Access)</b>, चोरी, वायरस और नुकसान से बचाना। इसमें Encryption, Firewalls, Authentication और डेटा रिकवरी की नीतियां (Backup Policies) शामिल होती हैं।
+            </div>
+        </div>
+
+        <div class="page-footer">निर्माता: Aakash Sen ✨ (पेज 2)</div>
+    </div>
+
+    <!-- ==================== PAGE 3: TRANSMISSION MEDIA (GUIDED & UNGUIDED) ==================== -->
+    <div class="notebook-page theme-emerald">
+        <h2>6. Transmission Media (संचार माध्यम)</h2>
+        <p><span class="highlight">Transmission Media</span> वह भौतिक मार्ग (Physical Path) है जो Sender से Receiver तक सिग्नल को ले जाता है। यह OSI मॉडल की <b>Physical Layer</b> के नीचे स्थित होता है। इसे दो मुख्य श्रेणियों में बांटा गया है: <span class="rough-circle">Guided (Wired)</span> और <span class="rough-circle">Unguided (Wireless)</span>।</p>
+
+        <!-- SVG Diagram 3.1: Transmission Media Classification Tree -->
+        <div class="diagram-box">
+            <div class="diagram-caption">📐 Fig 3.1: Classification of Transmission Media (Guided vs Unguided)</div>
+            <svg viewBox="0 0 740 205" width="705" xmlns="http://www.w3.org/2000/svg" font-family="'Cascadia Code', sans-serif">
+                <!-- Root -->
+                <rect x="245" y="10" width="250" height="36" rx="8" fill="#1e293b"/>
+                <text x="370" y="33" text-anchor="middle" fill="#fef08a" font-size="13" font-weight="bold">TRANSMISSION MEDIA</text>
+
+                <!-- Main Branches -->
+                <path d="M 370 46 L 370 64 L 185 64 L 185 80" fill="none" stroke="#059669" stroke-width="2.2"/>
+                <path d="M 370 46 L 370 64 L 555 64 L 555 80" fill="none" stroke="#7c3aed" stroke-width="2.2"/>
+
+                <!-- Guided Branch -->
+                <rect x="65" y="80" width="240" height="34" rx="8" fill="#dcfce7" stroke="#059669" stroke-width="2"/>
+                <text x="185" y="101" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">🔌 Guided Media (Wired)</text>
+
+                <path d="M 185 114 L 185 130 L 65 130 L 65 148" fill="none" stroke="#059669" stroke-width="1.8"/>
+                <path d="M 185 114 L 185 148" fill="none" stroke="#059669" stroke-width="1.8"/>
+                <path d="M 185 114 L 185 130 L 305 130 L 305 148" fill="none" stroke="#059669" stroke-width="1.8"/>
+
+                <rect x="12" y="148" width="106" height="44" rx="6" fill="#ffffff" stroke="#10b981" stroke-width="1.8"/>
+                <text x="65" y="167" text-anchor="middle" fill="#064e3b" font-size="10.5" font-weight="bold">Twisted Pair</text>
+                <text x="65" y="183" text-anchor="middle" fill="#047857" font-size="9.5">(UTP &amp; STP)</text>
+
+                <rect x="132" y="148" width="106" height="44" rx="6" fill="#ffffff" stroke="#10b981" stroke-width="1.8"/>
+                <text x="185" y="167" text-anchor="middle" fill="#064e3b" font-size="10.5" font-weight="bold">Coaxial</text>
+                <text x="185" y="183" text-anchor="middle" fill="#047857" font-size="9.5">(TV / Cable)</text>
+
+                <rect x="252" y="148" width="106" height="44" rx="6" fill="#ffffff" stroke="#10b981" stroke-width="1.8"/>
+                <text x="305" y="167" text-anchor="middle" fill="#064e3b" font-size="10.5" font-weight="bold">Fiber Optic</text>
+                <text x="305" y="183" text-anchor="middle" fill="#047857" font-size="9.5">(Light Pulse)</text>
+
+                <!-- Unguided Branch -->
+                <rect x="435" y="80" width="240" height="34" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+                <text x="555" y="101" text-anchor="middle" fill="#5b21b6" font-size="12" font-weight="bold">📡 Unguided Media (Wireless)</text>
+
+                <path d="M 555 114 L 555 130 L 435 130 L 435 148" fill="none" stroke="#7c3aed" stroke-width="1.8"/>
+                <path d="M 555 114 L 555 148" fill="none" stroke="#7c3aed" stroke-width="1.8"/>
+                <path d="M 555 114 L 555 130 L 675 130 L 675 148" fill="none" stroke="#7c3aed" stroke-width="1.8"/>
+
+                <rect x="382" y="148" width="106" height="44" rx="6" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.8"/>
+                <text x="435" y="167" text-anchor="middle" fill="#4c1d95" font-size="10.5" font-weight="bold">Radio Waves</text>
+                <text x="435" y="183" text-anchor="middle" fill="#6d28d9" font-size="9.5">(Omnidirectional)</text>
+
+                <rect x="502" y="148" width="106" height="44" rx="6" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.8"/>
+                <text x="555" y="167" text-anchor="middle" fill="#4c1d95" font-size="10.5" font-weight="bold">Microwaves</text>
+                <text x="555" y="183" text-anchor="middle" fill="#6d28d9" font-size="9.5">(Line-of-Sight)</text>
+
+                <rect x="622" y="148" width="106" height="44" rx="6" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.8"/>
+                <text x="675" y="167" text-anchor="middle" fill="#4c1d95" font-size="10.5" font-weight="bold">Infrared</text>
+                <text x="675" y="183" text-anchor="middle" fill="#6d28d9" font-size="9.5">(Short Range)</text>
+            </svg>
+        </div>
+
+        <h3>A. Guided Media (Wired / Bounded Media)</h3>
+        <p>इसमें सिग्नल एक ठोस भौतिक केबल के अंदर सीमित होकर चलता है। इसके 3 प्रमुख प्रकार हैं:</p>
+
+        <div class="margin-note pink">
+            <div class="note-title">💡 Why Twist?</div>
+            Twisted Pair में दोनों कॉपर तारों को आपस में मरोड़ा (Twist) इसलिए जाता है ताकि बाहरी <b>Electromagnetic Interference (EMI / Noise)</b> कम हो सके!
+        </div>
+
+        <ol>
+            <li><b>Twisted-Pair Cable:</b> इसमें दो इंसुलेटेड कॉपर के तार आपस में लिपटे होते हैं।
+                <ul>
+                    <li><b>UTP (Unshielded Twisted Pair):</b> सस्ता, लचीला और LAN/Telephone (RJ-45 कनेक्टर) में सबसे ज़्यादा इस्तेमाल।</li>
+                    <li><b>STP (Shielded Twisted Pair):</b> इसमें एक अतिरिक्त मेटल फॉयल कवर होता है जो Noise को और बेहतर रोकता है, लेकिन यह महँगा व भारी है।</li>
+                </ul>
+            </li>
+            <li><b>Coaxial Cable:</b> इसमें बीच में एक मोटा कॉपर तार (Core), उसके ऊपर इंसुलेशन, फिर मेटल जाली (Outer Shield) और सबसे बाहर प्लास्टिक जैकेट होता है। यह Twisted Pair से ज़्यादा तेज़ व सुरक्षित है। <b>उपयोग:</b> Cable TV, Broadband और पुराने Bus Ethernet।</li>
+            <li><b>Optical Fiber Cable:</b> यह कांच (Glass) या प्लास्टिक के बहुत बारीक रेशे से बनी होती है। इसमें डेटा बिजली के बजाय <span class="underline-red">प्रकाश की तरंगों (Light Pulses)</span> के रूप में <b>Total Internal Reflection</b> सिद्धांत पर चलता है। इसके 3 हिस्से होते हैं: <b>Core</b> (अंदर का कांच), <b>Cladding</b> (प्रकाश को अंदर परावर्तित करने वाली परत) और <b>Jacket</b>। यह सबसे तेज़, लंबी दूरी और EMI-मुक्त माध्यम है।</li>
+        </ol>
+
+        <h3>B. Unguided Media (Wireless / Unbounded Media)</h3>
+        <p>इसमें किसी भौतिक तार की आवश्यकता नहीं होती; सिग्नल <b>Electromagnetic Waves</b> के रूप में हवा/अंतरिक्ष में एंटीना की मदद से भेजे जाते हैं:</p>
+        <ol>
+            <li><b>Radio Waves (3 kHz – 1 GHz):</b> ये <b>Omnidirectional</b> (सभी दिशाओं में फैलने वाली) होती हैं और दीवारों को पार कर सकती हैं। <b>उपयोग:</b> FM/AM Radio, Wi-Fi, Bluetooth, Cordless Phone।</li>
+            <li><b>Microwaves (1 GHz – 300 GHz):</b> ये <b>Unidirectional (Line-of-Sight)</b> होती हैं, यानी भेजने और प्राप्त करने वाले एंटीना एकदम आमने-सामने होने चाहिए। ये दीवारों को पार नहीं कर पातीं। <b>उपयोग:</b> Mobile Towers, Satellite Communication।</li>
+            <li><b>Infrared Waves (300 GHz – 400 THz):</b> बहुत कम दूरी (Short Range) के लिए उपयोग होती हैं और दीवार को पार नहीं कर सकतीं—इसलिए एक कमरे का सिग्नल दूसरे कमरे में दखल नहीं देता। <b>उपयोग:</b> TV/AC Remote, Wireless Mouse/Keyboard।</li>
+        </ol>
+
+        <div class="table-wrap">
+            <table class="notes-table">
+                <tr>
+                    <th>Media Type</th>
+                    <th>Speed / Bandwidth</th>
+                    <th>Cost</th>
+                    <th>Noise Immunity</th>
+                    <th>Common Use</th>
+                </tr>
+                <tr>
+                    <td><b>Twisted Pair</b></td>
+                    <td>Low to High (10 Mbps – 10 Gbps)</td>
+                    <td>सबसे सस्ता</td>
+                    <td>कम (Low)</td>
+                    <td>Office LAN, Telephone</td>
+                </tr>
+                <tr>
+                    <td><b>Coaxial Cable</b></td>
+                    <td>Medium to High</td>
+                    <td>मध्यम</td>
+                    <td>अच्छी (Good)</td>
+                    <td>Cable TV, Broadband</td>
+                </tr>
+                <tr>
+                    <td><b>Fiber Optic</b></td>
+                    <td>अत्यधिक तेज़ (Tbps तक)</td>
+                    <td>महँगा (High)</td>
+                    <td>100% EMI-Free</td>
+                    <td>Internet Backbone, Jio/Airtel Fiber</td>
+                </tr>
+                <tr>
+                    <td><b>Wireless (RF/MW)</b></td>
+                    <td>Medium to High (5G/Wi-Fi 6)</td>
+                    <td>मध्यम</td>
+                    <td>मौसम/दीवार से प्रभावित</td>
+                    <td>Mobile, Wi-Fi, Satellites</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="page-footer">निर्माता: Aakash Sen ✨ (पेज 3)</div>
+    </div>
+
+    <!-- ==================== PAGE 4: PAN, LAN, MAN, WAN & TYPES OF NETWORKS ==================== -->
+    <div class="notebook-page theme-rose">
+        <h2>7. Network Categories: PAN, LAN, MAN &amp; WAN</h2>
+        <p>भौगोलिक क्षेत्रफल (Geographical Area) और दूरी के आधार पर कंप्यूटर नेटवर्क को 4 मुख्य श्रेणियों में बांटा जाता है:</p>
+
+        <!-- SVG Diagram 4.1: Geographic Scale PAN -> LAN -> MAN -> WAN -->
+        <div class="diagram-box">
+            <div class="diagram-caption">📐 Fig 4.1: Geographical Coverage Comparison (PAN &lt; LAN &lt; MAN &lt; WAN)</div>
+            <svg viewBox="0 0 740 165" width="705" xmlns="http://www.w3.org/2000/svg" font-family="'Cascadia Code', sans-serif">
+                <!-- WAN Outer -->
+                <rect x="18" y="10" width="704" height="145" rx="18" fill="#fff1f2" stroke="#e11d48" stroke-width="2.2"/>
+                <text x="580" y="34" text-anchor="middle" fill="#9f1239" font-size="13" font-weight="bold">🌍 WAN (Countries / World)</text>
+                <text x="580" y="54" text-anchor="middle" fill="#be123c" font-size="10.5">Range: &gt; 100 km (Internet)</text>
+
+                <!-- MAN -->
+                <rect x="34" y="28" width="445" height="114" rx="15" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
+                <text x="385" y="54" text-anchor="middle" fill="#92400e" font-size="12.5" font-weight="bold">🏙️ MAN (City)</text>
+                <text x="385" y="72" text-anchor="middle" fill="#b45309" font-size="10">Range: 5 - 50 km</text>
+
+                <!-- LAN -->
+                <rect x="50" y="48" width="275" height="82" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"/>
+                <text x="245" y="76" text-anchor="middle" fill="#14532d" font-size="12" font-weight="bold">🏢 LAN (Building)</text>
+                <text x="245" y="94" text-anchor="middle" fill="#15803d" font-size="10">Range: up to 1 km</text>
+
+                <!-- PAN -->
+                <rect x="66" y="68" width="122" height="50" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2"/>
+                <text x="127" y="90" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="bold">📱 PAN</text>
+                <text x="127" y="106" text-anchor="middle" fill="#1e40af" font-size="9.5">~10 meters</text>
+            </svg>
+        </div>
+
+        <div class="table-wrap">
+            <table class="notes-table">
+                <tr>
+                    <th width="14%">Type</th>
+                    <th width="22%">Full Form &amp; Range</th>
+                    <th width="34%">विवरण (Explanation)</th>
+                    <th width="15%">Speed &amp; Owner</th>
+                    <th width="15%">Examples</th>
+                </tr>
+                <tr>
+                    <td><b>PAN</b></td>
+                    <td><b>Personal Area Network</b><br>(1 – 10 मीटर)</td>
+                    <td>एक अकेले व्यक्ति के आसपास के निजी उपकरणों को जोड़ने वाला सबसे छोटा नेटवर्क।</td>
+                    <td>कम से मध्यम<br>(Private)</td>
+                    <td>Bluetooth Earbuds, Smartwatch, Hotspot</td>
+                </tr>
+                <tr>
+                    <td><b>LAN</b></td>
+                    <td><b>Local Area Network</b><br>(10m – 1 km)</td>
+                    <td>एक घर, ऑफिस, स्कूल लैब या एक बिल्डिंग के कंप्यूटरों को तेज़ी से जोड़ने वाला नेटवर्क।</td>
+                    <td>बहुत तेज़ (100 Mbps – 10 Gbps)<br>(Private)</td>
+                    <td>College Lab, Home Wi-Fi, Office Ethernet</td>
+                </tr>
+                <tr>
+                    <td><b>MAN</b></td>
+                    <td><b>Metropolitan Area Network</b><br>(5 – 50 km)</td>
+                    <td>पूरे एक शहर या कई कैंपस की अलग-अलग LAN को आपस में जोड़ता है।</td>
+                    <td>मध्यम से उच्च<br>(Private/Public)</td>
+                    <td>City Cable TV, Bank City Branches</td>
+                </tr>
+                <tr>
+                    <td><b>WAN</b></td>
+                    <td><b>Wide Area Network</b><br>(देश / पूरी दुनिया)</td>
+                    <td>लाखों LAN और MAN को सैटेलाइट, फाइबर और टेलीकॉम लाइनों द्वारा विश्व स्तर पर जोड़ता है।</td>
+                    <td>अपेक्षाकृत कम<br>(Public/Leased)</td>
+                    <td><b>Internet</b>, Railway/ATM Network</td>
+                </tr>
+            </table>
+        </div>
+
+        <h2>8. Types of Computer Networks (Architecture &amp; Access)</h2>
+        <p>भौगोलिक आकार (PAN/LAN/MAN/WAN) के अलावा, कंप्यूटर नेटवर्क को <b>आर्किटेक्चर (भूमिका)</b> और <b>एक्सेस अधिकार</b> के आधार पर भी वर्गीकृत किया जाता है:</p>
+
+        <h3>A. Based on Network Architecture (आर्किटेक्चर के आधार पर)</h3>
+
+        <!-- SVG Diagram 4.2: Peer-to-Peer vs Client-Server -->
+        <div class="diagram-box">
+            <div class="diagram-caption">📐 Fig 4.2: Peer-to-Peer (P2P) Network vs Client-Server Network</div>
+            <svg viewBox="0 0 740 165" width="705" xmlns="http://www.w3.org/2000/svg" font-family="'Cascadia Code', sans-serif">
+                <!-- Left: Peer-to-Peer -->
+                <rect x="20" y="10" width="335" height="145" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+                <text x="187" y="32" text-anchor="middle" fill="#14532d" font-size="12.5" font-weight="bold">1. Peer-to-Peer (P2P) — Equal Status</text>
+
+                <line x1="105" y1="68" x2="270" y2="68" stroke="#16a34a" stroke-width="2"/>
+                <line x1="105" y1="68" x2="187" y2="124" stroke="#16a34a" stroke-width="2"/>
+                <line x1="270" y1="68" x2="187" y2="124" stroke="#16a34a" stroke-width="2"/>
+
+                <rect x="65" y="52" width="80" height="30" rx="6" fill="#dcfce7" stroke="#15803d"/>
+                <text x="105" y="71" text-anchor="middle" fill="#14532d" font-size="10.5" font-weight="bold">Peer 1</text>
+
+                <rect x="230" y="52" width="80" height="30" rx="6" fill="#dcfce7" stroke="#15803d"/>
+                <text x="270" y="71" text-anchor="middle" fill="#14532d" font-size="10.5" font-weight="bold">Peer 2</text>
+
+                <rect x="147" y="108" width="80" height="30" rx="6" fill="#dcfce7" stroke="#15803d"/>
+                <text x="187" y="127" text-anchor="middle" fill="#14532d" font-size="10.5" font-weight="bold">Peer 3</text>
+
+                <!-- Right: Client-Server -->
+                <rect x="385" y="10" width="335" height="145" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+                <text x="552" y="32" text-anchor="middle" fill="#1e3a8a" font-size="12.5" font-weight="bold">2. Client-Server — Centralized Control</text>
+
+                <rect x="492" y="45" width="120" height="34" rx="8" fill="#1e3a8a"/>
+                <text x="552" y="66" text-anchor="middle" fill="#fef08a" font-size="11.5" font-weight="bold">🖥️ CENTRAL SERVER</text>
+
+                <line x1="515" y1="79" x2="445" y2="112" stroke="#2563eb" stroke-width="2"/>
+                <line x1="552" y1="79" x2="552" y2="112" stroke="#2563eb" stroke-width="2"/>
+                <line x1="589" y1="79" x2="658" y2="112" stroke="#2563eb" stroke-width="2"/>
+
+                <rect x="405" y="112" width="80" height="28" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+                <text x="445" y="130" text-anchor="middle" fill="#1e3a8a" font-size="10.5">Client 1</text>
+
+                <rect x="512" y="112" width="80" height="28" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+                <text x="552" y="130" text-anchor="middle" fill="#1e3a8a" font-size="10.5">Client 2</text>
+
+                <rect x="618" y="112" width="80" height="28" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+                <text x="658" y="130" text-anchor="middle" fill="#1e3a8a" font-size="10.5">Client 3</text>
+            </svg>
+        </div>
+
+        <ul>
+            <li><b>1. Peer-to-Peer (P2P) Network:</b> इसमें कोई केंद्रीय सर्वर (Central Server) नहीं होता। सभी कंप्यूटर बराबर दर्जे के होते हैं और जरूरत पड़ने पर Client और Server दोनों की भूमिका निभाते हैं। यह छोटे नेटवर्क (5-10 PC) के लिए सस्ता है, लेकिन सिक्योरिटी कम होती है।</li>
+            <li><b>2. Client-Server Network:</b> इसमें एक शक्तिशाली <b>Central Server</b> होता है जो सारा डेटा, सिक्योरिटी और सेवाएं देता है, और बाकी सभी कंप्यूटर (Clients) उससे सेवा मांगते हैं। बड़े संगठनों व इंटरनेट (Websites) में यही उपयोग होता है।</li>
+        </ul>
+
+        <h3>B. Based on Access / Ownership (पहुँच के आधार पर)</h3>
+        <ul>
+            <li><b>Intranet (इंट्रानेट):</b> किसी एक कंपनी या संस्था का निजी नेटवर्क जिसे केवल उसके कर्मचारी ही एक्सेस कर सकते हैं।</li>
+            <li><b>Extranet (एक्स्ट्रानेट):</b> जब कंपनी अपने Intranet का कुछ सुरक्षित हिस्सा बाहरी पार्टनर्स, सप्लायर्स या ग्राहकों को भी एक्सेस करने देती है।</li>
+            <li><b>VPN (Virtual Private Network):</b> पब्लिक इंटरनेट के ऊपर एक एन्क्रिप्टेड (सुरक्षित सुरंग) निजी नेटवर्क बनाना ताकि डेटा सुरक्षित रहे।</li>
+        </ul>
+
+        <div class="page-footer">निर्माता: Aakash Sen ✨ (पेज 4)</div>
+    </div>
+
+    <!-- ==================== PAGE 5: LAN TOPOLOGIES (PART 1 — BUS, STAR, RING) ==================== -->
+    <div class="notebook-page theme-amber">
+        <h2>9. LAN Topologies (Network Topologies of LAN)</h2>
+
+        <div class="margin-note blue">
+            <div class="note-title">📌 LAN Connection</div>
+            जब हम एक ऑफिस, लैब या बिल्डिंग में <b>LAN (Local Area Network)</b> बिछाते हैं, तो कंप्यूटरों को केबल से जोड़ने का डिज़ाइन ही <b>LAN Topology</b> कहलाता है!
+        </div>
+
+        <p>नेटवर्क के प्रकार (विशेषकर <b>LAN</b>) समझने के बाद, अगला सबसे ज़रूरी सवाल होता है—<i>"एक LAN के अंदर सभी कंप्यूटरों (Nodes) और केबल्स (Links) को किस आकार (Layout) में जोड़ा जाए?"</i> इसी भौतिक और तार्किक ज्यामितीय व्यवस्था (Geometric Arrangement) को <span class="highlight">LAN Topology / Network Topology</span> कहते हैं।</p>
+        <p>आइए LAN की सभी मुख्य Topologies को <b>एक-एक करके डायग्राम सहित</b> विस्तार से समझते हैं:</p>
+
+        <!-- 9.1 BUS TOPOLOGY -->
+        <div class="topic-section">
+            <h3>9.1 Bus Topology (बस टोपोलॉजी)</h3>
+            <p>इस LAN टोपोलॉजी में एक मुख्य लंबी केबल होती है जिसे <span class="rough-circle">Backbone Cable</span> कहते हैं। सभी कंप्यूटर छोटे तारों (<b>Drop Lines</b>) और <b>Taps</b> की मदद से इसी एक मुख्य केबल से जुड़े होते हैं। केबल के दोनों सिरों पर <b>Terminators</b> लगे होते हैं ताकि सिग्नल टकराकर वापस न लौटे (Signal Reflection न हो)।</p>
+
+            <!-- Individual SVG: Bus Topology -->
+            <div class="diagram-box">
+                <div class="diagram-caption">📐 Fig 5.1: Bus Topology (Single Backbone Cable with Terminators)</div>
+                <svg viewBox="0 0 680 155" width="640" xmlns="http://www.w3.org/2000/svg" font-family="'Cascadia Code', sans-serif">
+                    <!-- Terminators -->
+                    <rect x="40" y="68" width="18" height="24" rx="3" fill="#dc2626"/>
+                    <text x="49" y="108" text-anchor="middle" fill="#b91c1c" font-size="9.5" font-weight="bold">Terminator</text>
+
+                    <rect x="622" y="68" width="18" height="24" rx="3" fill="#dc2626"/>
+                    <text x="631" y="108" text-anchor="middle" fill="#b91c1c" font-size="9.5" font-weight="bold">Terminator</text>
+
+                    <!-- Main Backbone -->
+                    <line x1="58" y1="80" x2="622" y2="80" stroke="#b45309" stroke-width="6"/>
+                    <text x="340" y="70" text-anchor="middle" fill="#92400e" font-size="10.5" font-weight="bold">Main Backbone Cable (Coaxial)</text>
+
+                    <!-- Top Nodes: PC1, PC2, PC3 -->
+                    <line x1="150" y1="80" x2="150" y2="42" stroke="#d97706" stroke-width="2.2"/>
+                    <circle cx="150" cy="80" r="4.5" fill="#1e293b"/>
+                    <rect x="118" y="14" width="64" height="28" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                    <text x="150" y="33" text-anchor="middle" fill="#92400e" font-size="11.5" font-weight="bold">💻 PC 1</text>
+
+                    <line x1="340" y1="80" x2="340" y2="42" stroke="#d97706" stroke-width="2.2"/>
+                    <circle cx="340" cy="80" r="4.5" fill="#1e293b"/>
+                    <rect x="308" y="14" width="64" height="28" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                    <text x="340" y="33" text-anchor="middle" fill="#92400e" font-size="11.5" font-weight="bold">💻 PC 2</text>
+
+                    <line x1="530" y1="80" x2="530" y2="42" stroke="#d97706" stroke-width="2.2"/>
+                    <circle cx="530" cy="80" r="4.5" fill="#1e293b"/>
+                    <rect x="498" y="14" width="64" height="28" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                    <text x="530" y="33" text-anchor="middle" fill="#92400e" font-size="11.5" font-weight="bold">💻 PC 3</text>
+
+                    <!-- Bottom Nodes: PC4, PC5 -->
+                    <line x1="245" y1="80" x2="245" y2="115" stroke="#d97706" stroke-width="2.2"/>
+                    <circle cx="245" cy="80" r="4.5" fill="#1e293b"/>
+                    <rect x="213" y="115" width="64" height="28" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                    <text x="245" y="134" text-anchor="middle" fill="#92400e" font-size="11.5" font-weight="bold">💻 PC 4</text>
+
+                    <line x1="435" y1="80" x2="435" y2="115" stroke="#d97706" stroke-width="2.2"/>
+                    <circle cx="435" cy="80" r="4.5" fill="#1e293b"/>
+                    <rect x="403" y="115" width="64" height="28" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                    <text x="435" y="134" text-anchor="middle" fill="#92400e" font-size="11.5" font-weight="bold">💻 PC 5</text>
+                </svg>
+            </div>
+
+            <div class="pros-cons-inline">
+                <div class="pc-pro"><b>✅ फायदे:</b> सबसे कम केबल लगती है; छोटे LAN के लिए सस्ता और आसान सेटअप।</div>
+                <div class="pc-con"><b>❌ कमियाँ:</b> Backbone केबल कटते ही पूरा LAN बंद; ज़्यादा ट्रैफिक पर Collision बढ़ता है; Fault ढूँढना कठिन।</div>
+            </div>
+        </div>
+
+        <!-- 9.2 STAR TOPOLOGY -->
+        <div class="topic-section">
+            <h3>9.2 Star Topology (स्टार टोपोलॉजी)</h3>
+            <p>आजकल के आधुनिक LAN (जैसे स्कूल लैब, ऑफिस और घर का नेटवर्क) में <span class="highlight">Star Topology सबसे अधिक उपयोग</span> होती है। इसमें हर कंप्यूटर एक अलग केबल द्वारा सीधे एक केंद्रीय डिवाइस (<span class="tech-pill">Hub</span> या <span class="tech-pill">Switch</span>) से जुड़ा होता है। कोई भी दो कंप्यूटर सीधे एक-दूसरे से नहीं जुड़ते; सारा डेटा सेंट्रल स्विच से होकर जाता है।</p>
+
+            <!-- Individual SVG: Star Topology -->
+            <div class="diagram-box">
+                <div class="diagram-caption">📐 Fig 5.2: Star Topology (All Nodes Connected to Central Switch/Hub)</div>
+                <svg viewBox="0 0 680 175" width="640" xmlns="http://www.w3.org/2000/svg" font-family="'Cascadia Code', sans-serif">
+                    <!-- Connecting Cables -->
+                    <line x1="340" y1="88" x2="170" y2="38" stroke="#16a34a" stroke-width="2.5"/>
+                    <line x1="340" y1="88" x2="510" y2="38" stroke="#16a34a" stroke-width="2.5"/>
+                    <line x1="340" y1="88" x2="170" y2="138" stroke="#16a34a" stroke-width="2.5"/>
+                    <line x1="340" y1="88" x2="510" y2="138" stroke="#16a34a" stroke-width="2.5"/>
+                    <line x1="340" y1="88" x2="340" y2="24" stroke="#16a34a" stroke-width="2.5"/>
+
+                    <!-- Central Switch -->
+                    <rect x="280" y="68" width="120" height="40" rx="8" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>
+                    <text x="340" y="93" text-anchor="middle" fill="#854d0e" font-size="12" font-weight="bold">🔀 HUB / SWITCH</text>
+
+                    <!-- Nodes -->
+                    <rect x="120" y="20" width="84" height="32" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+                    <text x="162" y="40" text-anchor="middle" fill="#14532d" font-size="11.5" font-weight="bold">💻 PC 1</text>
+
+                    <rect x="476" y="20" width="84" height="32" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+                    <text x="518" y="40" text-anchor="middle" fill="#14532d" font-size="11.5" font-weight="bold">💻 PC 2</text>
+
+                    <rect x="120" y="124" width="84" height="32" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+                    <text x="162" y="144" text-anchor="middle" fill="#14532d" font-size="11.5" font-weight="bold">💻 PC 3</text>
+
+                    <rect x="476" y="124" width="84" height="32" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+                    <text x="518" y="144" text-anchor="middle" fill="#14532d" font-size="11.5" font-weight="bold">💻 PC 4</text>
+
+                    <rect x="298" y="8" width="84" height="28" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+                    <text x="340" y="26" text-anchor="middle" fill="#14532d" font-size="11" font-weight="bold">🖨️ Printer</text>
+                </svg>
+            </div>
+
+            <div class="pros-cons-inline">
+                <div class="pc-pro"><b>✅ फायदे:</b> एक केबल खराब होने से बाकी LAN पर असर नहीं; नया PC जोड़ना व Fault ढूँढना बेहद आसान।</div>
+                <div class="pc-con"><b>❌ कमियाँ:</b> यदि <b>Central Hub/Switch</b> खराब हो जाए तो पूरा LAN ठप हो जाता है (Single Point of Failure)।</div>
+            </div>
+        </div>
+
+        <!-- 9.3 RING TOPOLOGY -->
+        <div class="topic-section">
+            <h3>9.3 Ring Topology (रिंग टोपोलॉजी)</h3>
+            <p>इसमें हर कंप्यूटर अपने ठीक दाएँ और बाएँ वाले दो पड़ोसी कंप्यूटरों से जुड़ा होता है, जिससे एक बंद गोला (Closed Loop) बन जाता है। इसमें डेटा एक निश्चित दिशा में <span class="underline-red">Token Passing</span> विधि से घूमता है—जिस कंप्यूटर के पास <b>Token</b> होता है, वही उस समय डेटा भेज सकता है।</p>
+
+            <!-- Individual SVG: Ring Topology -->
+            <div class="diagram-box">
+                <div class="diagram-caption">📐 Fig 5.3: Ring Topology (Closed Loop with Unidirectional Token Flow)</div>
+                <svg viewBox="0 0 680 175" width="640" xmlns="http://www.w3.org/2000/svg" font-family="'Cascadia Code', sans-serif">
+                    <!-- Main Ring Circle -->
+                    <circle cx="340" cy="88" r="60" fill="none" stroke="#7c3aed" stroke-width="3.5"/>
+                    <text x="340" y="84" text-anchor="middle" fill="#6d28d9" font-size="12" font-weight="bold">↻ Token Flow</text>
+                    <text x="340" y="101" text-anchor="middle" fill="#7c3aed" font-size="10">(Clockwise)</text>
+
+                    <!-- Nodes on Ring -->
+                    <rect x="302" y="10" width="76" height="30" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+                    <text x="340" y="29" text-anchor="middle" fill="#4c1d95" font-size="11.5" font-weight="bold">PC 1</text>
+
+                    <rect x="382" y="73" width="76" height="30" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+                    <text x="420" y="92" text-anchor="middle" fill="#4c1d95" font-size="11.5" font-weight="bold">PC 2</text>
+
+                    <rect x="302" y="136" width="76" height="30" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+                    <text x="340" y="155" text-anchor="middle" fill="#4c1d95" font-size="11.5" font-weight="bold">PC 3</text>
+
+                    <rect x="222" y="73" width="76" height="30" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+                    <text x="260" y="92" text-anchor="middle" fill="#4c1d95" font-size="11.5" font-weight="bold">PC 4</text>
+                </svg>
+            </div>
+
+            <div class="pros-cons-inline">
+                <div class="pc-pro"><b>✅ फायदे:</b> Token की वजह से डेटा Collision नहीं होता; सभी नोड्स को बराबर मौका मिलता है।</div>
+                <div class="pc-con"><b>❌ कमियाँ:</b> सिंगल रिंग में एक कंप्यूटर या केबल टूटने से पूरा नेटवर्क रुक जाता है (समाधान: Dual Ring)।</div>
+            </div>
+        </div>
+
+        <div class="page-footer">निर्माता: Aakash Sen ✨ (पेज 5)</div>
+    </div>
+
+    <!-- ==================== PAGE 6: LAN TOPOLOGIES (PART 2 — MESH, TREE/HYBRID & COMPARISON) ==================== -->
+    <div class="notebook-page theme-blue">
+        <h2>9. LAN Topologies (Continued — Mesh, Tree &amp; Hybrid)</h2>
+
+        <!-- 9.4 MESH TOPOLOGY -->
+        <div class="topic-section">
+            <div class="margin-note pink">
+                <div class="note-title">📐 Key Formula</div>
+                <b>n</b> डिवाइस के लिए Full Mesh में:<br>
+                • कुल Cables = <code>n(n-1)/2</code><br>
+                • हर PC में Ports = <code>(n-1)</code><br>
+                (जैसे 4 PC &rArr; 6 Cables)
+            </div>
+
+            <h3>9.4 Mesh Topology (मेश टोपोलॉजी)</h3>
+            <p>इसमें नेटवर्क का <b>प्रत्येक डिवाइस हर दूसरे डिवाइस से सीधे (Dedicated Point-to-Point Link)</b> जुड़ा होता है। यह दो तरह की होती है—<b>Full Mesh</b> (हर नोड सभी से जुड़ा) और <b>Partial Mesh</b> (केवल मुख्य नोड्स सभी से जुड़े)। चूँकि हर कनेक्शन समर्पित होता है, इसलिए इसमें गोपनीयता (Privacy) और विश्वसनीयता सबसे अधिक होती है।</p>
+
+            <!-- Individual SVG: Mesh Topology -->
+            <div class="diagram-box">
+                <div class="diagram-caption">📐 Fig 6.1: Full Mesh Topology (4 Nodes → 6 Dedicated Point-to-Point Links)</div>
+                <svg viewBox="0 0 680 175" width="640" xmlns="http://www.w3.org/2000/svg" font-family="'Cascadia Code', sans-serif">
+                    <!-- All 6 Links connecting (215,42), (465,42), (215,134), (465,134) -->
+                    <line x1="215" y1="42" x2="465" y2="42" stroke="#2563eb" stroke-width="2.4"/>
+                    <line x1="215" y1="134" x2="465" y2="134" stroke="#2563eb" stroke-width="2.4"/>
+                    <line x1="215" y1="42" x2="215" y2="134" stroke="#2563eb" stroke-width="2.4"/>
+                    <line x1="465" y1="42" x2="465" y2="134" stroke="#2563eb" stroke-width="2.4"/>
+                    <line x1="215" y1="42" x2="465" y2="134" stroke="#2563eb" stroke-width="2.4"/>
+                    <line x1="465" y1="42" x2="215" y2="134" stroke="#2563eb" stroke-width="2.4"/>
+
+                    <!-- Nodes -->
+                    <rect x="175" y="24" width="80" height="34" rx="8" fill="#1e3a8a"/>
+                    <text x="215" y="45" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="bold">💻 N1</text>
+
+                    <rect x="425" y="24" width="80" height="34" rx="8" fill="#1e3a8a"/>
+                    <text x="465" y="45" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="bold">💻 N2</text>
+
+                    <rect x="175" y="118" width="80" height="34" rx="8" fill="#1e3a8a"/>
+                    <text x="215" y="139" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="bold">💻 N3</text>
+
+                    <rect x="425" y="118" width="80" height="34" rx="8" fill="#1e3a8a"/>
+                    <text x="465" y="139" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="bold">💻 N4</text>
+                </svg>
+            </div>
+
+            <div class="pros-cons-inline">
+                <div class="pc-pro"><b>✅ फायदे:</b> सबसे सुरक्षित और Fault-Tolerant—एक लिंक कट जाए तो डेटा दूसरे रास्ते से तुरंत पहुंच जाता है।</div>
+                <div class="pc-con"><b>❌ कमियाँ:</b> बहुत ज़्यादा केबल व I/O पोर्ट्स लगते हैं, इसलिए यह सबसे महँगी और जटिल टोपोलॉजी है।</div>
+            </div>
+        </div>
+
+        <!-- 9.5 TREE & HYBRID TOPOLOGY -->
+        <div class="topic-section">
+            <h3>9.5 Tree &amp; Hybrid Topology (ट्री और हाइब्रिड टोपोलॉजी)</h3>
+            <p>जब एक बड़े LAN (जैसे पूरे कॉलेज कैंपस या मल्टी-फ्लोर ऑफिस) में <b>दो या अधिक अलग-अलग Topologies को मिलाया</b> जाता है, तो उसे <span class="highlight">Hybrid Topology</span> कहते हैं। इसका सबसे लोकप्रिय रूप <b>Tree Topology (Star + Bus)</b> है, जिसमें कई Star नेटवर्क्स को एक मुख्य Bus Backbone या Root Switch द्वारा जोड़ा जाता है।</p>
+
+            <!-- Individual SVG: Tree / Hybrid Topology -->
+            <div class="diagram-box">
+                <div class="diagram-caption">📐 Fig 6.2: Tree / Hybrid Topology (Bus Backbone Connecting Multiple Star LANs)</div>
+                <svg viewBox="0 0 680 175" width="640" xmlns="http://www.w3.org/2000/svg" font-family="'Cascadia Code', sans-serif">
+                    <!-- Root Bus Backbone -->
+                    <line x1="120" y1="28" x2="560" y2="28" stroke="#0d9488" stroke-width="5"/>
+                    <text x="340" y="18" text-anchor="middle" fill="#0f766e" font-size="10.5" font-weight="bold">Main Bus Backbone (Campus Core)</text>
+
+                    <!-- Branch 1: Star LAN A -->
+                    <line x1="200" y1="28" x2="200" y2="62" stroke="#0d9488" stroke-width="2.5"/>
+                    <rect x="148" y="62" width="104" height="30" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+                    <text x="200" y="81" text-anchor="middle" fill="#854d0e" font-size="10.5" font-weight="bold">Switch 1 (Lab A)</text>
+
+                    <line x1="175" y1="92" x2="115" y2="132" stroke="#2563eb" stroke-width="2"/>
+                    <line x1="200" y1="92" x2="200" y2="132" stroke="#2563eb" stroke-width="2"/>
+                    <line x1="225" y1="92" x2="285" y2="132" stroke="#2563eb" stroke-width="2"/>
+
+                    <rect x="85" y="132" width="60" height="26" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="115" y="149" text-anchor="middle" fill="#1e3a8a" font-size="10">PC 1</text>
+                    <rect x="170" y="132" width="60" height="26" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="200" y="149" text-anchor="middle" fill="#1e3a8a" font-size="10">PC 2</text>
+                    <rect x="255" y="132" width="60" height="26" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="285" y="149" text-anchor="middle" fill="#1e3a8a" font-size="10">PC 3</text>
+
+                    <!-- Branch 2: Star LAN B -->
+                    <line x1="480" y1="28" x2="480" y2="62" stroke="#0d9488" stroke-width="2.5"/>
+                    <rect x="428" y="62" width="104" height="30" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+                    <text x="480" y="81" text-anchor="middle" fill="#854d0e" font-size="10.5" font-weight="bold">Switch 2 (Lab B)</text>
+
+                    <line x1="455" y1="92" x2="395" y2="132" stroke="#16a34a" stroke-width="2"/>
+                    <line x1="480" y1="92" x2="480" y2="132" stroke="#16a34a" stroke-width="2"/>
+                    <line x1="505" y1="92" x2="565" y2="132" stroke="#16a34a" stroke-width="2"/>
+
+                    <rect x="365" y="132" width="60" height="26" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="395" y="149" text-anchor="middle" fill="#14532d" font-size="10">PC 4</text>
+                    <rect x="450" y="132" width="60" height="26" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="480" y="149" text-anchor="middle" fill="#14532d" font-size="10">PC 5</text>
+                    <rect x="535" y="132" width="60" height="26" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="565" y="149" text-anchor="middle" fill="#14532d" font-size="10">PC 6</text>
+                </svg>
+            </div>
+
+            <div class="pros-cons-inline">
+                <div class="pc-pro"><b>✅ फायदे:</b> आसानी से बड़ा (Scalable) किया जा सकता है; हर विभाग/फ्लोर को अलग-अलग मैनेज करना सरल।</div>
+                <div class="pc-con"><b>❌ कमियाँ:</b> डिज़ाइन जटिल होता है; मुख्य Backbone केबल खराब होने पर सभी जुड़े Star LAN अलग हो जाते हैं।</div>
+            </div>
+        </div>
+
+        <!-- Quick Revision Comparison Table -->
+        <h3>Quick Revision: LAN Topologies Comparison</h3>
+        <div class="table-wrap">
+            <table class="notes-table">
+                <tr>
+                    <th>Topology</th>
+                    <th>Cost (लागत)</th>
+                    <th>Reliability</th>
+                    <th>Fault Detection</th>
+                    <th>Main Disadvantage</th>
+                </tr>
+                <tr>
+                    <td><b>Bus</b></td>
+                    <td>सबसे कम (Low)</td>
+                    <td>कम (Low)</td>
+                    <td>कठिन (Hard)</td>
+                    <td>Backbone केबल कटते ही LAN बंद</td>
+                </tr>
+                <tr>
+                    <td><b>Star</b></td>
+                    <td>मध्यम (Moderate)</td>
+                    <td>अच्छी (High)</td>
+                    <td>बहुत आसान</td>
+                    <td>Central Hub/Switch का फेल होना</td>
+                </tr>
+                <tr>
+                    <td><b>Ring</b></td>
+                    <td>कम (Low)</td>
+                    <td>मध्यम</td>
+                    <td>आसान</td>
+                    <td>एक नोड खराब तो रिंग टूट सकता है</td>
+                </tr>
+                <tr>
+                    <td><b>Mesh</b></td>
+                    <td>बहुत अधिक</td>
+                    <td>सर्वोत्तम (Highest)</td>
+                    <td>आसान</td>
+                    <td>बहुत ज़्यादा केबल और I/O पोर्ट्स</td>
+                </tr>
+                <tr>
+                    <td><b>Tree / Hybrid</b></td>
+                    <td>अधिक (High)</td>
+                    <td>उच्च (High)</td>
+                    <td>आसान (Segment wise)</td>
+                    <td>जटिल संरचना व अधिक रखरखाव</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="page-footer">निर्माता: Aakash Sen ✨ (पेज 6)</div>
+    </div>
+
+    <!-- ==================== PAGE 7: NETWORK DEVICES (ONE-BY-ONE DETAILED) ==================== -->
+    <div class="notebook-page theme-purple">
+        <h2>10. Network Devices (नेटवर्क उपकरण — एक-एक करके)</h2>
+
+        <div class="margin-note">
+            <div class="note-title">🎯 OSI Layer Trick</div>
+            • <b>Layer 1 (Physical):</b> Repeater, Hub, Modem<br>
+            • <b>Layer 2 (Data Link):</b> Bridge, Switch<br>
+            • <b>Layer 3 (Network):</b> Router<br>
+            • <b>All Layers (1-7):</b> Gateway
+        </div>
+
+        <p>अलग-अलग कंप्यूटरों और नेटवर्क्स को आपस में जोड़ने, कमजोर सिग्नल को मज़बूत करने और डेटा को सही पते तक पहुंचाने के लिए <span class="highlight">Network Devices</span> का उपयोग होता है। आइए हर डिवाइस को एक-एक करके विस्तार से समझते हैं:</p>
+
+        <div class="topic-section">
+            <h3>10.1 Repeater (रिपीटर) <span class="device-badge">OSI Layer 1 — Physical</span></h3>
+            <p>जब डेटा सिग्नल केबल या वायरलेस माध्यम में लंबी दूरी तय करता है, तो वह कमजोर पड़ने लगता है (इसे <b>Attenuation</b> कहते हैं)। <b>Repeater</b> एक 2-पोर्ट डिवाइस है जो उस कमजोर सिग्नल को प्राप्त करके उसके मूल बिट पैटर्न को <span class="underline-red">पुनः नया (Regenerate)</span> बनाता है और आगे भेजता है।</p>
+            <ul>
+                <li><b>ध्यान दें:</b> Repeater सिग्नल को सिर्फ Amplify (तेज़) नहीं करता, बल्कि उसे <b>Regenerate</b> करता है ताकि शोर (Noise) न बढ़े।</li>
+                <li><b>उपयोग:</b> एक ही LAN के अंदर केबल की दूरी सीमा बढ़ाने के लिए (जैसे Wi-Fi Range Extender)।</li>
+            </ul>
+        </div>
+
+        <div class="topic-section">
+            <h3>10.2 Hub (हब) <span class="device-badge">OSI Layer 1 — Physical</span></h3>
+            <p><b>Hub</b> को एक <b>Multi-port Repeater</b> कहा जाता है जो Star Topology में कई कंप्यूटरों को एक साथ जोड़ता है। इसे एक <b>"Dumb Device"</b> माना जाता है क्योंकि यह किसी भी कंप्यूटर का MAC या IP पता नहीं पहचानता।</p>
+            <ul>
+                <li><b>कार्यप्रणाली:</b> जब किसी एक पोर्ट पर डेटा आता है, तो Hub उसे केवल सही कंप्यूटर पर भेजने के बजाय बाकी <b>सभी जुड़े हुए पोर्ट्स पर Broadcast</b> कर देता है।</li>
+                <li><b>कमी:</b> अनावश्यक नेटवर्क ट्रैफिक बढ़ता है, सुरक्षा कम होती है और डेटा टकराव (Collision) ज़्यादा होता है।</li>
+            </ul>
+        </div>
+
+        <div class="topic-section">
+            <h3>10.3 Bridge (ब्रिज) <span class="device-badge">OSI Layer 2 — Data Link</span></h3>
+            <p><b>Bridge</b> एक स्मार्ट डिवाइस है जो समान प्रोटोकॉल वाले <b>दो अलग-अलग LAN सेगमेंट्स</b> को आपस में जोड़ता है। यह केवल Physical सिग्नल नहीं, बल्कि फ्रेम के <b>MAC Address</b> को पढ़ सकता है।</p>
+            <ul>
+                <li><b>कार्यप्रणाली:</b> यह <b>Filtering</b> करता है—यदि डेटा भेजने वाला और पाने वाला दोनों एक ही LAN हिस्से में हैं, तो Bridge डेटा को दूसरे हिस्से में जाने से रोक देता है।</li>
+                <li><b>फायदा:</b> बड़े नेटवर्क को छोटे Collision Domains में बांटकर नेटवर्क की गति बढ़ाता है।</li>
+            </ul>
+        </div>
+
+        <div class="topic-section">
+            <h3>10.4 Switch (स्विच) <span class="device-badge">OSI Layer 2 — Data Link</span></h3>
+            <p><b>Switch</b> एक आधुनिक और <b>Smart Multi-port Bridge</b> है, जिसने आज के LAN में Hub की जगह ले ली है। इसके पास अपनी एक आंतरिक मेमोरी टेबल होती है जिसे <span class="rough-circle">MAC Address Table</span> कहते हैं।</p>
+            <ul>
+                <li><b>कार्यप्रणाली:</b> Switch को पता होता है कि किस पोर्ट पर कौन-सा कंप्यूटर जुड़ा है। इसलिए यह डेटा को Broadcast करने के बजाय सीधे सही गंतव्य पोर्ट (<b>Unicast</b>) पर भेजता है।</li>
+                <li><b>फायदा:</b> Full-Duplex कम्युनिकेशन सपोर्ट करता है, कोई Collision नहीं होता और LAN की स्पीड बहुत तेज़ रहती है।</li>
+            </ul>
+        </div>
+
+        <div class="topic-section">
+            <h3>10.5 Router (राउटर) <span class="device-badge">OSI Layer 3 — Network</span></h3>
+            <p><b>Router</b> एक अत्यंत बुद्धिमान डिवाइस है जो <b>दो या अधिक अलग-अलग नेटवर्क्स</b> (जैसे आपका Home/Office LAN और बाहरी Internet/WAN) को आपस में जोड़ता है। यह <b>IP Address (Logical Address)</b> के आधार पर काम करता है।</p>
+            <ul>
+                <li><b>कार्यप्रणाली:</b> इसके अंदर एक <span class="highlight">Routing Table</span> होती है जिसकी मदद से यह डेटा पैकेट को गंतव्य तक पहुंचाने के लिए <b>सबसे छोटा, तेज़ और सुरक्षित रास्ता (Best Path)</b> चुनता है।</li>
+                <li><b>फायदा:</b> नेटवर्क ट्रैफिक को नियंत्रित करता है, Broadcast को रोकता है और इंटरनेट शेयरिंग (Wi-Fi Router) संभव बनाता है।</li>
+            </ul>
+        </div>
+
+        <div class="topic-section">
+            <h3>10.6 Gateway (गेटवे) <span class="device-badge">All Layers (L1 – L7)</span></h3>
+            <p><b>Gateway</b> दो ऐसे नेटवर्क्स को जोड़ने के काम आता है जो <b>पूरी तरह अलग-अलग आर्किटेक्चर या प्रोटोकॉल</b> (जैसे TCP/IP नेटवर्क और कोई पुराना Mainframe नेटवर्क) पर काम करते हैं।</p>
+            <ul>
+                <li><b>कार्यप्रणाली:</b> यह एक <b>Protocol Converter (भाषा अनुवादक)</b> की तरह काम करता है जो एक नेटवर्क के डेटा फॉर्मेट को दूसरे नेटवर्क के समझने योग्य फॉर्मेट में बदलता है।</li>
+                <li><b>भूमिका:</b> यह किसी नेटवर्क के लिए मुख्य प्रवेश और निकास द्वार (Entry/Exit Point) होता है।</li>
+            </ul>
+        </div>
+
+        <div class="topic-section">
+            <h3>10.7 Modem (मॉडेम) <span class="device-badge">OSI Layer 1 — Physical</span></h3>
+            <p><b>Modem</b> का पूरा नाम <span class="underline-red">MOdulator – DEModulator</span> है। कंप्यूटर केवल <b>Digital Signals (0 और 1)</b> समझता है, जबकि पारंपरिक टेलीफोन या केबल लाइनें <b>Analog Signals</b> पर काम करती हैं।</p>
+            <ul>
+                <li><b>Modulation:</b> कंप्यूटर के Digital Signal को Analog Signal में बदलकर लाइन पर भेजना।</li>
+                <li><b>Demodulation:</b> लाइन से आने वाले Analog Signal को वापस Digital Signal में बदलकर कंप्यूटर को देना।</li>
+            </ul>
+        </div>
+
+        <div class="page-footer">निर्माता: Aakash Sen ✨ (पेज 7)</div>
+    </div>
+
+    <!-- ==================== PAGE 8: DEVICES DIAGRAM, SUMMARY TABLE & APPLICATIONS ==================== -->
+    <div class="notebook-page theme-teal">
+        <h2>10.8 Network Devices: Interconnection &amp; Quick Revision</h2>
+
+        <!-- SVG Diagram 8.1: How Network Devices Connect in Real World -->
+        <div class="diagram-box">
+            <div class="diagram-caption">📐 Fig 8.1: Real-World Interconnection of Network Devices (LAN to Internet)</div>
+            <svg viewBox="0 0 740 120" width="705" xmlns="http://www.w3.org/2000/svg" font-family="'Cascadia Code', sans-serif">
+                <defs>
+                    <marker id="dev-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+                    </marker>
+                </defs>
+
+                <!-- PCs -->
+                <rect x="14" y="34" width="96" height="52" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+                <text x="62" y="57" text-anchor="middle" fill="#1e3a8a" font-size="11.5" font-weight="bold">💻 Office PCs</text>
+                <text x="62" y="74" text-anchor="middle" fill="#1e40af" font-size="9.5">(LAN Nodes)</text>
+
+                <line x1="110" y1="60" x2="148" y2="60" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#dev-arr)"/>
+
+                <!-- Switch -->
+                <rect x="152" y="34" width="110" height="52" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+                <text x="207" y="57" text-anchor="middle" fill="#14532d" font-size="11.5" font-weight="bold">🔀 SWITCH</text>
+                <text x="207" y="74" text-anchor="middle" fill="#166534" font-size="9.5">(Uses MAC)</text>
+
+                <line x1="262" y1="60" x2="300" y2="60" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#dev-arr)"/>
+
+                <!-- Router -->
+                <rect x="304" y="34" width="112" height="52" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                <text x="360" y="57" text-anchor="middle" fill="#92400e" font-size="11.5" font-weight="bold">🧭 ROUTER</text>
+                <text x="360" y="74" text-anchor="middle" fill="#b45309" font-size="9.5">(Uses IP)</text>
+
+                <line x1="416" y1="60" x2="454" y2="60" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#dev-arr)"/>
+
+                <!-- Modem / Gateway -->
+                <rect x="458" y="34" width="124" height="52" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+                <text x="520" y="57" text-anchor="middle" fill="#5b21b6" font-size="11" font-weight="bold">📡 MODEM / GW</text>
+                <text x="520" y="74" text-anchor="middle" fill="#6d28d9" font-size="9.5">(Signal/Protocol)</text>
+
+                <line x1="582" y1="60" x2="618" y2="60" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#dev-arr)"/>
+
+                <!-- Internet Cloud -->
+                <rect x="622" y="30" width="106" height="60" rx="26" fill="#1e293b"/>
+                <text x="675" y="57" text-anchor="middle" fill="#fef08a" font-size="12" font-weight="bold">🌐 ISP /</text>
+                <text x="675" y="75" text-anchor="middle" fill="#e2e8f0" font-size="11">INTERNET</text>
+            </svg>
+        </div>
+
+        <div class="table-wrap">
+            <table class="notes-table">
+                <tr>
+                    <th>Device</th>
+                    <th>OSI Layer</th>
+                    <th>Address Used</th>
+                    <th>Primary Function (मुख्य कार्य)</th>
+                </tr>
+                <tr>
+                    <td><b>Repeater</b></td>
+                    <td>Physical (L1)</td>
+                    <td>None</td>
+                    <td>कमजोर सिग्नल को Regenerate करना</td>
+                </tr>
+                <tr>
+                    <td><b>Hub</b></td>
+                    <td>Physical (L1)</td>
+                    <td>None</td>
+                    <td>सभी पोर्ट्स पर डेटा Broadcast करना</td>
+                </tr>
+                <tr>
+                    <td><b>Bridge</b></td>
+                    <td>Data Link (L2)</td>
+                    <td>MAC Address</td>
+                    <td>दो समान LAN सेगमेंट को जोड़ना व फ़िल्टर करना</td>
+                </tr>
+                <tr>
+                    <td><b>Switch</b></td>
+                    <td>Data Link (L2)</td>
+                    <td>MAC Address</td>
+                    <td>स्मार्ट LAN कनेक्शन (Unicast डेटा डिलीवरी)</td>
+                </tr>
+                <tr>
+                    <td><b>Router</b></td>
+                    <td>Network (L3)</td>
+                    <td>IP Address</td>
+                    <td>अलग-अलग नेटवर्क्स के बीच Best Path चुनना</td>
+                </tr>
+                <tr>
+                    <td><b>Gateway</b></td>
+                    <td>All Layers (L1-L7)</td>
+                    <td>Protocol Based</td>
+                    <td>अलग प्रोटोकॉल वाले नेटवर्क्स को जोड़ना (Translator)</td>
+                </tr>
+                <tr>
+                    <td><b>Modem</b></td>
+                    <td>Physical (L1)</td>
+                    <td>None</td>
+                    <td>Digital ↔ Analog सिग्नल रूपांतरण</td>
+                </tr>
+            </table>
+        </div>
+
+        <h2>11. Applications of Computer Networks (उपयोग)</h2>
+        <p>आज के डिजिटल युग में कंप्यूटर नेटवर्क जीवन के हर क्षेत्र की रीढ़ बन चुका है:</p>
+        <ol>
+            <li><b>Business &amp; Resource Sharing:</b> एक ही Printer, Scanner, Database और महंगे सॉफ्टवेयर को पूरे ऑफिस के कर्मचारियों के बीच शेयर करना, जिससे समय और लागत दोनों बचते हैं।</li>
+            <li><b>Communication &amp; Collaboration:</b> Email, Video Conferencing (Zoom/Google Meet), Instant Messaging (WhatsApp), और VoIP के ज़रिए दुनिया भर में तुरंत संपर्क।</li>
+            <li><b>E-Commerce &amp; Online Banking:</b> UPI, NEFT/RTGS, ATM नेटवर्क, ऑनलाइन शॉपिंग (Amazon/Flipkart), टिकट बुकिंग और सुरक्षित डिजिटल पेमेंट्स।</li>
+            <li><b>Education &amp; Research:</b> ऑनलाइन क्लासेस, डिजिटल लाइब्रेरी, ई-बुक्स, और दुनिया भर के वैज्ञानिकों व छात्रों के बीच रिसर्च डेटा शेयरिंग।</li>
+            <li><b>Healthcare (Telemedicine):</b> दूरदराज के मरीज़ों का ऑनलाइन परामर्श व इलाज, डिजिटल मेडिकल रिपोर्ट्स और अस्पतालों का केंद्रीय डेटाबेस।</li>
+            <li><b>Entertainment, Cloud &amp; IoT:</b> OTT स्ट्रीमिंग (YouTube/Netflix), ऑनलाइन मल्टीप्लेयर गेमिंग, Cloud Storage (Google Drive) और Smart Home डिवाइस का संचालन।</li>
+        </ol>
+
+        <div class="page-footer">निर्माता: Aakash Sen ✨ (पेज 8 - अंतिम)</div>
+    </div>
+
+</body>
+</html>

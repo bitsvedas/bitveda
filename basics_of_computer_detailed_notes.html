@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basics of Computer - Complete Detailed Notes</title>
+    <!-- Google Fonts: Cascadia Code, Inter (English UI), Noto Sans Devanagari (Hindi) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cascadia+Code:wght@400;600&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { 50: '#eff6ff', 100: '#dbeafe', 600: '#1976d2', 700: '#1565c0', 800: '#1e40af' }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1976d2;
+            --accent: #d32f2f;
+            --bg-body: #f1f5f9;
+            --bg-page: #ffffff;
+            --text-main: #1e293b;
+            --code-bg: #1e1e1e;
+            --highlight-yellow: #fef08a;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+        }
+
+        .ncert-chapter {
+            background-color: var(--bg-page);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            padding: 35px 40px;
+            margin-bottom: 35px;
+            position: relative;
+            scroll-margin-top: 145px;
+        }
+
+        .chapter-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #1976d2, #0d47a1);
+            color: white;
+            font-weight: 700;
+            font-size: 0.82rem;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        h2.section-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #0f172a;
+            border-bottom: 3px solid #1976d2;
+            padding-bottom: 10px;
+            margin-top: 0;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h3.sub-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #b91c1c;
+            margin-top: 28px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        h4.mini-title {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: #1e40af;
+            margin-top: 18px;
+            margin-bottom: 8px;
+        }
+
+        p {
+            margin-top: 0;
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+
+        ul.ncert-list, ol.ncert-list {
+            padding-left: 24px;
+            margin-bottom: 18px;
+        }
+
+        ul.ncert-list li {
+            list-style-type: disc;
+            margin-bottom: 8px;
+        }
+
+        ol.ncert-list li {
+            list-style-type: decimal;
+            margin-bottom: 8px;
+        }
+
+        .highlight {
+            background-color: var(--highlight-yellow);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #000;
+        }
+
+        .inline-code {
+            font-family: 'Cascadia Code', Consolas, monospace;
+            background-color: #f1f5f9;
+            color: #c026d3;
+            border: 1px solid #cbd5e1;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        /* Technical Spec / Formula Block - Cascadia Code */
+        .code-block {
+            font-family: 'Cascadia Code', Consolas, monospace;
+            font-size: 0.93rem;
+            color: #e2e8f0;
+            background-color: var(--code-bg);
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin: 16px 0;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            border-left: 5px solid #38bdf8;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.14);
+        }
+
+        .code-comment {
+            color: #6a9955;
+        }
+
+        /* NCERT Special Callout Boxes */
+        .ncert-box {
+            border-radius: 8px;
+            padding: 18px 22px;
+            margin: 22px 0;
+            border-left: 5px solid;
+        }
+
+        .ncert-think {
+            background-color: #eff6ff;
+            border-color: #2563eb;
+        }
+
+        .ncert-important {
+            background-color: #fef2f2;
+            border-color: #dc2626;
+        }
+
+        .ncert-tip {
+            background-color: #f0fdf4;
+            border-color: #16a34a;
+        }
+
+        .ncert-box-title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Tables */
+        .ncert-table-wrapper {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        table.ncert-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.94rem;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        table.ncert-table th {
+            background-color: #1e3a8a;
+            color: white;
+            font-weight: 600;
+            padding: 12px 15px;
+            text-align: left;
+            border: 1px solid #1e3a8a;
+        }
+
+        table.ncert-table td {
+            padding: 12px 15px;
+            border: 1px solid #cbd5e1;
+            color: #1e293b;
+            vertical-align: top;
+        }
+
+        table.ncert-table tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        /* Diagram Box */
+        .diagram-box {
+            background: #f8fafc;
+            border: 2px dashed #94a3b8;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        /* Detail Cards */
+        .detail-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+
+        .detail-card-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+        }
+
+        .tag-pill {
+            font-family: 'Cascadia Code', monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            background: #dbeafe;
+            color: #1e40af;
+            border: 1px solid #93c5fd;
+        }
+
+        /* Sticky Topic Navigation Bar */
+        .topic-nav-bar {
+            position: sticky;
+            top: 64px;
+            z-index: 40;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid #cbd5e1;
+            padding: 12px 16px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .topic-btn {
+            padding: 7px 14px;
+            border-radius: 9999px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            border: 2px solid #cbd5e1;
+            background-color: #ffffff;
+            color: #334155;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .topic-btn:hover {
+            border-color: #1976d2;
+            color: #1976d2;
+            background-color: #eff6ff;
+            transform: translateY(-1px);
+        }
+
+        .topic-btn.active {
+            background: linear-gradient(135deg, #1976d2, #1e40af);
+            color: #ffffff;
+            border-color: #1976d2;
+            box-shadow: 0 4px 10px rgba(25, 118, 210, 0.3);
+        }
+
+        /* Interactive Simulator Box */
+        .terminal-sim {
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 22px 0;
+        }
+
+        .terminal-header {
+            background-color: #1e293b;
+            padding: 10px 16px;
+            color: #94a3b8;
+            font-size: 0.86rem;
+            font-weight: 600;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .terminal-body {
+            padding: 18px;
+            color: #4ade80;
+            font-family: 'Cascadia Code', monospace;
+            font-size: 0.92rem;
+            white-space: pre-wrap;
+            line-height: 1.65;
+        }
+
+        .sim-controls {
+            background: #f8fafc;
+            padding: 14px 18px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .sim-input, .sim-select {
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-family: 'Cascadia Code', monospace;
+            font-size: 0.9rem;
+            color: #0f172a;
+            background: white;
+        }
+
+        .sim-btn {
+            background-color: #16a34a;
+            color: white;
+            border: none;
+            padding: 7px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+
+        .sim-btn:hover {
+            background-color: #15803d;
+        }
+
+        @media (max-width: 768px) {
+            .ncert-chapter {
+                padding: 20px 16px;
+            }
+            .detail-card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BitVedas Sticky Header -->
+    <header class="bg-white shadow-sm w-full sticky top-0 z-50 px-4 sm:px-6 lg:px-8 border-b">
+        <div class="max-w-7xl mx-auto flex justify-between items-center h-16">
+            <a href="https://bitsvedas.github.io/bitveda/" target="_blank" class="flex items-center cursor-pointer hover:opacity-80 transition" style="text-decoration: none;">
+                <i class="fa-solid fa-book-open-reader text-primary-600 text-3xl mr-3"></i>
+                <span class="font-bold text-2xl text-gray-900 tracking-tight">BitVedas</span>
+            </a>
+            
+            <div class="flex items-center space-x-4">
+                <a href="https://bitsvedas.github.io/bitveda/" target="_blank" class="text-gray-600 hover:text-primary-600 font-medium transition" style="text-decoration: none;">Home</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sticky Topic Navigation Buttons -->
+    <nav class="topic-nav-bar">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-2">
+            <button onclick="selectTopic('all', this)" class="topic-btn active">
+                <i class="fa-solid fa-layer-group"></i> All Topics
+            </button>
+            <button onclick="selectTopic('sec-intro', this)" class="topic-btn">
+                <i class="fa-solid fa-desktop"></i> Definition &amp; Generations
+            </button>
+            <button onclick="selectTopic('sec-io-sw', this)" class="topic-btn">
+                <i class="fa-solid fa-keyboard"></i> I/O, Hardware &amp; Software
+            </button>
+            <button onclick="selectTopic('sec-storage', this)" class="topic-btn">
+                <i class="fa-solid fa-hard-drive"></i> Storage Devices
+            </button>
+            <button onclick="selectTopic('sec-hardware', this)" class="topic-btn">
+                <i class="fa-solid fa-screwdriver-wrench"></i> Hardware Parts
+            </button>
+            <button onclick="selectTopic('sec-processors', this)" class="topic-btn">
+                <i class="fa-solid fa-microchip"></i> Processors
+            </button>
+            <button onclick="selectTopic('sec-network', this)" class="topic-btn">
+                <i class="fa-solid fa-network-wired"></i> Network Devices
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="max-w-5xl mx-auto px-4 pb-12">
+
+        <!-- Title Banner -->
+        <div class="text-center mb-10 pb-8 border-b border-gray-300">
+            <span class="bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Computer Fundamentals / NCERT &amp; University Syllabus</span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-primary-700 mt-3 mb-3 tracking-tight">Basics of Computer</h1>
+            <p class="text-gray-600 text-lg max-w-3xl mx-auto m-0">संपूर्ण NCERT-शैली हिंदी नोट्स — Computer Definition, Generations, Input/Output, Software, Storage Devices, Hardware Parts, Processors एवं Network Devices की विस्तृत व्याख्या, डायग्राम्स और इंटरैक्टिव टूल्स के साथ।</p>
+        </div>
+
+        <!-- ============================================================
+             SECTION 1: COMPUTER DEFINITION & GENERATIONS OF COMPUTER
+             ============================================================ -->
+        <section id="sec-intro" class="ncert-chapter topic-section">
+            <span class="chapter-badge">Unit 1: Introduction &amp; History</span>
+            <h2 class="section-title"><i class="fa-solid fa-desktop text-primary-600"></i> Computer Definition &amp; Generations of Computer</h2>
+
+            <h3 class="sub-title">1.1 Computer Definition</h3>
+            <p><strong>Computer (कंप्यूटर)</strong> शब्द की उत्पत्ति लैटिन भाषा के शब्द <span class="highlight">"Computare"</span> (या अंग्रेजी शब्द <em>Compute</em>) से हुई है, जिसका अर्थ होता है <strong>"गणना करना" (To Calculate)</strong>।</p>
+            <p><strong>परिभाषा:</strong> कंप्यूटर एक <strong>उच्च-गति वाला इलेक्ट्रॉनिक उपकरण (Electronic Machine)</strong> है, जो उपयोगकर्ता (User) से कच्चा डेटा (Raw Data) और निर्देश <strong>Input</strong> के रूप में ग्रहण करता है, उन्हें मेमोरी में स्टोर करके दिए गए निर्देशों के अनुसार <strong>Process</strong> करता है, और हमें सार्थक परिणाम (Meaningful Information) <strong>Output</strong> के रूप में प्रदान करता है।</p>
+            <p><strong>कंप्यूटर के जनक (Father of Computer):</strong> <span class="highlight">Charles Babbage</span> (चार्ल्स बैबेज) को कंप्यूटर का जनक माना जाता है, जिन्होंने 1837 में <em>Analytical Engine</em> की परिकल्पना की थी। आधुनिक कंप्यूटर आर्किटेक्चर का श्रेय <strong>John von Neumann</strong> को दिया जाता है।</p>
+
+            <!-- SVG Diagram: IPO Cycle & Von Neumann Block Diagram -->
+            <div class="diagram-box">
+                <div class="font-bold text-gray-800 mb-3">Figure 1.1: Block Diagram of Computer System (IPO Cycle - Von Neumann Architecture)</div>
+                <svg viewBox="0 0 760 220" class="w-full max-w-3xl mx-auto h-auto" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <marker id="arrDark" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
+                            <path d="M0,0 L0,6 L8,3 z" fill="#1e3a8a"/>
+                        </marker>
+                        <marker id="arrBi" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
+                            <path d="M0,0 L0,6 L8,3 z" fill="#dc2626"/>
+                        </marker>
+                    </defs>
+
+                    <!-- Input Unit -->
+                    <rect x="20" y="65" width="135" height="80" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+                    <text x="87" y="98" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#1e3a8a">INPUT UNIT</text>
+                    <text x="87" y="118" text-anchor="middle" font-size="10.5" fill="#1e40af">(Keyboard, Mouse,</text>
+                    <text x="87" y="132" text-anchor="middle" font-size="10.5" fill="#1e40af">Scanner, Mic)</text>
+
+                    <!-- CPU Outer Box -->
+                    <rect x="210" y="15" width="340" height="190" rx="12" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5" stroke-dasharray="6,3"/>
+                    <text x="380" y="36" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#0f172a">CENTRAL PROCESSING UNIT (CPU)</text>
+
+                    <!-- Control Unit -->
+                    <rect x="235" y="48" width="290" height="42" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+                    <text x="380" y="74" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#991b1b">Control Unit (CU)</text>
+
+                    <!-- ALU -->
+                    <rect x="235" y="102" width="290" height="42" rx="8" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+                    <text x="380" y="128" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#854d0e">Arithmetic &amp; Logic Unit (ALU)</text>
+
+                    <!-- Memory Unit -->
+                    <rect x="235" y="156" width="290" height="38" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+                    <text x="380" y="180" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#166534">Memory Unit (Primary &amp; Secondary Storage)</text>
+
+                    <!-- Output Unit -->
+                    <rect x="605" y="65" width="135" height="80" rx="10" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2.5"/>
+                    <text x="672" y="98" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#581c87">OUTPUT UNIT</text>
+                    <text x="672" y="118" text-anchor="middle" font-size="10.5" fill="#6b21a8">(Monitor, Printer,</text>
+                    <text x="672" y="132" text-anchor="middle" font-size="10.5" fill="#6b21a8">Speaker)</text>
+
+                    <!-- Connecting Arrows -->
+                    <line x1="155" y1="105" x2="205" y2="105" stroke="#1e3a8a" stroke-width="3" marker-end="url(#arrDark)"/>
+                    <text x="180" y="96" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">Data</text>
+                    <line x1="550" y1="105" x2="600" y2="105" stroke="#1e3a8a" stroke-width="3" marker-end="url(#arrDark)"/>
+                    <text x="575" y="96" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">Result</text>
+                </svg>
+            </div>
+
+            <h4 class="mini-title">Key Characteristics &amp; Limitations of a Computer:</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-3">
+                <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                    <div class="font-bold text-green-800 mb-2"><i class="fa-solid fa-star mr-1"></i> Characteristics (विशेषताएँ)</div>
+                    <ul class="ncert-list text-sm m-0">
+                        <li><strong>Speed (गति):</strong> एक सेकंड में लाखों-करोड़ों गणनाएँ (MIPS / GHz में)।</li>
+                        <li><strong>Accuracy (शुद्धता):</strong> 100% सटीक परिणाम; गलती केवल गलत इनपुट से होती है (<strong>GIGO: Garbage In, Garbage Out</strong>)।</li>
+                        <li><strong>Diligence (परिश्रमता):</strong> बिना थके या बोर हुए लगातार घंटों एक जैसी सटीकता से काम करता है।</li>
+                        <li><strong>Versatility (बहुमुखी प्रतिभा):</strong> एक साथ गणना, म्यूज़िक, टाइपिंग, डिज़ाइनिंग आदि कार्य कर सकता है।</li>
+                        <li><strong>High Storage &amp; Automation:</strong> विशाल डेटा संग्रहण और स्वचालित कार्यप्रणाली।</li>
+                    </ul>
+                </div>
+                <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+                    <div class="font-bold text-red-800 mb-2"><i class="fa-solid fa-circle-exclamation mr-1"></i> Limitations (सीमाएँ)</div>
+                    <ul class="ncert-list text-sm m-0">
+                        <li><strong>Zero IQ (शून्य बुद्धि):</strong> कंप्यूटर स्वयं नहीं सोच सकता; यह केवल प्रोग्राम किए गए निर्देशों का पालन करता है।</li>
+                        <li><strong>No Feelings (भावनाओं का अभाव):</strong> इसमें सहानुभूति, अनुभव या नैतिक निर्णय लेने की क्षमता नहीं होती।</li>
+                        <li><strong>Electricity Dependent:</strong> इसे कार्य करने के लिए निरंतर विद्युत ऊर्जा की आवश्यकता होती है।</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 class="sub-title">1.2 Generations of Computer (1st to 5th Generation)</h3>
+            <p>कंप्यूटर के विकास क्रम को उनमें उपयोग की गई मुख्य हार्डवेयर तकनीक के आधार पर <span class="highlight">5 पीढ़ियों (Generations)</span> में बांटा गया है:</p>
+
+            <div class="ncert-table-wrapper">
+                <table class="ncert-table">
+                    <thead>
+                        <tr>
+                            <th>Generation &amp; Period</th>
+                            <th>Core Technology</th>
+                            <th>Language &amp; Memory</th>
+                            <th>Key Features &amp; Limitations</th>
+                            <th>Examples</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1st Generation</strong><br><span class="inline-code">1940 – 1956</span></td>
+                            <td><strong>Vacuum Tubes</strong><br>(निर्वात नलिकाएँ)</td>
+                            <td>Machine Language (<span class="inline-code">0, 1</span>), Magnetic Drums, Punch Cards</td>
+                            <td>• आकार एक बड़े कमरे जितना विशाल।<br>• अत्यधिक बिजली खपत और बहुत अधिक गर्मी (AC अनिवार्य)।<br>• बहुत धीमा और महंगा।</td>
+                            <td>ENIAC, EDVAC, UNIVAC-1, IBM-701</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2nd Generation</strong><br><span class="inline-code">1956 – 1963</span></td>
+                            <td><strong>Transistors</strong><br>(ट्रांजिस्टर)</td>
+                            <td>Assembly Language, Early High-Level (FORTRAN, COBOL), Magnetic Core</td>
+                            <td>• Vacuum Tubes की तुलना में छोटा, तेज़, सस्ता और कम गर्मी उत्पन्न करने वाला।<br>• विश्वसनीयता (Reliability) में सुधार।</td>
+                            <td>IBM-1620, IBM-7094, CDC-1604</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3rd Generation</strong><br><span class="inline-code">1964 – 1971</span></td>
+                            <td><strong>Integrated Circuits (IC)</strong><br>(SSI &amp; MSI Silicon Chips)</td>
+                            <td>High-Level Languages (C, BASIC, PASCAL), Keyboard &amp; Monitor</td>
+                            <td>• Jack Kilby द्वारा IC का आविष्कार (एक चिप पर कई ट्रांजिस्टर)।<br>• <strong>Operating System</strong> और Time-Sharing की शुरुआत हुई।</td>
+                            <td>IBM-360 Series, PDP-8, Honeywell-6000</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4th Generation</strong><br><span class="inline-code">1971 – Present</span></td>
+                            <td><strong>Microprocessors</strong><br>(VLSI – Very Large Scale Integration)</td>
+                            <td>C++, Java, Python, SQL, GUI OS (Windows, macOS, Linux)</td>
+                            <td>• एक छोटी सिलिकॉन चिप पर लाखों ट्रांजिस्टर (पहला प्रोसेसर: <strong>Intel 4004</strong>)।<br>• <strong>Personal Computers (PC)</strong>, लैपटॉप और इंटरनेट की क्रांति हुई।</td>
+                            <td>IBM PC, Apple Macintosh, Modern Desktops &amp; Laptops</td>
+                        </tr>
+                        <tr>
+                            <td><strong>5th Generation</strong><br><span class="inline-code">Present &amp; Beyond</span></td>
+                            <td><strong>AI &amp; ULSI</strong><br>(Ultra Large Scale Integration)</td>
+                            <td>Natural Language Processing, Neural Networks, Quantum Computing</td>
+                            <td>• <strong>Artificial Intelligence (AI)</strong>, Voice Recognition, Robotics और Parallel Processing पर आधारित।<br>• स्वयं सीखने (Machine Learning) की क्षमता।</td>
+                            <td>Supercomputers (PARAM, Frontier), Robotics, AI Systems</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="ncert-box ncert-tip">
+                <div class="ncert-box-title text-green-800"><i class="fa-solid fa-brain"></i> Exam Memory Trick (Generations Technology Sequence)</div>
+                <p class="text-sm m-0">क्रम याद रखने का सूत्र: <strong>"V - T - I - M - A"</strong> &rarr; 1. <strong>V</strong>acuum Tube &rarr; 2. <strong>T</strong>ransistor &rarr; 3. <strong>I</strong>ntegrated Circuit (IC) &rarr; 4. <strong>M</strong>icroprocessor (VLSI) &rarr; 5. <strong>A</strong>rtificial Intelligence (ULSI)।</p>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 2: INPUT, OUTPUT, HARDWARE & SOFTWARE
+             ============================================================ -->
+        <section id="sec-io-sw" class="ncert-chapter topic-section">
+            <span class="chapter-badge">Unit 2: I/O &amp; Software Concepts</span>
+            <h2 class="section-title"><i class="fa-solid fa-keyboard text-primary-600"></i> Input, Output, Hardware &amp; Software</h2>
+
+            <h3 class="sub-title">2.1 Input Devices</h3>
+            <p>वे हार्डवेयर उपकरण जिनकी सहायता से उपयोगकर्ता कंप्यूटर के अंदर डेटा, टेक्स्ट, चित्र, ध्वनि या निर्देश (Commands) भेजता है, <strong>Input Devices</strong> कहलाते हैं। ये मानवीय भाषा के इनपुट को कंप्यूटर के समझने योग्य बाइनरी सिग्नल (<span class="inline-code">0, 1</span>) में बदलते हैं।</p>
+            <div class="ncert-table-wrapper">
+                <table class="ncert-table">
+                    <thead>
+                        <tr>
+                            <th>Input Device</th>
+                            <th>Category</th>
+                            <th>Working &amp; Main Purpose (Hindi Explanation)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Keyboard</strong></td>
+                            <td>Text Input</td>
+                            <td>सबसे प्रमुख इनपुट डिवाइस (आमतौर पर 104 कुंजियाँ, QWERTY लेआउट)। इसमें Alphanumeric, Function (<span class="inline-code">F1-F12</span>), Navigation और Modifier (<span class="inline-code">Ctrl, Alt, Shift</span>) कुंजियाँ होती हैं।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mouse</strong></td>
+                            <td>Pointing Device</td>
+                            <td>स्क्रीन पर कर्सर (Pointer) को नियंत्रित करने, क्लिक, डबल-क्लिक और ड्रैग-एंड-ड्रॉप करने के लिए (Optical / Laser / Wireless)।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Scanner</strong></td>
+                            <td>Image / Document</td>
+                            <td>कागज पर छपे टेक्स्ट या फोटो (Hardcopy) को डिजिटल रूप (Softcopy) में बदलकर कंप्यूटर में सेव करता है।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>MICR / OCR / OMR / BCR</strong></td>
+                            <td>Optical / Special</td>
+                            <td>• <strong>OMR:</strong> प्रतियोगी परीक्षाओं की गोले भरी उत्तर-पुस्तिका जांचने में।<br>• <strong>OCR:</strong> छपे हुए अक्षरों को एडिटेबल टेक्स्ट में बदलने में।<br>• <strong>MICR:</strong> बैंकों के चेक (Cheque) पर चुंबकीय स्याही से लिखे नंबर पढ़ने में।<br>• <strong>Barcode Reader (BCR):</strong> शॉपिंग मॉल में उत्पादों का बारकोड स्कैन करने में।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Microphone, Webcam, Joystick, Touch Screen</strong></td>
+                            <td>Audio / Video / Gaming</td>
+                            <td>• <strong>Microphone:</strong> ध्वनि (Audio) इनपुट के लिए।<br>• <strong>Webcam:</strong> लाइव वीडियो/फोटो कैप्चर के लिए।<br>• <strong>Joystick / Light Pen:</strong> वीडियो गेम और CAD डिज़ाइनिंग में।<br>• <strong>Touch Screen:</strong> यह Input और Output दोनों का कार्य करता है।</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="sub-title">2.2 Output Devices</h3>
+            <p>वे उपकरण जो प्रोसेस किए गए डेटा (Information) को कंप्यूटर से लेकर मानव के समझने योग्य रूप (टेक्स्ट, इमेज, ऑडियो या प्रिंट) में प्रस्तुत करते हैं, <strong>Output Devices</strong> कहलाते हैं। आउटपुट दो प्रकार का होता है:</p>
+            <ul class="ncert-list">
+                <li><strong>1. Softcopy Output (अस्थायी डिजिटल आउटपुट):</strong> जिसे हम स्क्रीन पर देख या सुन सकते हैं लेकिन छू नहीं सकते। <em>उदाहरण: Monitor (CRT, LCD, LED, OLED), Projector, Speakers, Headphones।</em></li>
+                <li><strong>2. Hardcopy Output (स्थायी भौतिक आउटपुट):</strong> जिसे कागज पर छापा जाता है और हाथ से छुआ जा सकता है। <em>उदाहरण: Printer और Plotter।</em></li>
+            </ul>
+
+            <h4 class="mini-title">Types of Printers (Exam Important):</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-3">
+                <div class="detail-card m-0" style="margin:0;">
+                    <div class="font-bold text-primary-700 mb-1">1. Impact Printers</div>
+                    <p class="text-sm m-0">ये प्रिंटर टाइपराइटर की तरह काम करते हैं जिनमें प्रिंट हेड कागज और स्याही वाले रिबन से <strong>सीधे टकराकर (Strike करके)</strong> अक्षर छापता है। ये शोर करते हैं और धीमे होते हैं, लेकिन कार्बन कॉपी बनाने के लिए सस्ते होते हैं।<br><em>उदाहरण: Dot Matrix Printer, Daisy Wheel, Drum Printer।</em></p>
+                </div>
+                <div class="detail-card m-0" style="margin:0;">
+                    <div class="font-bold text-green-700 mb-1">2. Non-Impact Printers</div>
+                    <p class="text-sm m-0">इनमें प्रिंट हेड कागज को नहीं छूता; ये स्याही की बौछार (Spray), लेज़र किरणों या गर्मी (Heat) का उपयोग करते हैं। ये शांत, अत्यंत तेज़ और उच्च गुणवत्ता वाले होते हैं।<br><em>उदाहरण: Inkjet Printer, Laser Printer, Thermal Printer।</em></p>
+                </div>
+            </div>
+            <p class="text-sm"><strong>Plotter (प्लॉटर):</strong> यह एक विशेष आउटपुट डिवाइस है जिसका उपयोग इंजीनियरिंग के बड़े नक्शे (Blueprints), आर्किटेक्चर डिज़ाइन और बैनर (Vector Graphics) छापने के लिए किया जाता है।</p>
+
+            <h3 class="sub-title">2.3 Hardware vs Software</h3>
+            <p>एक कंप्यूटर सिस्टम के दो मुख्य स्तंभ होते हैं: <strong>Hardware</strong> (शरीर) और <strong>Software</strong> (आत्मा)। दोनों एक-दूसरे के बिना अधूरे हैं।</p>
+
+            <div class="ncert-table-wrapper">
+                <table class="ncert-table">
+                    <thead>
+                        <tr>
+                            <th>Basis</th>
+                            <th>Hardware (हार्डवेयर)</th>
+                            <th>Software (सॉफ्टवेयर)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Definition</strong></td>
+                            <td>कंप्यूटर के वे सभी <strong>भौतिक और यांत्रिक पुर्जे (Physical Components)</strong> जिन्हें हम आँखों से देख सकते हैं और हाथों से छू सकते हैं।</td>
+                            <td>प्रोग्राम्स और निर्देशों का एक तार्किक समूह (<strong>Set of Instructions / Programs</strong>) जो हार्डवेयर को बताता है कि क्या और कैसे काम करना है। इसे छुआ नहीं जा सकता।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Nature &amp; Wear</strong></td>
+                            <td>समय के साथ इसके पुर्जे घिस सकते हैं या भौतिक रूप से टूट सकते हैं।</td>
+                            <td>यह कभी भौतिक रूप से घिसता नहीं है, हालांकि इसमें बग्स (Bugs) या वायरस आ सकते हैं।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Examples</strong></td>
+                            <td>CPU, Motherboard, RAM, Monitor, Keyboard, Hard Disk, Printer।</td>
+                            <td>Windows 11, Linux, MS Word, Google Chrome, Python, Antivirus।</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h4 class="mini-title">Classification of Software (सॉफ्टवेयर के प्रकार):</h4>
+            <ol class="ncert-list">
+                <li><strong>1. System Software (सिस्टम सॉफ्टवेयर):</strong> यह कंप्यूटर हार्डवेयर को सीधे नियंत्रित और प्रबंधित करता है तथा एप्लीकेशन सॉफ्टवेयर को चलने के लिए प्लेटफॉर्म प्रदान करता है।
+                    <ul class="ncert-list mt-1 mb-1">
+                        <li><strong>Operating System (OS):</strong> यूज़र और हार्डवेयर के बीच सेतु (Interface) का काम करता है। जैसे: <em>Windows, Linux, macOS, Android, iOS</em>।</li>
+                        <li><strong>Language Translators:</strong> हाई-लेवल कोड को मशीनी कोड में बदलते हैं—<em>Compiler, Interpreter, Assembler</em>।</li>
+                        <li><strong>Device Drivers:</strong> विशेष हार्डवेयर (जैसे Printer, Graphics Card) को OS से संवाद करने योग्य बनाते हैं।</li>
+                    </ul>
+                </li>
+                <li><strong>2. Application Software (एप्लीकेशन सॉफ्टवेयर):</strong> ये सॉफ्टवेयर यूज़र की किसी विशिष्ट आवश्यकता या कार्य को पूरा करने के लिए बनाए जाते हैं। जैसे: <em>MS Office (Word, Excel, PowerPoint), Photoshop, Tally, VLC Media Player, Web Browsers</em>।</li>
+                <li><strong>3. Utility Software (यूटिलिटी सॉफ्टवेयर):</strong> ये कंप्यूटर के रखरखाव (Maintenance), सुरक्षा और प्रदर्शन को बेहतर बनाने में मदद करते हैं। जैसे: <em>Antivirus (Quick Heal, Windows Defender), Disk Defragmenter, WinRAR/WinZip (File Compression), Backup Tools</em>।</li>
+            </ol>
+        </section>
+
+        <!-- ============================================================
+             SECTION 3: STORAGE DEVICES IN DETAIL WITH TYPES
+             ============================================================ -->
+        <section id="sec-storage" class="ncert-chapter topic-section">
+            <span class="chapter-badge">Unit 3: Computer Memory &amp; Storage</span>
+            <h2 class="section-title"><i class="fa-solid fa-hard-drive text-primary-600"></i> Storage Devices in Detail with Types</h2>
+
+            <p>कंप्यूटर में डेटा, निर्देशों और परिणामों को अस्थायी (Temporary) या स्थायी (Permanent) रूप से सुरक्षित रखने के लिए जिन उपकरणों का उपयोग किया जाता है, उन्हें <strong>Storage Devices (Memory)</strong> कहते हैं। कंप्यूटर की संपूर्ण मेमोरी को मुख्यतः दो वर्गों में बांटा जाता है: <strong>Primary Memory (Main Memory)</strong> और <strong>Secondary Storage (Auxiliary Memory)</strong>।</p>
+
+            <!-- SVG Diagram: Memory Hierarchy Pyramid -->
+            <div class="diagram-box">
+                <div class="font-bold text-gray-800 mb-3">Figure 3.1: Computer Memory Hierarchy (Speed, Cost &amp; Capacity Trade-off)</div>
+                <svg viewBox="0 0 740 245" class="w-full max-w-3xl mx-auto h-auto" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <marker id="arrUp" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+                            <path d="M0,8 L4,0 L8,8 z" fill="#dc2626"/>
+                        </marker>
+                        <marker id="arrDown" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+                            <path d="M0,0 L4,8 L8,0 z" fill="#16a34a"/>
+                        </marker>
+                    </defs>
+                    <!-- Pyramid Layers -->
+                    <polygon points="370,15 305,58 435,58" fill="#dc2626" stroke="#fff" stroke-width="2"/>
+                    <text x="370" y="48" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">CPU Registers</text>
+
+                    <polygon points="305,58 435,58 475,100 265,100" fill="#ea580c" stroke="#fff" stroke-width="2"/>
+                    <text x="370" y="84" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Cache Memory (L1, L2, L3)</text>
+
+                    <polygon points="265,100 475,100 520,145 220,145" fill="#2563eb" stroke="#fff" stroke-width="2"/>
+                    <text x="370" y="128" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Main Memory (RAM / ROM)</text>
+
+                    <polygon points="220,145 520,145 565,190 175,190" fill="#0d9488" stroke="#fff" stroke-width="2"/>
+                    <text x="370" y="173" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Secondary Storage (SSD, HDD, Optical)</text>
+
+                    <polygon points="175,190 565,190 610,235 130,235" fill="#475569" stroke="#fff" stroke-width="2"/>
+                    <text x="370" y="218" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Tertiary / Cloud &amp; Magnetic Tape</text>
+
+                    <!-- Left Arrow: Speed & Cost Increases Upwards -->
+                    <line x1="75" y1="220" x2="75" y2="30" stroke="#dc2626" stroke-width="3" marker-end="url(#arrUp)"/>
+                    <text x="65" y="115" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c" transform="rotate(-90 65 115)">Speed &amp; Cost Increases</text>
+
+                    <!-- Right Arrow: Storage Capacity Increases Downwards -->
+                    <line x1="665" y1="30" x2="665" y2="220" stroke="#16a34a" stroke-width="3" marker-end="url(#arrDown)"/>
+                    <text x="682" y="125" text-anchor="middle" font-size="11" font-weight="800" fill="#15803d" transform="rotate(90 682 125)">Storage Capacity Increases</text>
+                </svg>
+            </div>
+
+            <h3 class="sub-title">3.1 Primary Memory (Main / Internal Memory)</h3>
+            <p>प्राइमरी मेमोरी सीधे <strong>CPU</strong> के संपर्क में होती है। इसकी गति बहुत अधिक होती है लेकिन संग्रहण क्षमता (Capacity) सीमित होती है।</p>
+
+            <!-- Registers & Cache -->
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h4 class="mini-title m-0" style="margin:0;">A. Registers &amp; Cache Memory</h4>
+                    <span class="tag-pill">Ultra-Fast Volatile Memory</span>
+                </div>
+                <ul class="ncert-list text-sm m-0">
+                    <li><strong>CPU Registers:</strong> ये प्रोसेसर के बिल्कुल अंदर स्थित सबसे छोटी और <strong>सबसे तेज़ मेमोरी</strong> होती है, जो वर्तमान में चल रहे निर्देश और डेटा को क्षण भर के लिए पकड़कर रखती है।</li>
+                    <li><strong>Cache Memory:</strong> यह <strong>CPU और RAM के बीच</strong> एक बफर के रूप में कार्य करती है। यह बार-बार उपयोग होने वाले डेटा और निर्देशों को स्टोर रखती है ताकि CPU को बार-बार धीमी RAM तक न जाना पड़े। इसके तीन स्तर होते हैं: <strong>L1</strong> (सबसे तेज़ व सबसे छोटी), <strong>L2</strong>, और <strong>L3</strong>।</li>
+                </ul>
+            </div>
+
+            <!-- RAM -->
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h4 class="mini-title m-0" style="margin:0;">B. RAM (Random Access Memory)</h4>
+                    <span class="tag-pill">Volatile | Read/Write</span>
+                </div>
+                <p class="text-sm">RAM कंप्यूटर की मुख्य कार्यशील मेमोरी (Working Memory) है। वर्तमान में चल रहे सभी प्रोग्राम और फाइलें RAM में लोड होती हैं। यह <span class="highlight">Volatile (अस्थायी)</span> होती है—अर्थात बिजली जाते ही या कंप्यूटर बंद होते ही इसका सारा डेटा मिट जाता है।</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+                    <div class="bg-blue-50 p-3 rounded border border-blue-200 text-sm">
+                        <strong>1. SRAM (Static RAM):</strong> यह Flip-Flops (ट्रांजिस्टर) से बनती है। इसे बार-बार Refresh करने की जरूरत नहीं होती। यह बहुत तेज़ और महंगी होती है। <em>उपयोग: Cache Memory में।</em>
+                    </div>
+                    <div class="bg-blue-50 p-3 rounded border border-blue-200 text-sm">
+                        <strong>2. DRAM (Dynamic RAM):</strong> यह Capacitors और Transistors से बनती है। इसे प्रति सेकंड हजारों बार Refresh करना पड़ता है। यह सस्ती और अधिक क्षमता वाली होती है। <em>उपयोग: सिस्टम की मुख्य RAM (DDR4, DDR5)।</em>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROM -->
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h4 class="mini-title m-0" style="margin:0;">C. ROM (Read Only Memory)</h4>
+                    <span class="tag-pill">Non-Volatile | Permanent Firmware</span>
+                </div>
+                <p class="text-sm">ROM एक <span class="highlight">Non-Volatile (स्थायी)</span> मेमोरी है—बिजली बंद होने पर भी इसका डेटा सुरक्षित रहता है। इसमें कंप्यूटर को चालू (Boot) करने के लिए आवश्यक स्थायी प्रोग्राम <strong>BIOS / UEFI (Firmware)</strong> स्टोर रहता है।</p>
+                <ul class="ncert-list text-sm m-0">
+                    <li><strong>PROM (Programmable ROM):</strong> इसे खरीदते समय खाली लिया जाता है और यूज़र विशेष मशीन से इसमें केवल <strong>एक बार</strong> डेटा लिख सकता है; बाद में बदला नहीं जा सकता।</li>
+                    <li><strong>EPROM (Erasable Programmable ROM):</strong> इसमें लिखे डेटा को <strong>पराबैंगनी किरणों (Ultraviolet Light - UV Rays)</strong> की सहायता से मिटाकर पुनः लिखा जा सकता है।</li>
+                    <li><strong>EEPROM (Electrically Erasable Programmable ROM):</strong> इसमें डेटा को बिना चिप निकाले <strong>विद्युत संकेतों (Electrical Signals)</strong> द्वारा मिटाकर हजारों बार पुनः लिखा जा सकता है (आधुनिक BIOS और Flash Memory इसी पर आधारित हैं)।</li>
+                </ul>
+            </div>
+
+            <h3 class="sub-title">3.2 Secondary Storage Devices (Auxiliary / Permanent Storage)</h3>
+            <p>सेकेंडरी स्टोरेज <span class="highlight">Non-Volatile (स्थायी)</span> होता है, जिसका उपयोग बड़ी मात्रा में फाइलों, ऑपरेटिंग सिस्टम, फोटो, वीडियो और सॉफ्टवेयर को लंबे समय तक सुरक्षित रखने के लिए किया जाता है। तकनीकी आधार पर इसके <strong>4 मुख्य प्रकार</strong> हैं:</p>
+
+            <div class="ncert-table-wrapper">
+                <table class="ncert-table">
+                    <thead>
+                        <tr>
+                            <th>Storage Category</th>
+                            <th>Technology &amp; Working</th>
+                            <th>Major Devices &amp; Capacity</th>
+                            <th>Key Advantages / Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Magnetic Storage</strong></td>
+                            <td>डेटा को चुंबकीय क्षेत्र (Magnetic Polarity) के रूप में घूमती हुई डिस्क (Platters) या चुंबकीय फीते पर रीड/राइट हेड द्वारा स्टोर किया जाता है।</td>
+                            <td>• <strong>HDD (Hard Disk Drive):</strong> 500 GB से 20+ TB<br>• <strong>Magnetic Tape:</strong> Sequential Access (बैकअप के लिए)<br>• <strong>Floppy Disk:</strong> 1.44 MB (अब अप्रचलित)</td>
+                            <td>• प्रति GB सबसे सस्ती कीमत और विशाल क्षमता।<br>• यांत्रिक पुर्जे घूमने के कारण SSD से धीमी और गिरने पर खराब होने का खतरा।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Optical Storage</strong></td>
+                            <td>प्लास्टिक डिस्क की सतह पर सूक्ष्म गड्ढे (Pits &amp; Lands) बनाकर <strong>Laser Beam (लेज़र किरण)</strong> की मदद से डेटा पढ़ा और लिखा जाता है।</td>
+                            <td>• <strong>CD (Compact Disc):</strong> ~700 MB<br>• <strong>DVD (Digital Versatile Disc):</strong> 4.7 GB से 17 GB<br>• <strong>Blu-ray Disc (BD):</strong> 25 GB से 128 GB (Blue-Violet Laser)</td>
+                            <td>• पोर्टेबल और सस्ता।<br>• प्रकार: <strong>ROM</strong> (Read Only), <strong>R</strong> (Recordable once), <strong>RW</strong> (Rewritable)।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Solid-State / Flash Storage</strong></td>
+                            <td>इसमें कोई भी घूमने वाला यांत्रिक पुर्जा (No Moving Parts) नहीं होता। यह इलेक्ट्रॉनिक <strong>NAND Flash Memory Chips</strong> (EEPROM तकनीक) पर काम करता है।</td>
+                            <td>• <strong>SSD (Solid State Drive):</strong> SATA SSD &amp; NVMe M.2 SSD (256 GB – 8 TB)<br>• <strong>USB Flash Drive (Pen Drive):</strong> 8 GB – 1 TB<br>• <strong>Memory Cards (SD / MicroSD)</strong></td>
+                            <td>• <strong>अत्यधिक तेज़ गति</strong> (HDD से 5x–30x तेज़)।<br>• कम बिजली खपत, शोर रहित और झटकों से सुरक्षित (Shockproof)।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4. Cloud Storage</strong></td>
+                            <td>डेटा आपके कंप्यूटर के बजाय इंटरनेट के माध्यम से रिमोट डेटा सेंटर के शक्तिशाली सर्वरों पर स्टोर होता है।</td>
+                            <td>Google Drive, Microsoft OneDrive, Apple iCloud, Dropbox, AWS S3</td>
+                            <td>• दुनिया में कहीं से भी, किसी भी डिवाइस पर एक्सेस संभव।<br>• इंटरनेट कनेक्शन अनिवार्य है।</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="sub-title">3.3 Computer Memory Measurement Units</h3>
+            <p>कंप्यूटर मेमोरी की सबसे छोटी इकाई <strong>Bit (Binary Digit: <span class="inline-code">0</span> या <span class="inline-code">1</span>)</strong> होती है। परीक्षा के लिए सभी इकाइयों का क्रम याद रखना आवश्यक है:</p>
+            <div class="ncert-table-wrapper">
+                <table class="ncert-table">
+                    <thead>
+                        <tr>
+                            <th>Unit</th>
+                            <th>Equivalent Value</th>
+                            <th>Unit</th>
+                            <th>Equivalent Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1 Bit</strong></td>
+                            <td><span class="inline-code">0</span> or <span class="inline-code">1</span> (Smallest Unit)</td>
+                            <td><strong>1 Megabyte (MB)</strong></td>
+                            <td><span class="inline-code">1024 KB</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>1 Nibble</strong></td>
+                            <td><span class="inline-code">4 Bits</span></td>
+                            <td><strong>1 Gigabyte (GB)</strong></td>
+                            <td><span class="inline-code">1024 MB</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>1 Byte (B)</strong></td>
+                            <td><span class="inline-code">8 Bits</span> (2 Nibbles)</td>
+                            <td><strong>1 Terabyte (TB)</strong></td>
+                            <td><span class="inline-code">1024 GB</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>1 Kilobyte (KB)</strong></td>
+                            <td><span class="inline-code">1024 Bytes</span> ($2^{10}$)</td>
+                            <td><strong>1 Petabyte (PB)</strong></td>
+                            <td><span class="inline-code">1024 TB</span> (फिर EB, ZB, YB)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Interactive Memory Unit Converter -->
+            <div class="terminal-sim">
+                <div class="terminal-header">
+                    <span><i class="fa-solid fa-arrows-rotate text-green-400 mr-2"></i>Interactive Memory Unit Converter (Binary 1024 Base)</span>
+                    <span>Bits, Bytes, KB, MB, GB, TB</span>
+                </div>
+                <div class="sim-controls">
+                    <label class="text-xs font-bold text-gray-700">Value:</label>
+                    <input type="number" id="memVal" class="sim-input w-28" value="2" min="0" step="any">
+                    <select id="memUnit" class="sim-select" onchange="convertMemory()">
+                        <option value="bit">Bits</option>
+                        <option value="byte">Bytes (B)</option>
+                        <option value="kb">Kilobytes (KB)</option>
+                        <option value="mb">Megabytes (MB)</option>
+                        <option value="gb" selected>Gigabytes (GB)</option>
+                        <option value="tb">Terabytes (TB)</option>
+                    </select>
+                    <button class="sim-btn" onclick="convertMemory()">Convert Units</button>
+                </div>
+                <div id="memOutput" class="terminal-body">Input: 2 GB
+--------------------------------------------------
+Bits       : 17179869184 bits
+Bytes (B)  : 2147483648 Bytes
+Kilobytes  : 2097152 KB
+Megabytes  : 2048 MB
+Gigabytes  : 2 GB
+Terabytes  : 0.001953 TB</div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 4: HARDWARE PARTS IN DETAIL
+             ============================================================ -->
+        <section id="sec-hardware" class="ncert-chapter topic-section">
+            <span class="chapter-badge">Unit 4: Computer Anatomy</span>
+            <h2 class="section-title"><i class="fa-solid fa-screwdriver-wrench text-primary-600"></i> Hardware Parts in Detail</h2>
+
+            <p>एक कंप्यूटर कैबिनेट (System Unit) के अंदर और बाहर अनेक महत्वपूर्ण हार्डवेयर घटक आपस में मिलकर कार्य करते हैं। आइए प्रत्येक प्रमुख हार्डवेयर पुर्जे को विस्तार से समझते हैं:</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 my-4">
+                <!-- 1. Motherboard -->
+                <div class="detail-card m-0" style="margin:0;">
+                    <div class="detail-card-header">
+                        <h3 class="sub-title m-0 text-base" style="margin:0; font-size:1.15rem;">4.1 Motherboard (System Board)</h3>
+                        <span class="tag-pill">Backbone / PCB</span>
+                    </div>
+                    <p class="text-sm m-0">यह कंप्यूटर का मुख्य <strong>Printed Circuit Board (PCB)</strong> है जिसे कंप्यूटर की रीढ़ की हड्डी कहा जाता है। CPU, RAM, Storage Drives, GPU, SMPS और सभी बाहरी पोर्ट्स इसी पर जुड़े होते हैं। इसमें तांबे की सूक्ष्म लाइनें होती हैं जिन्हें <strong>Buses (Data Bus, Address Bus, Control Bus)</strong> कहते हैं, जो सभी घटकों के बीच डेटा और बिजली पहुँचाती हैं।</p>
+                </div>
+
+                <!-- 2. SMPS / PSU -->
+                <div class="detail-card m-0" style="margin:0;">
+                    <div class="detail-card-header">
+                        <h3 class="sub-title m-0 text-base" style="margin:0; font-size:1.15rem;">4.2 SMPS (Power Supply Unit)</h3>
+                        <span class="tag-pill">AC to DC Converter</span>
+                    </div>
+                    <p class="text-sm m-0"><strong>Switched-Mode Power Supply (SMPS)</strong> घर के बिजली सॉकेट से आने वाली उच्च वोल्टेज <strong>AC (Alternating Current - 220V)</strong> को कंप्यूटर के नाजुक घटकों के लिए सुरक्षित कम वोल्टेज <strong>DC (Direct Current: +3.3V, +5V, +12V)</strong> में बदलता है और पूरे सिस्टम में वितरित करता है।</p>
+                </div>
+
+                <!-- 3. CPU -->
+                <div class="detail-card m-0" style="margin:0;">
+                    <div class="detail-card-header">
+                        <h3 class="sub-title m-0 text-base" style="margin:0; font-size:1.15rem;">4.3 CPU (Central Processing Unit)</h3>
+                        <span class="tag-pill">Brain of Computer</span>
+                    </div>
+                    <p class="text-sm m-0">यह मदरबोर्ड के <strong>CPU Socket</strong> पर लगने वाली मुख्य चिप (Microprocessor) है जो सभी गणितीय, तार्किक और नियंत्रण संबंधी निर्देशों को निष्पादित करती है। (अगले यूनिट में इसकी विस्तृत व्याख्या है)।</p>
+                </div>
+
+                <!-- 4. RAM Modules -->
+                <div class="detail-card m-0" style="margin:0;">
+                    <div class="detail-card-header">
+                        <h3 class="sub-title m-0 text-base" style="margin:0; font-size:1.15rem;">4.4 RAM Sticks (DIMM / SO-DIMM)</h3>
+                        <span class="tag-pill">Primary Slots</span>
+                    </div>
+                    <p class="text-sm m-0">ये मदरबोर्ड के <strong>Memory Slots</strong> में लगने वाली आयताकार चिप-स्ट्रिप्स हैं। डेस्कटॉप में <strong>DIMM</strong> और लैपटॉप में छोटे आकार की <strong>SO-DIMM</strong> RAM लगती है (जैसे DDR4, DDR5)। अधिक RAM होने से मल्टीटास्किंग तेज़ होती है।</p>
+                </div>
+
+                <!-- 5. GPU -->
+                <div class="detail-card m-0" style="margin:0;">
+                    <div class="detail-card-header">
+                        <h3 class="sub-title m-0 text-base" style="margin:0; font-size:1.15rem;">4.5 GPU (Graphics Card)</h3>
+                        <span class="tag-pill">Visual &amp; AI Processor</span>
+                    </div>
+                    <p class="text-sm m-0"><strong>Graphics Processing Unit (GPU)</strong> स्क्रीन पर उच्च-गुणवत्ता वाले चित्र, 3D एनिमेशन, वीडियो रेंडरिंग और गेमिंग ग्राफिक्स तैयार करने का कार्य करता है। यह दो प्रकार का होता है: <em>Integrated GPU</em> (CPU के अंदर) और <em>Dedicated GPU</em> (जैसे NVIDIA RTX, AMD Radeon जो PCIe स्लॉट में लगता है)।</p>
+                </div>
+
+                <!-- 6. Cooling System -->
+                <div class="detail-card m-0" style="margin:0;">
+                    <div class="detail-card-header">
+                        <h3 class="sub-title m-0 text-base" style="margin:0; font-size:1.15rem;">4.6 Heat Sink &amp; Cooling Fan</h3>
+                        <span class="tag-pill">Thermal Management</span>
+                    </div>
+                    <p class="text-sm m-0">प्रोसेसर और GPU काम करते समय बहुत अधिक गर्मी पैदा करते हैं। उन्हें जलने और धीमे होने (Thermal Throttling) से बचाने के लिए एल्युमिनियम/तांबे का <strong>Heat Sink</strong>, <strong>Thermal Paste</strong>, <strong>Cooling Fans</strong> या <strong>Liquid Cooler</strong> लगाया जाता है।</p>
+                </div>
+
+                <!-- 7. CMOS Battery -->
+                <div class="detail-card m-0" style="margin:0;">
+                    <div class="detail-card-header">
+                        <h3 class="sub-title m-0 text-base" style="margin:0; font-size:1.15rem;">4.7 CMOS Battery</h3>
+                        <span class="tag-pill">3V Lithium Cell (CR2032)</span>
+                    </div>
+                    <p class="text-sm m-0">मदरबोर्ड पर लगी यह छोटी सिक्के जैसी बैटरी कंप्यूटर के बंद रहने पर भी <strong>CMOS चिप</strong> को बिजली देती रहती है, जिससे कंप्यूटर की <strong>तारीख (Date), समय (System Clock) और BIOS सेटिंग्स</strong> सुरक्षित रहती हैं।</p>
+                </div>
+
+                <!-- 8. NIC & Expansion Slots -->
+                <div class="detail-card m-0" style="margin:0;">
+                    <div class="detail-card-header">
+                        <h3 class="sub-title m-0 text-base" style="margin:0; font-size:1.15rem;">4.8 Expansion Slots &amp; NIC / Sound Card</h3>
+                        <span class="tag-pill">PCIe / M.2 Slots</span>
+                    </div>
+                    <p class="text-sm m-0">मदरबोर्ड पर <strong>PCIe (Peripheral Component Interconnect Express)</strong> स्लॉट्स होते हैं जिनमें Graphics Card, Sound Card, या <strong>NIC (Network Interface Card)</strong> लगाया जाता है। <strong>M.2 Slot</strong> का उपयोग सुपरफास्ट NVMe SSD लगाने के लिए किया जाता है।</p>
+                </div>
+            </div>
+
+            <h3 class="sub-title">4.9 External Ports &amp; Connectors (Back Panel)</h3>
+            <div class="ncert-table-wrapper">
+                <table class="ncert-table">
+                    <thead>
+                        <tr>
+                            <th>Port Name</th>
+                            <th>Full Form / Type</th>
+                            <th>Primary Usage</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>USB Port</strong></td>
+                            <td>Universal Serial Bus (Type-A, Type-C, USB 3.0/4)</td>
+                            <td>कीबोर्ड, माउस, पेन ड्राइव, प्रिंटर, मोबाइल चार्जिंग और डेटा ट्रांसफर।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>HDMI / DisplayPort / VGA</strong></td>
+                            <td>High-Definition Multimedia Interface</td>
+                            <td>मॉनिटर, टीवी या प्रोजेक्टर को वीडियो (और HDMI में ऑडियो भी) आउटपुट भेजने के लिए।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ethernet Port (RJ-45)</strong></td>
+                            <td>Registered Jack-45</td>
+                            <td>LAN केबल द्वारा कंप्यूटर को सीधे राउटर या स्विच से जोड़ने के लिए।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3.5 mm Audio Jacks</strong></td>
+                            <td>TRS Connectors</td>
+                            <td>स्पीकर, हेडफ़ोन (हरा पोर्ट) और माइक्रोफ़ोन (गुलाबी पोर्ट) जोड़ने के लिए।</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 5: PROCESSORS (CPU) IN DETAIL
+             ============================================================ -->
+        <section id="sec-processors" class="ncert-chapter topic-section">
+            <span class="chapter-badge">Unit 5: Brain of the Computer</span>
+            <h2 class="section-title"><i class="fa-solid fa-microchip text-primary-600"></i> Processors (CPU) in Detail</h2>
+
+            <p><strong>Processor</strong> या <strong>Microprocessor (CPU – Central Processing Unit)</strong> एक जटिल एकीकृत परिपथ (Silicon Integrated Circuit) है जो कंप्यूटर के सभी निर्देशों को पढ़ता है, समझता है और निष्पादित करता है। इसमें अरबों सूक्ष्म ट्रांजिस्टर लगे होते हैं।</p>
+
+            <h3 class="sub-title">5.1 Internal Architecture of a Processor (3 Main Components)</h3>
+            <ol class="ncert-list">
+                <li><strong>1. ALU (Arithmetic and Logic Unit):</strong> यह प्रोसेसर का गणना विभाग है। यह दो तरह के कार्य करता है:
+                    <ul class="ncert-list mt-1 mb-1">
+                        <li><em>Arithmetic Operations:</em> जोड़ (<span class="inline-code">+</span>), घटाव (<span class="inline-code">-</span>), गुणा (<span class="inline-code">*</span>), भाग (<span class="inline-code">/</span>)।</li>
+                        <li><em>Logical Operations:</em> तुलना करना (<span class="inline-code">&gt;, &lt;, ==, !=</span>) और बूलियन तर्क (<span class="inline-code">AND, OR, NOT</span>)।</li>
+                    </ul>
+                </li>
+                <li><strong>2. CU (Control Unit):</strong> यह कंप्यूटर का <strong>ट्रैफिक पुलिस या मैनेजर</strong> है। यह स्वयं कोई गणना नहीं करता, बल्कि मेमोरी से निर्देश लाता है, उन्हें डिकोड करता है और Control Signals भेजकर ALU, मेमोरी और I/O उपकरणों के बीच तालमेल (Coordination) बनाता है।</li>
+                <li><strong>3. Registers (रजिस्टर्स):</strong> ये CPU के अंदर बने उच्च-गति वाले छोटे स्टोरेज स्थान हैं। प्रमुख रजिस्टर्स हैं:
+                    <ul class="ncert-list mt-1 mb-1">
+                        <li><strong>PC (Program Counter):</strong> अगले निष्पादित होने वाले निर्देश का मेमोरी पता (Address) रखता है।</li>
+                        <li><strong>IR (Instruction Register):</strong> वर्तमान में चल रहे निर्देश को स्टोर करता है।</li>
+                        <li><strong>Accumulator (AC):</strong> ALU द्वारा की गई गणनाओं के मध्यवर्ती परिणामों को स्टोर करता है।</li>
+                        <li><strong>MAR &amp; MDR:</strong> मेमोरी एड्रेस और मेमोरी डेटा को अस्थायी रूप से संभालते हैं।</li>
+                    </ul>
+                </li>
+            </ol>
+
+            <h3 class="sub-title">5.2 Instruction Cycle (Fetch – Decode – Execute – Store)</h3>
+            <p>प्रोसेसर हर एक निर्देश को पूरा करने के लिए लगातार 4 चरणों का एक चक्र (Machine Cycle) दोहराता है:</p>
+
+            <!-- SVG Diagram: Instruction Cycle -->
+            <div class="diagram-box">
+                <div class="font-bold text-gray-800 mb-3">Figure 5.1: CPU Instruction Cycle (Fetch - Decode - Execute - Store)</div>
+                <svg viewBox="0 0 740 125" class="w-full max-w-3xl mx-auto h-auto" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <marker id="arrCycle" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
+                            <path d="M0,0 L0,6 L8,3 z" fill="#1976d2"/>
+                        </marker>
+                    </defs>
+                    <rect x="15" y="25" width="150" height="72" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+                    <text x="90" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">1. FETCH</text>
+                    <text x="90" y="74" text-anchor="middle" font-size="10" fill="#1e40af">Get instruction from RAM</text>
+
+                    <line x1="165" y1="61" x2="198" y2="61" stroke="#1976d2" stroke-width="3" marker-end="url(#arrCycle)"/>
+
+                    <rect x="202" y="25" width="150" height="72" rx="10" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>
+                    <text x="277" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="#854d0e">2. DECODE</text>
+                    <text x="277" y="74" text-anchor="middle" font-size="10" fill="#854d0e">CU interprets meaning</text>
+
+                    <line x1="352" y1="61" x2="385" y2="61" stroke="#1976d2" stroke-width="3" marker-end="url(#arrCycle)"/>
+
+                    <rect x="389" y="25" width="150" height="72" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+                    <text x="464" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="#166534">3. EXECUTE</text>
+                    <text x="464" y="74" text-anchor="middle" font-size="10" fill="#166534">ALU performs operation</text>
+
+                    <line x1="539" y1="61" x2="572" y2="61" stroke="#1976d2" stroke-width="3" marker-end="url(#arrCycle)"/>
+
+                    <rect x="576" y="25" width="150" height="72" rx="10" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2.5"/>
+                    <text x="651" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="#581c87">4. STORE</text>
+                    <text x="651" y="74" text-anchor="middle" font-size="10" fill="#6b21a8">Write result back to RAM</text>
+                </svg>
+            </div>
+
+            <h3 class="sub-title">5.3 Important Specifications of a Processor</h3>
+            <ul class="ncert-list">
+                <li><strong>Clock Speed (क्लॉक स्पीड):</strong> यह बताती है कि प्रोसेसर प्रति सेकंड कितने चक्र (Cycles) पूरे कर सकता है। इसे <strong>GHz (Gigahertz)</strong> में मापा जाता है (जैसे <span class="inline-code">3.5 GHz</span> का अर्थ है प्रति सेकंड 3.5 अरब चक्र)।</li>
+                <li><strong>Cores (कोर्स):</strong> एक कोर अपने आप में एक स्वतंत्र प्रोसेसिंग यूनिट है। आधुनिक प्रोसेसर में एक ही चिप पर कई कोर होते हैं: <strong>Dual-Core (2)</strong>, <strong>Quad-Core (4)</strong>, <strong>Hexa-Core (6)</strong>, <strong>Octa-Core (8)</strong> आदि, जिससे समानांतर कार्य (Multitasking) अत्यधिक तेज़ होता है।</li>
+                <li><strong>Threads &amp; Hyper-Threading:</strong> यह तकनीक एक भौतिक कोर को ऑपरेटिंग सिस्टम के सामने दो तार्किक कोर (2 Threads) के रूप में काम करने देती है।</li>
+                <li><strong>Word Size (32-bit vs 64-bit):</strong> यह बताता है कि प्रोसेसर एक बार में कितने बिट्स का डेटा प्रोसेस कर सकता है। <strong>32-bit</strong> प्रोसेसर अधिकतम <strong>4 GB RAM</strong> ही सपोर्ट करता है, जबकि <strong>64-bit</strong> प्रोसेसर कई टेराबाइट्स RAM और तेज़ गणनाएँ सपोर्ट करता है।</li>
+            </ul>
+
+            <h3 class="sub-title">5.4 Processor Architectures: RISC vs CISC &amp; Popular Families</h3>
+            <div class="ncert-table-wrapper">
+                <table class="ncert-table">
+                    <thead>
+                        <tr>
+                            <th>Basis</th>
+                            <th>RISC<br><small>(Reduced Instruction Set Computer)</small></th>
+                            <th>CISC<br><small>(Complex Instruction Set Computer)</small></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Instruction Complexity</strong></td>
+                            <td>छोटे, सरल और निश्चित लंबाई के निर्देश जो आमतौर पर <strong>1 Clock Cycle</strong> में पूरे होते हैं।</td>
+                            <td>जटिल और परिवर्तनशील लंबाई के निर्देश जो कई Clock Cycles ले सकते हैं।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Power Consumption</strong></td>
+                            <td>बहुत <strong>कम बिजली</strong> की खपत और कम गर्मी।</td>
+                            <td>अपेक्षाकृत <strong>अधिक बिजली</strong> की खपत।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Primary Use &amp; Examples</strong></td>
+                            <td>स्मार्टफोन, टैबलेट और आधुनिक लैपटॉप — <strong>ARM Processors, Apple M-Series (M1/M2/M3/M4), Qualcomm Snapdragon</strong>।</td>
+                            <td>डेस्कटॉप, लैपटॉप और भारी सर्वर — <strong>x86 / x64 Architecture: Intel Core (i3, i5, i7, i9), AMD Ryzen (3, 5, 7, 9)</strong>।</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+<div class="code-block"><span class="code-comment"># Quick Classification of Modern Consumer &amp; Server Processors</span>
+1. Intel Family : Pentium / Celeron (Basic) -> Core i3 -> Core i5 -> Core i7 -> Core i9 (High-End) | Xeon (Servers)
+2. AMD Family   : Athlon (Basic) -> Ryzen 3 -> Ryzen 5 -> Ryzen 7 -> Ryzen 9 (High-End) | EPYC / Threadripper (Workstations)
+3. ARM Family   : Apple Silicon (M1/M2/M3/M4), Qualcomm Snapdragon, MediaTek Dimensity (Mobile &amp; Ultra-Efficient Laptops)</div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 6: NETWORK DEVICES IN DETAIL
+             ============================================================ -->
+        <section id="sec-network" class="ncert-chapter topic-section">
+            <span class="chapter-badge">Unit 6: Computer Networking Hardware</span>
+            <h2 class="section-title"><i class="fa-solid fa-network-wired text-primary-600"></i> Network Devices in Detail</h2>
+
+            <p><strong>Network Devices (नेटवर्क उपकरण)</strong> वे विशेष हार्डवेयर हैं जो कई कंप्यूटरों और नेटवर्कों को आपस में जोड़ने, कमजोर सिग्नल को मजबूत करने, डेटा को फ़िल्टर करने और सुरक्षित रूप से सही गंतव्य तक पहुँचाने का कार्य करते हैं।</p>
+
+            <!-- OSI Layer Quick Visual -->
+            <div class="diagram-box">
+                <div class="font-bold text-gray-800 mb-3">Figure 6.1: Network Devices Mapped to OSI Model Layers</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-left">
+                    <div class="bg-white border-2 border-slate-400 rounded-lg p-3">
+                        <div class="text-xs font-bold uppercase text-slate-600">Layer 1: Physical Layer</div>
+                        <div class="font-extrabold text-primary-700 text-base mt-1">Repeater, Hub, Modem</div>
+                        <div class="text-xs text-gray-600 mt-1">केवल सिग्नल / Bits (0, 1) पर काम करते हैं; कोई एड्रेस नहीं पढ़ते।</div>
+                    </div>
+                    <div class="bg-white border-2 border-blue-500 rounded-lg p-3">
+                        <div class="text-xs font-bold uppercase text-blue-700">Layer 2: Data Link Layer</div>
+                        <div class="font-extrabold text-primary-700 text-base mt-1">NIC, Bridge, Switch, WAP</div>
+                        <div class="text-xs text-gray-600 mt-1"><strong>MAC Address</strong> (Physical Address) और Frames को समझते हैं।</div>
+                    </div>
+                    <div class="bg-white border-2 border-green-600 rounded-lg p-3">
+                        <div class="text-xs font-bold uppercase text-green-700">Layer 3: Network Layer</div>
+                        <div class="font-extrabold text-green-700 text-base mt-1">Router</div>
+                        <div class="text-xs text-gray-600 mt-1"><strong>IP Address</strong> (Logical Address) और Packets की Routing करता है।</div>
+                    </div>
+                    <div class="bg-white border-2 border-red-600 rounded-lg p-3">
+                        <div class="text-xs font-bold uppercase text-red-700">All 7 Layers (Up to App)</div>
+                        <div class="font-extrabold text-red-700 text-base mt-1">Gateway</div>
+                        <div class="text-xs text-gray-600 mt-1">अलग-अलग प्रोटोकॉल वाले नेटवर्कों को जोड़ने वाला <strong>Protocol Converter</strong>।</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Cards for All Network Devices -->
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h3 class="sub-title m-0" style="margin:0;">6.1 NIC (Network Interface Card / LAN Card)</h3>
+                    <span class="tag-pill">OSI Layer 1 &amp; 2 | MAC Address</span>
+                </div>
+                <p class="m-0">यह कंप्यूटर के मदरबोर्ड पर लगा वह हार्डवेयर कार्ड है जो कंप्यूटर को किसी नेटवर्क (Ethernet केबल या Wi-Fi) से जुड़ने योग्य बनाता है। हर NIC कार्ड पर निर्माता द्वारा एक अद्वितीय <strong>48-bit स्थायी पता</strong> अंकित होता है जिसे <span class="highlight">MAC Address (Media Access Control)</span> कहते हैं।</p>
+            </div>
+
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h3 class="sub-title m-0" style="margin:0;">6.2 Repeater</h3>
+                    <span class="tag-pill">OSI Layer 1 (Physical)</span>
+                </div>
+                <p class="m-0">लंबी दूरी तय करने पर केबल या वायरलेस सिग्नल कमजोर (Attenuate) हो जाते हैं। <strong>Repeater</strong> एक 2-पोर्ट वाला उपकरण है जो कमजोर सिग्नल को ग्रहण कर उसे उसकी <strong>मूल शक्ति में पुनः उत्पन्न (Regenerate)</strong> करता है और आगे भेजता है। ध्यान दें: यह Amplifier की तरह Noise नहीं बढ़ाता, बल्कि सिग्नल को नए सिरे से बिट-दर-बिट बनाता है।</p>
+            </div>
+
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h3 class="sub-title m-0" style="margin:0;">6.3 Hub (Multiport Repeater)</h3>
+                    <span class="tag-pill">OSI Layer 1 | Broadcast Only</span>
+                </div>
+                <p class="mb-2"><strong>Hub</strong> का उपयोग Star Topology में कई कंप्यूटरों को एक साथ जोड़ने के लिए होता है। इसे <em>Dumb Device</em> कहते हैं क्योंकि यह किसी भी कंप्यूटर का पता नहीं जानता। एक पोर्ट पर आने वाले डेटा को यह <span class="highlight">अन्य सभी पोर्ट्स पर Broadcast</span> कर देता है, जिससे Collisions बढ़ते हैं और सुरक्षा कम होती है। यह <strong>Half-Duplex</strong> मोड में काम करता है।</p>
+                <p class="text-sm m-0"><strong>Types:</strong> <em>Passive Hub</em> (बिना बिजली के साधारण कनेक्टर), <em>Active Hub</em> (सिग्नल रीजेनरेट करता है), और <em>Intelligent Hub</em> (ट्रैफिक मॉनिटरिंग के साथ)।</p>
+            </div>
+
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h3 class="sub-title m-0" style="margin:0;">6.4 Bridge</h3>
+                    <span class="tag-pill">OSI Layer 2 | MAC Filtering</span>
+                </div>
+                <p class="m-0"><strong>Bridge</strong> एक 2-पोर्ट वाला स्मार्ट उपकरण है जो एक ही प्रोटोकॉल पर चलने वाले <strong>दो समान LAN सेगमेंट्स</strong> को जोड़ता है। यह प्रत्येक डिवाइस का <strong>MAC Address</strong> याद रखता है और अनावश्यक डेटा को दूसरे सेगमेंट में जाने से रोकता (Filter करता) है, जिससे नेटवर्क ट्रैफिक और Collision Domain कम हो जाता है।</p>
+            </div>
+
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h3 class="sub-title m-0" style="margin:0;">6.5 Switch (Intelligent Hub / Multiport Bridge)</h3>
+                    <span class="tag-pill">OSI Layer 2 | Unicast &amp; Full-Duplex</span>
+                </div>
+                <p class="m-0"><strong>Switch</strong> आधुनिक LAN का सबसे महत्वपूर्ण और बुद्धिमान उपकरण है। यह अपनी <strong>MAC Address Table (CAM Table)</strong> की सहायता से आने वाले फ्रेम का Destination MAC Address पढ़ता है और उसे सभी को भेजने के बजाय <span class="highlight">केवल उसी निश्चित लक्ष्य पोर्ट (Unicast)</span> पर भेजता है। यह <strong>Full-Duplex</strong> मोड में काम करता है, त्रुटियाँ जांचता है और Data Collision को लगभग शून्य कर देता है।</p>
+            </div>
+
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h3 class="sub-title m-0" style="margin:0;">6.6 Router</h3>
+                    <span class="tag-pill">OSI Layer 3 | IP Routing</span>
+                </div>
+                <p class="m-0"><strong>Router</strong> दो या दो से अधिक <strong>अलग-अलग नेटवर्कों</strong> (जैसे आपके घर का LAN और बाहरी Internet/WAN) को जोड़ता है। यह <span class="highlight">IP Address (Logical Address)</span> और अपनी <strong>Routing Table</strong> के आधार पर यह निर्णय लेता है कि डेटा पैकेट को गंतव्य तक पहुँचाने के लिए <strong>सबसे छोटा और सबसे तेज़ रास्ता (Best Path)</strong> कौन सा है।</p>
+            </div>
+
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h3 class="sub-title m-0" style="margin:0;">6.7 Gateway</h3>
+                    <span class="tag-pill">All 7 OSI Layers | Protocol Converter</span>
+                </div>
+                <p class="m-0"><strong>Gateway</strong> किसी नेटवर्क का प्रवेश या निकास द्वार होता है। इसका उपयोग <strong>दो बिल्कुल भिन्न प्रोटोकॉल और आर्किटेक्चर (Dissimilar Networks)</strong> वाले नेटवर्कों को आपस में जोड़ने के लिए किया जाता है। यह एक नेटवर्क के प्रोटोकॉल को दूसरे नेटवर्क के प्रोटोकॉल में अनुवादित करता है, इसलिए इसे <strong>Protocol Converter</strong> कहा जाता है।</p>
+            </div>
+
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h3 class="sub-title m-0" style="margin:0;">6.8 Modem (Modulator – Demodulator) &amp; Wireless Access Point (WAP)</h3>
+                    <span class="tag-pill">Signal Conversion &amp; Wi-Fi</span>
+                </div>
+                <ul class="ncert-list text-sm m-0">
+                    <li><strong>Modem:</strong> कंप्यूटर के <strong>Digital Signals</strong> को टेलीफोन/ISP केबल पर भेजने के लिए <strong>Analog Signals</strong> में बदलता है (<em>Modulation</em>) और प्राप्तकर्ता के सिरे पर Analog को पुनः Digital में बदलता है (<em>Demodulation</em>)।</li>
+                    <li><strong>Wireless Access Point (WAP):</strong> यह एक वायर्ड नेटवर्क (Switch/Router) से जुड़कर <strong>Wi-Fi सिग्नल</strong> प्रसारित करता है ताकि मोबाइल, लैपटॉप और टैबलेट बिना तार के नेटवर्क से जुड़ सकें।</li>
+                </ul>
+            </div>
+
+            <!-- Master Comparison Table for Network Devices -->
+            <h3 class="sub-title">6.9 Quick Comparison Table: Hub vs Switch vs Router vs Gateway</h3>
+            <div class="ncert-table-wrapper">
+                <table class="ncert-table">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Hub</th>
+                            <th>Switch</th>
+                            <th>Router</th>
+                            <th>Gateway</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>OSI Layer</strong></td>
+                            <td>Layer 1 (Physical)</td>
+                            <td>Layer 2 (Data Link)</td>
+                            <td>Layer 3 (Network)</td>
+                            <td>Up to Layer 7 (All Layers)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Address Used</strong></td>
+                            <td>None</td>
+                            <td><strong>MAC Address</strong></td>
+                            <td><strong>IP Address</strong></td>
+                            <td>Protocol Translation</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Data Unit</strong></td>
+                            <td>Bits / Signals</td>
+                            <td>Frames</td>
+                            <td>Packets</td>
+                            <td>Messages / Any</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Communication</strong></td>
+                            <td>Broadcast (Half-Duplex)</td>
+                            <td>Unicast (Full-Duplex)</td>
+                            <td>Path Routing (Full-Duplex)</td>
+                            <td>Cross-Protocol Conversion</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Interactive Network Device Revision Inspector -->
+            <div class="terminal-sim">
+                <div class="terminal-header">
+                    <span><i class="fa-solid fa-terminal text-blue-400 mr-2"></i>Interactive Exam Quick-Check: Network Devices</span>
+                    <span>Select a Device</span>
+                </div>
+                <div class="sim-controls">
+                    <label class="text-xs font-bold text-gray-700">Choose Device:</label>
+                    <select id="netDevSelect" class="sim-select" onchange="inspectNetDevice()">
+                        <option value="nic">NIC (LAN Card)</option>
+                        <option value="repeater">Repeater</option>
+                        <option value="hub">Hub</option>
+                        <option value="bridge">Bridge</option>
+                        <option value="switch" selected>Switch</option>
+                        <option value="router">Router</option>
+                        <option value="gateway">Gateway</option>
+                        <option value="modem">Modem</option>
+                    </select>
+                    <button class="sim-btn" onclick="inspectNetDevice()">Inspect</button>
+                </div>
+                <div id="netDevOutput" class="terminal-body">Device         : SWITCH (Intelligent Multiport Bridge)
+OSI Layer      : Layer 2 (Data Link Layer)
+Address Used   : MAC Address (CAM Table)
+Mode           : Full-Duplex | Unicast Delivery
+Exam Key Fact  : Sends frames ONLY to the intended destination port (Zero Collision).</div>
+            </div>
+
+            <div class="ncert-box ncert-tip">
+                <div class="ncert-box-title text-green-800"><i class="fa-solid fa-check-double"></i> Ultimate Revision Checklist (Basics of Computer)</div>
+                <ul class="ncert-list text-sm m-0">
+                    <li><strong>Generations (V-T-I-M-A):</strong> 1st Vacuum Tube &rarr; 2nd Transistor &rarr; 3rd IC &rarr; 4th Microprocessor (VLSI) &rarr; 5th AI (ULSI)।</li>
+                    <li><strong>Memory Rule:</strong> RAM &amp; Cache = Volatile (अस्थायी); ROM, HDD, SSD, Optical Discs = Non-Volatile (स्थायी)।</li>
+                    <li><strong>CPU Cycle:</strong> Fetch &rarr; Decode &rarr; Execute &rarr; Store (Managed by CU, ALU &amp; Registers)।</li>
+                    <li><strong>Network Devices:</strong> Hub (L1 Broadcast) &rarr; Switch (L2 MAC) &rarr; Router (L3 IP) &rarr; Gateway (Protocol Converter) &rarr; Modem (Analog &harr; Digital)।</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="w-full mt-12 pt-6 border-t border-gray-300 text-center pb-8">
+            <p class="text-gray-700 font-semibold text-lg m-0 flex items-center justify-center">
+                <i class="fa-solid fa-laptop-code text-primary-600 mr-2"></i> Author: Aakash Sen | BitVedas Study Portal
+            </p>
+        </footer>
+
+    </main>
+
+    <script>
+        // Top Sticky Topic Navigation Filter
+        function selectTopic(sectionId, btnElement) {
+            const buttons = document.querySelectorAll('.topic-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+
+            const sections = document.querySelectorAll('.topic-section');
+
+            if (sectionId === 'all') {
+                sections.forEach(sec => sec.style.display = 'block');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                sections.forEach(sec => {
+                    sec.style.display = (sec.id === sectionId) ? 'block' : 'none';
+                });
+                const target = document.getElementById(sectionId);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        }
+
+        // Interactive Memory Unit Converter (1024 Binary Base)
+        function convertMemory() {
+            const val = parseFloat(document.getElementById('memVal').value);
+            const unit = document.getElementById('memUnit').value;
+            const out = document.getElementById('memOutput');
+
+            if (isNaN(val) || val < 0) {
+                out.innerText = "Error: Please enter a valid non-negative number.";
+                return;
+            }
+
+            // Convert everything to Bytes first
+            let bytes = 0;
+            const multipliers = {
+                bit: 1 / 8,
+                byte: 1,
+                kb: 1024,
+                mb: 1024 ** 2,
+                gb: 1024 ** 3,
+                tb: 1024 ** 4
+            };
+            bytes = val * multipliers[unit];
+
+            const fmt = (num) => {
+                if (num === 0) return "0";
+                if (num >= 1 && Number.isInteger(num)) return num.toString();
+                if (num < 0.000001) return num.toExponential(4);
+                return parseFloat(num.toFixed(6)).toString();
+            };
+
+            const unitNames = {
+                bit: "Bits",
+                byte: "Bytes",
+                kb: "KB",
+                mb: "MB",
+                gb: "GB",
+                tb: "TB"
+            };
+
+            out.innerText =
+`Input: ${val} ${unitNames[unit]}
+--------------------------------------------------
+Bits       : ${fmt(bytes * 8)} bits
+Bytes (B)  : ${fmt(bytes)} Bytes
+Kilobytes  : ${fmt(bytes / 1024)} KB
+Megabytes  : ${fmt(bytes / (1024 ** 2))} MB
+Gigabytes  : ${fmt(bytes / (1024 ** 3))} GB
+Terabytes  : ${fmt(bytes / (1024 ** 4))} TB`;
+        }
+
+        // Interactive Network Device Inspector
+        function inspectNetDevice() {
+            const dev = document.getElementById('netDevSelect').value;
+            const out = document.getElementById('netDevOutput');
+
+            const data = {
+                nic:
+`Device         : NIC (Network Interface Card)
+OSI Layer      : Layer 1 & Layer 2
+Address Used   : Unique 48-bit MAC Address burned into ROM
+Exam Key Fact  : Essential hardware interface that connects a PC to a wired/wireless network.`,
+                repeater:
+`Device         : REPEATER (2-Port Regenerator)
+OSI Layer      : Layer 1 (Physical Layer)
+Address Used   : None
+Exam Key Fact  : Regenerates weak signals back to original strength (Removes attenuation, NOT an amplifier).`,
+                hub:
+`Device         : HUB (Multiport Repeater / Dumb Device)
+OSI Layer      : Layer 1 (Physical Layer)
+Mode           : Half-Duplex | Broadcast Only
+Exam Key Fact  : Broadcasts incoming data to ALL connected ports; causes collisions.`,
+                bridge:
+`Device         : BRIDGE (2-Port LAN Segment Connector)
+OSI Layer      : Layer 2 (Data Link Layer)
+Address Used   : MAC Address (Filtering Table)
+Exam Key Fact  : Connects two similar LAN segments and divides collision domains.`,
+                switch:
+`Device         : SWITCH (Intelligent Multiport Bridge)
+OSI Layer      : Layer 2 (Data Link Layer)
+Address Used   : MAC Address (CAM Table)
+Mode           : Full-Duplex | Unicast Delivery
+Exam Key Fact  : Sends frames ONLY to the intended destination port (Zero Collision).`,
+                router:
+`Device         : ROUTER (Inter-Networking Device)
+OSI Layer      : Layer 3 (Network Layer)
+Address Used   : IP Address (Routing Table)
+Exam Key Fact  : Connects different networks (e.g., LAN to WAN) and selects the shortest path.`,
+                gateway:
+`Device         : GATEWAY (Protocol Converter)
+OSI Layer      : All 7 OSI Layers (Up to Application Layer)
+Exam Key Fact  : Connects two completely dissimilar networks using different protocols.`,
+                modem:
+`Device         : MODEM (MOdulator - DEModulator)
+OSI Layer      : Layer 1 / Layer 2
+Function       : Modulation (Digital -> Analog) & Demodulation (Analog -> Digital)
+Exam Key Fact  : Connects digital computer systems to analog ISP / telephone lines.`
+            };
+
+            out.innerText = data[dev] || "";
+        }
+    </script>
+</body>
+</html>

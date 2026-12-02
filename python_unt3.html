@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit III: NumPy - Complete Detailed Notes</title>
+    <!-- Google Fonts: Cascadia Code (for code), Inter (for English UI), Noto Sans Devanagari (for Hindi) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cascadia+Code:wght@400;600&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { 50: '#eff6ff', 100: '#dbeafe', 600: '#1976d2', 700: '#1565c0', 800: '#1e40af' }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1976d2;
+            --accent: #d32f2f;
+            --bg-body: #f1f5f9;
+            --bg-page: #ffffff;
+            --text-main: #1e293b;
+            --code-bg: #1e1e1e;
+            --highlight-yellow: #fef08a;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+        }
+
+        .ncert-chapter {
+            background-color: var(--bg-page);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            padding: 35px 40px;
+            margin-bottom: 35px;
+            position: relative;
+            scroll-margin-top: 145px;
+        }
+
+        .chapter-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #1976d2, #0d47a1);
+            color: white;
+            font-weight: 700;
+            font-size: 0.82rem;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        h2.section-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #0f172a;
+            border-bottom: 3px solid #1976d2;
+            padding-bottom: 10px;
+            margin-top: 0;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h3.sub-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #b91c1c;
+            margin-top: 28px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        h4.mini-title {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: #1e40af;
+            margin-top: 18px;
+            margin-bottom: 8px;
+        }
+
+        p {
+            margin-top: 0;
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+
+        ul.ncert-list, ol.ncert-list {
+            padding-left: 24px;
+            margin-bottom: 18px;
+        }
+
+        ul.ncert-list li {
+            list-style-type: disc;
+            margin-bottom: 8px;
+        }
+
+        ol.ncert-list li {
+            list-style-type: decimal;
+            margin-bottom: 8px;
+        }
+
+        .highlight {
+            background-color: var(--highlight-yellow);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #000;
+        }
+
+        .inline-code {
+            font-family: 'Cascadia Code', Consolas, monospace;
+            background-color: #f1f5f9;
+            color: #c026d3;
+            border: 1px solid #cbd5e1;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        /* Code Block - Cascadia Code */
+        .code-block {
+            font-family: 'Cascadia Code', Consolas, monospace;
+            font-size: 0.94rem;
+            color: #e2e8f0;
+            background-color: var(--code-bg);
+            border-radius: 8px;
+            padding: 18px 22px;
+            margin: 16px 0;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            border-left: 5px solid #38bdf8;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.14);
+        }
+
+        .code-comment {
+            color: #6a9955;
+        }
+
+        /* NCERT Special Callout Boxes */
+        .ncert-box {
+            border-radius: 8px;
+            padding: 18px 22px;
+            margin: 22px 0;
+            border-left: 5px solid;
+        }
+
+        .ncert-think {
+            background-color: #eff6ff;
+            border-color: #2563eb;
+        }
+
+        .ncert-important {
+            background-color: #fef2f2;
+            border-color: #dc2626;
+        }
+
+        .ncert-tip {
+            background-color: #f0fdf4;
+            border-color: #16a34a;
+        }
+
+        .ncert-box-title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Tables */
+        .ncert-table-wrapper {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        table.ncert-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.94rem;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        table.ncert-table th {
+            background-color: #1e3a8a;
+            color: white;
+            font-weight: 600;
+            padding: 12px 15px;
+            text-align: left;
+            border: 1px solid #1e3a8a;
+        }
+
+        table.ncert-table td {
+            padding: 12px 15px;
+            border: 1px solid #cbd5e1;
+            color: #1e293b;
+            vertical-align: top;
+        }
+
+        table.ncert-table tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        /* Diagram Box */
+        .diagram-box {
+            background: #f8fafc;
+            border: 2px dashed #94a3b8;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        /* Sticky Topic Navigation Bar */
+        .topic-nav-bar {
+            position: sticky;
+            top: 64px;
+            z-index: 40;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid #cbd5e1;
+            padding: 12px 16px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .topic-btn {
+            padding: 7px 15px;
+            border-radius: 9999px;
+            font-weight: 700;
+            font-size: 0.86rem;
+            border: 2px solid #cbd5e1;
+            background-color: #ffffff;
+            color: #334155;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .topic-btn:hover {
+            border-color: #1976d2;
+            color: #1976d2;
+            background-color: #eff6ff;
+            transform: translateY(-1px);
+        }
+
+        .topic-btn.active {
+            background: linear-gradient(135deg, #1976d2, #1e40af);
+            color: #ffffff;
+            border-color: #1976d2;
+            box-shadow: 0 4px 10px rgba(25, 118, 210, 0.3);
+        }
+
+        /* Interactive Simulator Box */
+        .terminal-sim {
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 22px 0;
+        }
+
+        .terminal-header {
+            background-color: #1e293b;
+            padding: 10px 16px;
+            color: #94a3b8;
+            font-size: 0.86rem;
+            font-weight: 600;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .terminal-body {
+            padding: 18px;
+            color: #4ade80;
+            font-family: 'Cascadia Code', monospace;
+            font-size: 0.92rem;
+            white-space: pre-wrap;
+            line-height: 1.6;
+        }
+
+        .sim-controls {
+            background: #f8fafc;
+            padding: 14px 18px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .sim-input, .sim-select {
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-family: 'Cascadia Code', monospace;
+            font-size: 0.9rem;
+            color: #0f172a;
+            background: white;
+        }
+
+        .sim-btn {
+            background-color: #16a34a;
+            color: white;
+            border: none;
+            padding: 7px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+
+        .sim-btn:hover {
+            background-color: #15803d;
+        }
+
+        @media (max-width: 768px) {
+            .ncert-chapter {
+                padding: 20px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BitVedas Sticky Header -->
+    <header class="bg-white shadow-sm w-full sticky top-0 z-50 px-4 sm:px-6 lg:px-8 border-b">
+        <div class="max-w-7xl mx-auto flex justify-between items-center h-16">
+            <a href="https://bitsvedas.github.io/bitveda/" target="_blank" class="flex items-center cursor-pointer hover:opacity-80 transition" style="text-decoration: none;">
+                <i class="fa-solid fa-book-open-reader text-primary-600 text-3xl mr-3"></i>
+                <span class="font-bold text-2xl text-gray-900 tracking-tight">BitVedas</span>
+            </a>
+            
+            <div class="flex items-center space-x-4">
+                <a href="https://bitsvedas.github.io/bitveda/" target="_blank" class="text-gray-600 hover:text-primary-600 font-medium transition" style="text-decoration: none;">Home</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sticky Topic Navigation Buttons -->
+    <nav class="topic-nav-bar">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-2">
+            <button onclick="selectTopic('all', this)" class="topic-btn active">
+                <i class="fa-solid fa-layer-group"></i> All Topics
+            </button>
+            <button onclick="selectTopic('sec-intro', this)" class="topic-btn">
+                <i class="fa-solid fa-cubes"></i> Intro &amp; Lists vs NumPy
+            </button>
+            <button onclick="selectTopic('sec-creation', this)" class="topic-btn">
+                <i class="fa-solid fa-plus-circle"></i> Array Creation &amp; Vectors
+            </button>
+            <button onclick="selectTopic('sec-indexing', this)" class="topic-btn">
+                <i class="fa-solid fa-crosshairs"></i> Indexing, Types &amp; Copy
+            </button>
+            <button onclick="selectTopic('sec-shape', this)" class="topic-btn">
+                <i class="fa-solid fa-table-cells"></i> Shape, Reshape &amp; Iterate
+            </button>
+            <button onclick="selectTopic('sec-manipulate', this)" class="topic-btn">
+                <i class="fa-solid fa-code-merge"></i> Join, Split, Search &amp; Sort
+            </button>
+            <button onclick="selectTopic('sec-operations', this)" class="topic-btn">
+                <i class="fa-solid fa-calculator"></i> Binary, Math &amp; Strings
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="max-w-5xl mx-auto px-4 pb-12">
+
+        <!-- Title Banner -->
+        <div class="text-center mb-10 pb-8 border-b border-gray-300">
+            <span class="bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Python Data Science / University Syllabus</span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-primary-700 mt-3 mb-3 tracking-tight">Unit III: NumPy (Numerical Python)</h1>
+            <p class="text-gray-600 text-lg max-w-3xl mx-auto m-0">संपूर्ण NCERT-शैली हिंदी नोट्स — NumPy Array Creation, Meshgrid, 2-D Gaussian Array, Vectors, Indexing, Reshaping, Splitting, Filtering, Binary, Mathematical एवं String Operations के शुद्ध English कोड और इंटरैक्टिव सिम्युलेटर के साथ।</p>
+        </div>
+
+        <!-- ============================================================
+             SECTION 1: INTRODUCTION TO NUMPY & BASICS
+             ============================================================ -->
+        <section id="sec-intro" class="ncert-chapter topic-section">
+            <span class="chapter-badge">Section 1: Fundamentals</span>
+            <h2 class="section-title"><i class="fa-solid fa-cubes text-primary-600"></i> Introduction to NumPy &amp; Basics of NumPy Arrays</h2>
+
+            <h3 class="sub-title">1.1 Introduction to NumPy</h3>
+            <p><strong>NumPy</strong> का पूरा नाम <span class="highlight">Numerical Python</span> है। यह पायथन की एक अत्यंत शक्तिशाली और ओपन-सोर्स (Open-Source) लाइब्रेरी है, जिसे सन् <strong>2005 में Travis Oliphant</strong> द्वारा बनाया गया था। इसका मुख्य उपयोग बड़े और बहु-आयामी ऐरे (Multi-dimensional Arrays), मैट्रिसेस (Matrices), रैखिक बीजगणित (Linear Algebra), फूरियर ट्रांसफॉर्म और वैज्ञानिक गणनाओं (Scientific Computing) को अत्यधिक तेज़ गति से करने के लिए किया जाता है।</p>
+            <ul class="ncert-list">
+                <li><strong>C Language Backend:</strong> NumPy का अधिकांश मुख्य कोड <strong>C और C++</strong> भाषा में लिखा गया है, जिसके कारण यह सामान्य Python List की तुलना में <strong>50 गुना तक अधिक तेज़</strong> काम करता है।</li>
+                <li><strong>Installation &amp; Importing:</strong> इसे इंस्टॉल करने के लिए टर्मिनल में <span class="inline-code">pip install numpy</span> लिखा जाता है और प्रोग्राम में इसे मानक उपनाम (Alias) <span class="inline-code">np</span> के साथ इम्पोर्ट किया जाता है।</li>
+            </ul>
+
+            <h3 class="sub-title">1.2 NumPy Array in Python (<span class="inline-code">ndarray</span>) &amp; Basics</h3>
+            <p>NumPy का मुख्य ऑब्जेक्ट एक <strong>Homogeneous (सजातीय) बहु-आयामी ऐरे</strong> होता है जिसे <span class="highlight">ndarray (N-Dimensional Array)</span> कहा जाता है। "सजातीय" का अर्थ है कि एक NumPy ऐरे के सभी तत्व (Elements) एक ही डेटा प्रकार (जैसे सभी <span class="inline-code">int</span> या सभी <span class="inline-code">float</span>) के होते हैं और कंप्यूटर की मेमोरी में एक के बाद एक लगातार (Contiguous Memory Block) स्टोर होते हैं।</p>
+
+            <h4 class="mini-title">Dimensions (Axes) in NumPy Arrays:</h4>
+            <ul class="ncert-list">
+                <li><strong>0-D Array (Scalar):</strong> एक अकेला मान (Single Value), जैसे <span class="inline-code">np.array(42)</span>।</li>
+                <li><strong>1-D Array (Vector):</strong> 0-D तत्वों की एक सीधी पंक्ति, जैसे <span class="inline-code">np.array([10, 20, 30])</span>।</li>
+                <li><strong>2-D Array (Matrix):</strong> 1-D ऐरे का संग्रह (Rows और Columns), जैसे <span class="inline-code">np.array([[1, 2], [3, 4]])</span>।</li>
+                <li><strong>3-D Array (Tensor):</strong> 2-D मैट्रिसेस का संग्रह (Depth, Rows, Columns)।</li>
+            </ul>
+
+            <h4 class="mini-title">Essential Attributes of a NumPy Array:</h4>
+            <div class="ncert-table-wrapper">
+                <table class="ncert-table">
+                    <thead>
+                        <tr>
+                            <th>Attribute</th>
+                            <th>Meaning in Hindi</th>
+                            <th>Example Output (for 2x3 int64 array)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="inline-code">arr.ndim</span></td>
+                            <td>ऐरे के आयामों (Dimensions / Axes) की संख्या बताता है।</td>
+                            <td><span class="inline-code">2</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="inline-code">arr.shape</span></td>
+                            <td>प्रत्येक आयाम का आकार (Rows, Columns) एक Tuple के रूप में देता है।</td>
+                            <td><span class="inline-code">(2, 3)</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="inline-code">arr.size</span></td>
+                            <td>ऐरे में मौजूद कुल तत्वों की संख्या बताता है।</td>
+                            <td><span class="inline-code">6</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="inline-code">arr.dtype</span></td>
+                            <td>ऐरे के तत्वों का डेटा प्रकार बताता है।</td>
+                            <td><span class="inline-code">int64</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="inline-code">arr.itemsize</span></td>
+                            <td>प्रत्येक एकल तत्व द्वारा घेरी गई मेमोरी (Bytes में) बताता है।</td>
+                            <td><span class="inline-code">8</span> (bytes)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="inline-code">arr.nbytes</span></td>
+                            <td>पूरे ऐरे द्वारा घेरी गई कुल मेमोरी (<span class="inline-code">size * itemsize</span>) बताता है।</td>
+                            <td><span class="inline-code">48</span> (bytes)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+<div class="code-block"><span class="code-comment"># Basics of NumPy Arrays and their Attributes</span>
+import numpy as np
+
+arr_0d = np.array(50)
+arr_1d = np.array([10, 20, 30, 40])
+arr_2d = np.array([[1, 2, 3], [4, 5, 6]])
+arr_3d = np.array([[[1, 2], [3, 4]], [[5, 6], [7, 8]]])
+
+print("Array Type:", type(arr_2d))         <span class="code-comment"># &lt;class 'numpy.ndarray'&gt;</span>
+print("Dimensions (ndim):", arr_2d.ndim)   <span class="code-comment"># 2</span>
+print("Shape:", arr_2d.shape)              <span class="code-comment"># (2, 3)</span>
+print("Total Elements (size):", arr_2d.size) <span class="code-comment"># 6</span>
+print("Data Type (dtype):", arr_2d.dtype)  <span class="code-comment"># int64 (or int32)</span>
+print("Item Size (bytes):", arr_2d.itemsize)</div>
+
+            <h3 class="sub-title">1.3 Comparison of Python Lists with NumPy Arrays</h3>
+            <p>परीक्षा में यह प्रश्न बहुत बार पूछा जाता है कि <strong>Python List की तुलना में NumPy Array बेहतर क्यों है?</strong> नीचे दी गई तुलनात्मक तालिका दोनों के मुख्य अंतर को स्पष्ट करती है:</p>
+
+            <!-- SVG Diagram: Contiguous Memory vs Pointer Memory -->
+            <div class="diagram-box">
+                <div class="font-bold text-gray-800 mb-3">Memory Layout: Python List (Scattered Pointers) vs NumPy Array (Contiguous Block)</div>
+                <svg viewBox="0 0 740 165" class="w-full max-w-3xl mx-auto h-auto" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Python List Side -->
+                    <text x="175" y="22" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#b91c1c">Python List (Pointers to Objects)</text>
+                    <rect x="45" y="34" width="65" height="32" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+                    <rect x="110" y="34" width="65" height="32" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+                    <rect x="175" y="34" width="65" height="32" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+                    <rect x="240" y="34" width="65" height="32" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+                    <text x="77" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b">Ptr 0</text>
+                    <text x="142" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b">Ptr 1</text>
+                    <text x="207" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b">Ptr 2</text>
+                    <text x="272" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b">Ptr 3</text>
+                    <!-- Scattered objects -->
+                    <line x1="77" y1="66" x2="55" y2="112" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,2"/>
+                    <line x1="142" y1="66" x2="150" y2="122" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,2"/>
+                    <line x1="207" y1="66" x2="225" y2="105" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,2"/>
+                    <line x1="272" y1="66" x2="305" y2="120" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,2"/>
+                    <circle cx="55" cy="126" r="16" fill="#fff" stroke="#dc2626" stroke-width="2"/>
+                    <text x="55" y="130" text-anchor="middle" font-size="10" font-weight="700">10</text>
+                    <circle cx="150" cy="136" r="16" fill="#fff" stroke="#dc2626" stroke-width="2"/>
+                    <text x="150" y="140" text-anchor="middle" font-size="10" font-weight="700">"Hi"</text>
+                    <circle cx="225" cy="118" r="16" fill="#fff" stroke="#dc2626" stroke-width="2"/>
+                    <text x="225" y="122" text-anchor="middle" font-size="10" font-weight="700">3.5</text>
+                    <circle cx="305" cy="134" r="16" fill="#fff" stroke="#dc2626" stroke-width="2"/>
+                    <text x="305" y="138" text-anchor="middle" font-size="10" font-weight="700">True</text>
+
+                    <!-- Divider -->
+                    <line x1="370" y1="15" x2="370" y2="155" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,5"/>
+
+                    <!-- NumPy Array Side -->
+                    <text x="555" y="22" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#15803d">NumPy Array (Contiguous Memory)</text>
+                    <rect x="425" y="65" width="65" height="42" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+                    <rect x="490" y="65" width="65" height="42" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+                    <rect x="555" y="65" width="65" height="42" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+                    <rect x="620" y="65" width="65" height="42" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+                    <text x="457" y="91" text-anchor="middle" font-size="13" font-weight="800" fill="#14532d">10</text>
+                    <text x="522" y="91" text-anchor="middle" font-size="13" font-weight="800" fill="#14532d">20</text>
+                    <text x="587" y="91" text-anchor="middle" font-size="13" font-weight="800" fill="#14532d">30</text>
+                    <text x="652" y="91" text-anchor="middle" font-size="13" font-weight="800" fill="#14532d">40</text>
+                    <text x="555" y="130" text-anchor="middle" font-size="11" font-weight="600" fill="#166534">Same Data Type (int32) -&gt; Fast CPU Cache Access!</text>
+                </svg>
+            </div>
+
+            <div class="ncert-table-wrapper">
+                <table class="ncert-table">
+                    <thead>
+                        <tr>
+                            <th>Basis</th>
+                            <th>Python List</th>
+                            <th>NumPy Array (<span class="inline-code">ndarray</span>)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Data Type</strong></td>
+                            <td><strong>Heterogeneous:</strong> एक ही लिस्ट में अलग-अलग प्रकार का डेटा (int, str, float) रख सकते हैं।</td>
+                            <td><strong>Homogeneous:</strong> सभी तत्व एक ही डेटा प्रकार के होते हैं।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Memory Consumption</strong></td>
+                            <td>अधिक मेमोरी घेरती है क्योंकि हर तत्व के साथ उसका टाइप और रेफरेंस पॉइंटर स्टोर होता है।</td>
+                            <td>बहुत <strong>कम मेमोरी</strong> घेरता है (Contiguous C-style memory block)।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Execution Speed</strong></td>
+                            <td>अपेक्षाकृत धीमी (Slow) होती है।</td>
+                            <td>अत्यंत तेज़ (<strong>Up to 50x faster</strong>) क्योंकि इसमें C लूप और Vectorization होता है।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Vectorized Operations</strong></td>
+                            <td>सीधे गणितीय ऑपरेशन संभव नहीं (जैसे <span class="inline-code">[1, 2] * 2</span> लिस्ट को दोहरा देता है <span class="inline-code">[1, 2, 1, 2]</span>)।</td>
+                            <td>सीधे Element-wise ऑपरेशन समर्थित हैं (जैसे <span class="inline-code">np.array([1, 2]) * 2</span> &rarr; <span class="inline-code">[2, 4]</span>)।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Size Flexibility</strong></td>
+                            <td>डायनामिक आकार (आसानी से तत्व जोड़ या हटा सकते हैं)।</td>
+                            <td>निर्माण के समय निश्चित आकार (Fixed Size); बदलने पर नया ऐरे बनता है।</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 2: ARRAY CREATION METHODS, GAUSSIAN, VECTORS
+             ============================================================ -->
+        <section id="sec-creation" class="ncert-chapter topic-section">
+            <span class="chapter-badge">Section 2: Array Creation</span>
+            <h2 class="section-title"><i class="fa-solid fa-plus-circle text-primary-600"></i> Array Creation Methods, 2-D Gaussian Array &amp; Vectors</h2>
+
+            <p>NumPy में ऐरे बनाने के लिए केवल <span class="inline-code">np.array()</span> ही नहीं, बल्कि अनेक विशेष इन-बिल्ट फंक्शन्स उपलब्ध हैं। आइए सिलेबस के सभी मेथड्स को विस्तार से समझते हैं:</p>
+
+            <h3 class="sub-title">2.1 Standard Array Creation (<span class="inline-code">np.array()</span>)</h3>
+            <p>किसी मौजूदा Python List या Tuple को NumPy ऐरे में बदलने के लिए <span class="inline-code">np.array(object, dtype=None, ndmin=0)</span> का उपयोग किया जाता है।</p>
+
+            <h3 class="sub-title">2.2 <span class="inline-code">arange()</span> Method</h3>
+            <p>यह पायथन के <span class="inline-code">range()</span> फंक्शन जैसा ही काम करता है, लेकिन यह लिस्ट के बजाय सीधे एक <strong>NumPy 1-D ऐरे</strong> लौटाता है और इसमें <strong>Float (दशमलव)</strong> स्टेप वैल्यू भी दी जा सकती है।</p>
+            <p><strong>Syntax:</strong> <span class="inline-code">np.arange(start, stop, step, dtype)</span> — ध्यान दें कि <span class="inline-code">stop</span> मान शामिल नहीं होता।</p>
+
+            <h3 class="sub-title">2.3 <span class="inline-code">zeros()</span> and <span class="inline-code">ones()</span> Methods</h3>
+            <ul class="ncert-list">
+                <li><strong><span class="inline-code">np.zeros(shape, dtype=float)</span>:</strong> दिए गए आकार (Shape) का एक ऐसा ऐरे बनाता है जिसके सभी तत्व <strong>शून्य (<span class="inline-code">0.</span>)</strong> से भरे होते हैं।</li>
+                <li><strong><span class="inline-code">np.ones(shape, dtype=float)</span>:</strong> दिए गए आकार का एक ऐसा ऐरे बनाता है जिसके सभी तत्व <strong>एक (<span class="inline-code">1.</span>)</strong> से भरे होते हैं।</li>
+            </ul>
+
+            <h3 class="sub-title">2.4 <span class="inline-code">linspace()</span> Method</h3>
+            <p><strong>Linear Space (<span class="inline-code">np.linspace</span>)</strong> दो सीमाओं (<span class="inline-code">start</span> और <span class="inline-code">stop</span>) के बीच <strong>बिल्कुल बराबर दूरी (Evenly Spaced)</strong> पर कुल <span class="inline-code">num</span> संख्याएँ उत्पन्न करता है।</p>
+            <div class="ncert-box ncert-think">
+                <div class="ncert-box-title text-blue-800"><i class="fa-solid fa-lightbulb"></i> Key Difference: arange() vs linspace()</div>
+                <p class="text-sm m-0"><span class="inline-code">arange()</span> में हम <b>Step Size (अंतराल)</b> बताते हैं और <span class="inline-code">stop</span> शामिल नहीं होता। जबकि <span class="inline-code">linspace()</span> में हम <b>कुल तत्वों की संख्या (<span class="inline-code">num</span>)</b> बताते हैं और <span class="inline-code">stop</span> डिफ़ॉल्ट रूप से शामिल (<span class="inline-code">endpoint=True</span>) होता है!</p>
+            </div>
+
+            <h3 class="sub-title">2.5 <span class="inline-code">eye()</span> Method</h3>
+            <p><span class="inline-code">np.eye(N, M=None, k=0, dtype=float)</span> एक 2-D ऐरे बनाता है जिसमें <strong>मुख्य विकर्ण (Diagonal) पर <span class="inline-code">1</span></strong> और अन्य सभी स्थानों पर <strong><span class="inline-code">0</span></strong> होता है। जब <span class="inline-code">N == M</span> और <span class="inline-code">k = 0</span> होता है, तो यह गणित का <strong>Identity Matrix</strong> बनाता है। (<span class="inline-code">k &gt; 0</span> ऊपरी विकर्ण और <span class="inline-code">k &lt; 0</span> निचले विकर्ण को दर्शाता है)।</p>
+
+            <h3 class="sub-title">2.6 <span class="inline-code">empty()</span> and <span class="inline-code">full()</span> NumPy Array</h3>
+            <ul class="ncert-list">
+                <li><strong><span class="inline-code">np.empty(shape, dtype=float)</span>:</strong> यह तत्वों को इनिशियलाइज़ किए बिना तुरंत मेमोरी आवंटित करता है। इसलिए इसमें मेमोरी में पहले से पड़े <strong>यादृच्छिक कचरा मान (Arbitrary / Garbage Values)</strong> दिखाई दे सकते हैं। यह <span class="inline-code">zeros()</span> से तेज़ होता है जब आप बाद में खुद मान भरना चाहते हों।</li>
+                <li><strong><span class="inline-code">np.full(shape, fill_value, dtype=None)</span>:</strong> यह दिए गए आकार का एक ऐरे बनाता है जिसके सभी तत्व आपके द्वारा दिए गए किसी विशेष मान (<span class="inline-code">fill_value</span>) से भरे होते हैं।</li>
+            </ul>
+
+<div class="code-block"><span class="code-comment"># Demonstration of Major NumPy Array Creation Methods</span>
+import numpy as np
+
+<span class="code-comment"># 1. arange(start, stop, step)</span>
+a_range = np.arange(0, 10, 2)
+print("arange(0, 10, 2):", a_range)          <span class="code-comment"># [0 2 4 6 8]</span>
+
+<span class="code-comment"># 2. zeros(shape) and ones(shape)</span>
+z_arr = np.zeros((2, 3), dtype=int)
+o_arr = np.ones((2, 2), dtype=int)
+print("zeros(2x3):\n", z_arr)
+print("ones(2x2):\n", o_arr)
+
+<span class="code-comment"># 3. linspace(start, stop, num)</span>
+lin_arr = np.linspace(0, 1, 5)
+print("linspace(0, 1, 5):", lin_arr)         <span class="code-comment"># [0.   0.25 0.5  0.75 1.  ]</span>
+
+<span class="code-comment"># 4. eye(N, M, k)</span>
+id_mat = np.eye(3, dtype=int)
+print("Identity Matrix 3x3:\n", id_mat)
+
+<span class="code-comment"># 5. empty(shape) and full(shape, fill_value)</span>
+emp_arr = np.empty((2, 2))
+full_arr = np.full((2, 3), 7)
+print("full((2, 3), 7):\n", full_arr)
+<span class="code-comment"># Output of full_arr:</span>
+<span class="code-comment"># [[7 7 7]</span>
+<span class="code-comment">#  [7 7 7]]</span></div>
+
+            <!-- Interactive Simulator for arange & linspace -->
+            <div class="terminal-sim">
+                <div class="terminal-header">
+                    <span><i class="fa-solid fa-play text-green-400 mr-2"></i>Interactive Simulator: np.arange() vs np.linspace()</span>
+                    <span>Live NumPy Generator</span>
+                </div>
+                <div class="sim-controls">
+                    <select id="genMode" class="sim-select" onchange="updateGenLabels()">
+                        <option value="arange">np.arange(start, stop, step)</option>
+                        <option value="linspace">np.linspace(start, stop, num)</option>
+                    </select>
+                    <label class="text-xs font-bold text-gray-700">start:</label>
+                    <input type="number" id="genStart" class="sim-input w-20" value="0" step="any">
+                    <label class="text-xs font-bold text-gray-700">stop:</label>
+                    <input type="number" id="genStop" class="sim-input w-20" value="10" step="any">
+                    <label id="genThirdLabel" class="text-xs font-bold text-gray-700">step:</label>
+                    <input type="number" id="genThird" class="sim-input w-20" value="2" step="any">
+                    <button class="sim-btn" onclick="runArrayGen()">Generate</button>
+                </div>
+                <div id="genOutput" class="terminal-body">&gt;&gt;&gt; np.arange(0, 10, 2)
+array([0, 2, 4, 6, 8])
+Shape: (5,) | Length: 5</div>
+            </div>
+
+            <h3 class="sub-title">2.7 NumPy <span class="inline-code">meshgrid()</span> Function</h3>
+            <p><span class="inline-code">np.meshgrid(x, y)</span> फंक्शन दो 1-D कोऑर्डिनेट ऐरे (<span class="inline-code">x</span> और <span class="inline-code">y</span>) को लेकर उनसे <strong>दो 2-D कोऑर्डिनेट मैट्रिसेस (<span class="inline-code">X</span> और <span class="inline-code">Y</span>)</strong> तैयार करता है, जो एक पूरे आयताकार ग्रिड (Rectangular Grid) के सभी $(x, y)$ बिंदुओं को दर्शाते हैं। इसका उपयोग 3-D ग्राफ प्लॉटिंग, कंटूर प्लॉट और 2-D मैथमैटिकल फंक्शन (जैसे 2-D Gaussian) की गणना में किया जाता है।</p>
+
+<div class="code-block"><span class="code-comment"># Creating a 2D Coordinate Grid using np.meshgrid()</span>
+import numpy as np
+
+x = np.array([1, 2, 3])
+y = np.array([10, 20])
+
+X, Y = np.meshgrid(x, y)
+
+print("X Grid:\n", X)
+<span class="code-comment"># [[1 2 3]</span>
+<span class="code-comment">#  [1 2 3]]</span>
+
+print("Y Grid:\n", Y)
+<span class="code-comment"># [[10 10 10]</span>
+<span class="code-comment">#  [20 20 20]]</span></div>
+
+            <h3 class="sub-title">2.8 Creating a 2-D Gaussian Array</h3>
+            <p><strong>2-D Gaussian Array</strong> (गॉसियन कर्नेल / बेल कर्व) का उपयोग Image Processing (जैसे Gaussian Blur फिल्टर), कंप्यूटर विज़न और सांख्यिकी (Statistics) में किया जाता है। केंद्र (Center) में इसका मान अधिकतम होता है और किनारों की ओर जाने पर मान घटता जाता है।</p>
+            <p>इसका मानक गणितीय सूत्र है: <span class="highlight">G(x, y) = exp( - ((d - mu)^2) / (2 * sigma^2) )</span> जहाँ दूरी <span class="inline-code">d = sqrt(x^2 + y^2)</span>, <strong>sigma (&sigma;)</strong> मानक विचलन (Standard Deviation) और <strong>mu (&mu;)</strong> माध्य (Mean) है। इसे <span class="inline-code">np.linspace()</span> और <span class="inline-code">np.meshgrid()</span> की मदद से आसानी से बनाया जाता है:</p>
+
+<div class="code-block"><span class="code-comment"># Generating a 2-D Gaussian Array using linspace() and meshgrid()</span>
+import numpy as np
+
+<span class="code-comment"># Step 1: Create evenly spaced 1D arrays from -1 to 1</span>
+x, y = np.meshgrid(np.linspace(-1, 1, 5), np.linspace(-1, 1, 5))
+
+<span class="code-comment"># Step 2: Calculate Euclidean distance from the center (0, 0)</span>
+dst = np.sqrt(x * x + y * y)
+
+<span class="code-comment"># Step 3: Define sigma (standard deviation) and mu (mean)</span>
+sigma = 1.0
+mu = 0.0
+
+<span class="code-comment"># Step 4: Apply the 2-D Gaussian formula</span>
+gaussian_2d = np.exp(-((dst - mu) ** 2 / (2.0 * sigma ** 2)))
+
+print("5x5 2-D Gaussian Array:")
+print(np.round(gaussian_2d, 3))</div>
+
+            <h3 class="sub-title">2.9 Creating Vectors in Python using NumPy</h3>
+            <p>गणित और मशीन लर्निंग में <strong>Vector (सदिश)</strong> संख्याओं की एक 1-D या एकल-पंक्ति/स्तंभ सूची होती है। NumPy में हम दो प्रकार के वेक्टर बना सकते हैं:</p>
+            <ul class="ncert-list">
+                <li><strong>Horizontal (Row) Vector:</strong> एक 1-D ऐरे या <span class="inline-code">(1, n)</span> आकार का 2-D ऐरे।</li>
+                <li><strong>Vertical (Column) Vector:</strong> <span class="inline-code">(n, 1)</span> आकार का 2-D ऐरे।</li>
+            </ul>
+
+<div class="code-block"><span class="code-comment"># Creating Row Vector, Column Vector and performing Vector Operations</span>
+import numpy as np
+
+<span class="code-comment"># 1. Horizontal (Row) Vector</span>
+v1 = np.array([2, 4, 6])
+v2 = np.array([1, 3, 5])
+
+<span class="code-comment"># 2. Vertical (Column) Vector</span>
+col_vector = np.array([[10], [20], [30]])
+
+print("Row Vector v1:", v1, "Shape:", v1.shape)
+print("Column Vector:\n", col_vector, "\nShape:", col_vector.shape)
+
+<span class="code-comment"># Basic Vector Arithmetic & Dot Product</span>
+print("Vector Addition (v1 + v2):", v1 + v2)       <span class="code-comment"># [ 3  7 11]</span>
+print("Scalar Multiplication (3 * v1):", 3 * v1)   <span class="code-comment"># [ 6 12 18]</span>
+print("Dot Product (v1 . v2):", np.dot(v1, v2))    <span class="code-comment"># 2*1 + 4*3 + 6*5 = 44</span></div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 3: INDEXING, SLICING, DATA TYPES, COPY VS VIEW
+             ============================================================ -->
+        <section id="sec-indexing" class="ncert-chapter topic-section">
+            <span class="chapter-badge">Section 3: Access &amp; Memory</span>
+            <h2 class="section-title"><i class="fa-solid fa-crosshairs text-primary-600"></i> Indexing, Slicing, Data Types &amp; Copy vs. View</h2>
+
+            <h3 class="sub-title">3.1 Array Indexing</h3>
+            <p>ऐरे के किसी विशेष तत्व को उसके इंडेक्स नंबर द्वारा एक्सेस करने को <strong>Indexing</strong> कहते हैं। NumPy में इंडेक्स हमेशा <span class="inline-code">0</span> से शुरू होता है और दाईं ओर से नकारात्मक इंडेक्स <span class="inline-code">-1</span> से शुरू होता है। 2-D ऐरे में कॉमा का उपयोग करके <span class="highlight">arr[row, col]</span> लिखा जाता है।</p>
+
+            <h3 class="sub-title">3.2 Array Slicing</h3>
+            <p>ऐरे में से एक भाग (Sub-array) निकालने को <strong>Slicing</strong> कहते हैं। सिंटैक्स: <span class="inline-code">arr[start : end : step]</span>। 2-D ऐरे में पंक्तियों और स्तंभों दोनों को एक साथ स्लाइस किया जा सकता है: <span class="inline-code">arr[row_start:row_end, col_start:col_end]</span>।</p>
+
+<div class="code-block"><span class="code-comment"># Indexing and Slicing in 1D and 2D NumPy Arrays</span>
+import numpy as np
+
+arr1 = np.array([10, 20, 30, 40, 50, 60])
+print("First element:", arr1[0])         <span class="code-comment"># 10</span>
+print("Last element:", arr1[-1])         <span class="code-comment"># 60</span>
+print("Slice [1:5:2]:", arr1[1:5:2])     <span class="code-comment"># [20 40]</span>
+
+arr2 = np.array([[10, 20, 30, 40],
+                 [50, 60, 70, 80],
+                 [90, 100, 110, 120]])
+
+print("Element at Row 1, Col 2:", arr2[1, 2])      <span class="code-comment"># 70</span>
+print("Sub-matrix (Rows 0-1, Cols 1-2):\n", arr2[0:2, 1:3])
+<span class="code-comment"># Output:</span>
+<span class="code-comment"># [[20 30]</span>
+<span class="code-comment">#  [60 70]]</span></div>
+
+            <h3 class="sub-title">3.3 Data Types in NumPy (<span class="inline-code">dtype</span> &amp; <span class="inline-code">astype()</span>)</h3>
+            <p>NumPy में मानक पायथन की तुलना में अधिक सटीक और मेमोरी-कुशल डेटा प्रकार होते हैं जिन्हें एकल अक्षर कोड (Single Character Codes) से भी दर्शाया जाता है:</p>
+            <div class="ncert-table-wrapper">
+                <table class="ncert-table">
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Data Type</th>
+                            <th>Code</th>
+                            <th>Data Type</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="inline-code">'i'</span></td>
+                            <td>Integer (<span class="inline-code">int8, int32, int64</span>)</td>
+                            <td><span class="inline-code">'u'</span></td>
+                            <td>Unsigned Integer (<span class="inline-code">uint8, uint32</span>)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="inline-code">'f'</span></td>
+                            <td>Float (<span class="inline-code">float32, float64</span>)</td>
+                            <td><span class="inline-code">'c'</span></td>
+                            <td>Complex Float (<span class="inline-code">complex64, complex128</span>)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="inline-code">'b'</span></td>
+                            <td>Boolean (<span class="inline-code">bool</span>)</td>
+                            <td><span class="inline-code">'U'</span></td>
+                            <td>Unicode String (<span class="inline-code">str</span>)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="inline-code">'S'</span></td>
+                            <td>Byte String</td>
+                            <td><span class="inline-code">'M'</span> / <span class="inline-code">'m'</span></td>
+                            <td>Datetime / Timedelta</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>किसी मौजूदा ऐरे का डेटा प्रकार बदलने के लिए <strong><span class="inline-code">arr.astype(new_type)</span></strong> मेथड का उपयोग किया जाता है, जो एक नया ऐरे लौटाता है।</p>
+
+<div class="code-block"><span class="code-comment"># Specifying dtype during creation and converting with astype()</span>
+import numpy as np
+
+arr_str = np.array([1, 2, 3, 4], dtype='S')
+print("Byte String Array:", arr_str, "| dtype:", arr_str.dtype)
+
+arr_float = np.array([1.7, 2.3, 3.9])
+arr_int = arr_float.astype('i')       <span class="code-comment"># Converts float to int (truncates decimals)</span>
+print("Converted to int:", arr_int, "| dtype:", arr_int.dtype)  <span class="code-comment"># [1 2 3]</span></div>
+
+            <h3 class="sub-title">3.4 Copy vs. View in NumPy</h3>
+            <p>यह NumPy का अत्यंत महत्वपूर्ण और परीक्षा में बार-बार पूछा जाने वाला कॉन्सेप्ट है। <strong>Copy</strong> और <strong>View</strong> के बीच मुख्य अंतर डेटा के स्वामित्व (Ownership) का होता है:</p>
+
+            <div class="ncert-table-wrapper">
+                <table class="ncert-table">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Copy (<span class="inline-code">arr.copy()</span>)</th>
+                            <th>View (<span class="inline-code">arr.view()</span>)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Data Ownership</strong></td>
+                            <td>यह एक बिल्कुल <strong>नया ऐरे</strong> बनाता है और अपने डेटा का स्वयं मालिक होता है।</td>
+                            <td>यह केवल मूल ऐरे को देखने की एक खिड़की (Reference) है; यह डेटा का मालिक <strong>नहीं</strong> होता।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Effect of Changes</strong></td>
+                            <td>कॉपी में बदलाव करने पर मूल ऐरे (Original) पर <strong>कोई असर नहीं पड़ता</strong>।</td>
+                            <td>View में बदलाव करने पर <strong>मूल ऐरे भी बदल जाता है</strong> (और मूल बदलने पर View भी बदल जाता है)।</td>
+                        </tr>
+                        <tr>
+                            <td><strong><span class="inline-code">.base</span> Attribute</strong></td>
+                            <td>हमेशा <span class="inline-code">None</span> लौटाता है (क्योंकि यह खुद मालिक है)।</td>
+                            <td>मूल ऐरे ऑब्जेक्ट (Original Array) को लौटाता है।</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+<div class="code-block"><span class="code-comment"># Difference between Copy and View in NumPy</span>
+import numpy as np
+
+original = np.array([10, 20, 30, 40])
+
+x_copy = original.copy()
+y_view = original.view()
+
+x_copy[0] = 999          <span class="code-comment"># Does NOT affect original</span>
+y_view[1] = 888          <span class="code-comment"># CHANGES original as well!</span>
+
+print("Original Array:", original)      <span class="code-comment"># [ 10 888  30  40]</span>
+print("Copy Array:", x_copy)            <span class="code-comment"># [999  20  30  40]</span>
+print("View Array:", y_view)            <span class="code-comment"># [ 10 888  30  40]</span>
+
+print("x_copy.base:", x_copy.base)      <span class="code-comment"># None (Owns data)</span>
+print("y_view.base:", y_view.base)      <span class="code-comment"># [ 10 888  30  40] (Refers to original)</span></div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 4: SHAPE, RESHAPE & ITERATING
+             ============================================================ -->
+        <section id="sec-shape" class="ncert-chapter topic-section">
+            <span class="chapter-badge">Section 4: Dimensions &amp; Loops</span>
+            <h2 class="section-title"><i class="fa-solid fa-table-cells text-primary-600"></i> Array Shape, Reshape &amp; Iterating</h2>
+
+            <h3 class="sub-title">4.1 Array Shape (<span class="inline-code">arr.shape</span>)</h3>
+            <p>किसी ऐरे का <strong>Shape</strong> यह बताता है कि उसके प्रत्येक आयाम (Dimension) में कितने तत्व हैं। यह एक Tuple लौटाता है। जैसे <span class="inline-code">(3, 4)</span> का अर्थ है कि ऐरे में <strong>3 पंक्तियाँ (Rows)</strong> और <strong>4 स्तंभ (Columns)</strong> हैं।</p>
+
+            <h3 class="sub-title">4.2 Array Reshape (<span class="inline-code">arr.reshape()</span>)</h3>
+            <p><strong>Reshaping</strong> का अर्थ बिना डेटा बदले किसी ऐरे के आयामों (Shape) को बदलना है (जैसे 1-D ऐरे को 2-D या 3-D में बदलना)।</p>
+            <ul class="ncert-list">
+                <li><strong>अनिवार्य शर्त:</strong> पुराने और नए आकार में कुल तत्वों की संख्या <strong>बराबर</strong> होनी चाहिए (जैसे 12 तत्वों वाले 1-D ऐरे को <span class="inline-code">(3, 4)</span>, <span class="inline-code">(4, 3)</span>, <span class="inline-code">(2, 6)</span> या <span class="inline-code">(2, 2, 3)</span> में बदला जा सकता है, लेकिन <span class="inline-code">(3, 3)</span> में नहीं)।</li>
+                <li><strong>Unknown Dimension (<span class="inline-code">-1</span>):</strong> यदि आप किसी एक आयाम के स्थान पर <span class="highlight">-1</span> लिख देते हैं, तो NumPy स्वतः ही उसका सही आकार गणना कर लेता है।</li>
+                <li><strong>Flattening the Array:</strong> किसी भी बहु-आयामी (2-D/3-D) ऐरे को वापस 1-D ऐरे में बदलने को Flattening कहते हैं, जिसके लिए <span class="inline-code">arr.reshape(-1)</span> का उपयोग होता है।</li>
+            </ul>
+
+<div class="code-block"><span class="code-comment"># Array Shape, Reshaping (1D -> 2D, 3D, Unknown -1, Flattening)</span>
+import numpy as np
+
+arr = np.arange(1, 13)                 <span class="code-comment"># 1D array of 12 elements</span>
+print("Original Shape:", arr.shape)    <span class="code-comment"># (12,)</span>
+
+<span class="code-comment"># 1. Reshape 1D to 2D (3 rows, 4 cols)</span>
+mat_2d = arr.reshape(3, 4)
+print("2D Matrix (3x4):\n", mat_2d)
+
+<span class="code-comment"># 2. Reshape with unknown dimension (-1 automatically computes 3)</span>
+mat_auto = arr.reshape(2, 2, -1)
+print("3D Auto-Reshaped Shape:", mat_auto.shape)   <span class="code-comment"># (2, 2, 3)</span>
+
+<span class="code-comment"># 3. Flattening 2D back to 1D</span>
+flat_arr = mat_2d.reshape(-1)
+print("Flattened 1D Array:", flat_arr)</div>
+
+            <!-- Interactive Reshape Visualizer -->
+            <div class="terminal-sim">
+                <div class="terminal-header">
+                    <span><i class="fa-solid fa-table-cells-large text-blue-400 mr-2"></i>Interactive Reshape Visualizer (12-Element Array)</span>
+                    <span>arr = np.arange(1, 13)</span>
+                </div>
+                <div class="sim-controls">
+                    <label class="text-xs font-bold text-gray-700">Choose New Shape:</label>
+                    <select id="reshapeOpt" class="sim-select" onchange="runReshapeSim()">
+                        <option value="3,4">(3, 4) - 3 Rows, 4 Cols</option>
+                        <option value="4,3">(4, 3) - 4 Rows, 3 Cols</option>
+                        <option value="2,6">(2, 6) - 2 Rows, 6 Cols</option>
+                        <option value="6,2">(6, 2) - 6 Rows, 2 Cols</option>
+                        <option value="12,1">(12, 1) - Column Vector</option>
+                        <option value="2,2,3">(2, 2, 3) - 3D Array</option>
+                    </select>
+                    <button class="sim-btn" onclick="runReshapeSim()">Apply Reshape</button>
+                </div>
+                <div id="reshapeOutput" class="terminal-body">&gt;&gt;&gt; arr.reshape(3, 4)
+[[ 1,  2,  3,  4],
+ [ 5,  6,  7,  8],
+ [ 9, 10, 11, 12]]
+New Shape: (3, 4) | ndim: 2</div>
+            </div>
+
+            <h3 class="sub-title">4.3 Array Iterating</h3>
+            <p>ऐरे के प्रत्येक तत्व पर एक-एक करके जाने की प्रक्रिया को <strong>Iterating</strong> कहते हैं:</p>
+            <ul class="ncert-list">
+                <li><strong>Basic <span class="inline-code">for</span> Loop:</strong> 1-D ऐरे में यह हर तत्व देता है, जबकि 2-D ऐरे में यह हर Row देता है (तत्वों के लिए Nested loop लगता है)।</li>
+                <li><strong><span class="inline-code">np.nditer(arr)</span>:</strong> किसी भी उच्च-आयामी (2-D, 3-D, n-D) ऐरे के हर एकल स्केलर तत्व पर बिना नेस्टेड लूप लगाए सीधे इटरेट करने के लिए उपयोग होता है।</li>
+                <li><strong><span class="inline-code">np.ndenumerate(arr)</span>:</strong> यह तत्व के साथ-साथ उसका <strong>इंडेक्स टपल <span class="inline-code">(row, col)</span></strong> भी देता है।</li>
+            </ul>
+
+<div class="code-block"><span class="code-comment"># Iterating over NumPy Arrays (Nested loop, nditer, ndenumerate)</span>
+import numpy as np
+
+matrix = np.array([[10, 20], [30, 40]])
+
+<span class="code-comment"># 1. Using np.nditer() - Single loop for any dimension</span>
+print("Using nditer:")
+for x in np.nditer(matrix):
+    print(x, end=" ")                  <span class="code-comment"># Output: 10 20 30 40</span>
+
+<span class="code-comment"># 2. Using np.ndenumerate() - Prints index and value together</span>
+print("\nUsing ndenumerate:")
+for idx, val in np.ndenumerate(matrix):
+    print(f"Index {idx} -> Value {val}")</div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 5: JOIN, CONCATENATE, SPLIT, SEARCH, SORT, FILTER, COMPARE
+             ============================================================ -->
+        <section id="sec-manipulate" class="ncert-chapter topic-section">
+            <span class="chapter-badge">Section 5: Array Manipulation</span>
+            <h2 class="section-title"><i class="fa-solid fa-code-merge text-primary-600"></i> Join, Concatenate, Split, Search, Sort, Filter &amp; Comparison</h2>
+
+            <h3 class="sub-title">5.1 Array Join &amp; Concatenation of Two Arrays</h3>
+            <p>दो या दो से अधिक ऐरे को मिलाकर एक सिंगल ऐरे बनाने को <strong>Joining / Concatenation</strong> कहते हैं। NumPy में इसके लिए प्रमुख फंक्शन्स हैं:</p>
+            <ul class="ncert-list">
+                <li><strong><span class="inline-code">np.concatenate((arr1, arr2), axis=0)</span>:</strong> मौजूदा अक्ष (Axis) के साथ ऐरे जोड़ता है। <span class="inline-code">axis=0</span> (Row-wise / ऊपर से नीचे) और <span class="inline-code">axis=1</span> (Column-wise / अगल-बगल)।</li>
+                <li><strong><span class="inline-code">np.stack((arr1, arr2), axis=0)</span>:</strong> एक बिल्कुल नए अक्ष (New Axis) पर स्टैकिंग करता है।</li>
+                <li><strong>Helper Stacking Functions:</strong> <span class="inline-code">np.hstack()</span> (Horizontal / Rows के साथ), <span class="inline-code">np.vstack()</span> (Vertical / Columns के साथ), और <span class="inline-code">np.dstack()</span> (Depth / Height के साथ)।</li>
+            </ul>
+
+<div class="code-block"><span class="code-comment"># Concatenation and Stacking of Two Arrays</span>
+import numpy as np
+
+a = np.array([[1, 2], [3, 4]])
+b = np.array([[5, 6], [7, 8]])
+
+print("Concatenate along axis=0 (Vertical):\n", np.concatenate((a, b), axis=0))
+print("Concatenate along axis=1 (Horizontal):\n", np.concatenate((a, b), axis=1))
+
+print("vstack (same as axis=0):\n", np.vstack((a, b)))
+print("hstack (same as axis=1):\n", np.hstack((a, b)))</div>
+
+            <h3 class="sub-title">5.2 Array Split &amp; Splitting of Arrays</h3>
+            <p><strong>Splitting</strong> जॉइनिंग की ठीक उल्टी प्रक्रिया है—यह एक ऐरे को कई छोटे ऐरे में विभाजित करता है:</p>
+            <ul class="ncert-list">
+                <li><strong><span class="inline-code">np.array_split(arr, sections)</span>:</strong> यदि ऐरे बराबर हिस्सों में न बंट सके, तब भी यह बिना Error दिए खुद समायोजित (Adjust) कर लेता है।</li>
+                <li><strong><span class="inline-code">np.split(arr, sections)</span>:</strong> यह केवल तभी चलता है जब बराबर विभाजन संभव हो (वरना <span class="inline-code">ValueError</span> देता है)।</li>
+                <li><strong><span class="inline-code">np.hsplit()</span> / <span class="inline-code">np.vsplit()</span>:</strong> 2-D ऐरे को क्रमशः क्षैतिज (Column-wise) और ऊर्ध्वाधर (Row-wise) तोड़ने के लिए।</li>
+            </ul>
+
+<div class="code-block"><span class="code-comment"># Splitting Arrays using array_split(), hsplit(), and vsplit()</span>
+import numpy as np
+
+arr = np.array([10, 20, 30, 40, 50, 60, 70])
+parts = np.array_split(arr, 3)
+print("Split into 3 uneven parts:", parts)
+<span class="code-comment"># Output: [array([10, 20, 30]), array([40, 50]), array([60, 70])]</span>
+
+mat = np.array([[1, 2, 3, 4], [5, 6, 7, 8]])
+print("Horizontal Split (hsplit by 2):\n", np.hsplit(mat, 2))</div>
+
+            <h3 class="sub-title">5.3 Array Search (<span class="inline-code">np.where()</span> &amp; <span class="inline-code">np.searchsorted()</span>)</h3>
+            <ul class="ncert-list">
+                <li><strong><span class="inline-code">np.where(condition)</span>:</strong> ऐरे में किसी विशेष मान या शर्त को खोजता है और मेल खाने वाले सभी तत्वों के <strong>इंडेक्स</strong> लौटाता है।</li>
+                <li><strong><span class="inline-code">np.searchsorted(sorted_arr, val)</span>:</strong> यह पहले से <strong>सॉर्ट किए गए (Sorted)</strong> ऐरे में Binary Search करता है और वह इंडेक्स बताता है जहाँ नया मान रखने पर सॉर्ट क्रम बना रहेगा।</li>
+            </ul>
+
+            <h3 class="sub-title">5.4 Array Sort (<span class="inline-code">np.sort()</span>)</h3>
+            <p><span class="inline-code">np.sort(arr)</span> ऐरे के तत्वों को आरोही क्रम (Ascending Order — संख्यात्मक या वर्णानुक्रम) में व्यवस्थित करता है। ध्यान दें कि यह मूल ऐरे को नहीं बदलता, बल्कि एक <strong>नई सॉर्टेड कॉपी</strong> लौटाता है।</p>
+
+            <h3 class="sub-title">5.5 Array Filter (Boolean Indexing)</h3>
+            <p>किसी मौजूदा ऐरे में से कुछ चुनिंदा तत्व निकालकर एक नया ऐरे बनाना <strong>Filtering</strong> कहलाता है। NumPy में यह <strong>Boolean Index List</strong> (<span class="inline-code">True</span> / <span class="inline-code">False</span>) के माध्यम से किया जाता है—जिस इंडेक्स पर <span class="inline-code">True</span> होता है वह तत्व नए ऐरे में शामिल हो जाता है।</p>
+
+            <h3 class="sub-title">5.6 Comparison of Arrays</h3>
+            <p>दो समान आकार के ऐरे की तुलना तत्व-दर-तत्व (Element-wise) <span class="inline-code">==, !=, &gt;, &lt;, &gt;=, &lt;=</span> या फंक्शन्स (<span class="inline-code">np.greater(), np.equal()</span>) से की जा सकती है, जो एक Boolean ऐरे लौटाते हैं। यदि यह जांचना हो कि <strong>दोनों ऐरे पूरी तरह से एक समान हैं या नहीं</strong>, तो <span class="highlight">np.array_equal(arr1, arr2)</span> का उपयोग किया जाता है।</p>
+
+<div class="code-block"><span class="code-comment"># Searching, Sorting, Filtering, and Comparing NumPy Arrays</span>
+import numpy as np
+
+data = np.array([45, 12, 88, 12, 30, 65])
+
+<span class="code-comment"># 1. Searching</span>
+idx = np.where(data == 12)
+even_idx = np.where(data % 2 == 0)
+print("Indices of 12:", idx[0])                <span class="code-comment"># [1 3]</span>
+
+sorted_arr = np.sort(data)
+print("Sorted Array:", sorted_arr)             <span class="code-comment"># [12 12 30 45 65 88]</span>
+print("Insert index for 50:", np.searchsorted(sorted_arr, 50))  <span class="code-comment"># 4</span>
+
+<span class="code-comment"># 2. Filtering (Boolean Condition)</span>
+filter_mask = data &gt; 40
+filtered_data = data[filter_mask]
+print("Filtered (> 40):", filtered_data)       <span class="code-comment"># [45 88 65]</span>
+
+<span class="code-comment"># 3. Comparison of Arrays</span>
+x = np.array([10, 20, 30])
+y = np.array([10, 25, 30])
+print("Element-wise Equal (x == y):", x == y)           <span class="code-comment"># [ True False  True]</span>
+print("Element-wise Less (x < y):", np.less(x, y))      <span class="code-comment"># [False  True False]</span>
+print("Are entire arrays equal?:", np.array_equal(x, y))<span class="code-comment"># False</span></div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 6: BINARY, MATHEMATICAL & STRING OPERATIONS
+             ============================================================ -->
+        <section id="sec-operations" class="ncert-chapter topic-section">
+            <span class="chapter-badge">Section 6: Operations &amp; ufuncs</span>
+            <h2 class="section-title"><i class="fa-solid fa-calculator text-primary-600"></i> Binary Operations, Mathematical Functions &amp; String Operations</h2>
+
+            <h3 class="sub-title">6.1 Binary (Bitwise) Operations</h3>
+            <p>NumPy के <strong>Binary Operations</strong> पूर्णांक संख्याओं के बाइनरी बिट्स (<span class="inline-code">0</span> और <span class="inline-code">1</span>) पर बिट-दर-बिट (Bit-by-Bit) कार्य करते हैं। प्रमुख बाइनरी फंक्शन्स हैं:</p>
+
+            <div class="ncert-table-wrapper">
+                <table class="ncert-table">
+                    <thead>
+                        <tr>
+                            <th>Function</th>
+                            <th>Operator</th>
+                            <th>Description in Hindi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="inline-code">np.bitwise_and(a, b)</span></td>
+                            <td><span class="inline-code">&amp;</span></td>
+                            <td>यदि दोनों बिट्स <span class="inline-code">1</span> हों, तभी परिणामी बिट <span class="inline-code">1</span> होता है।</td>
+                        </tr>
+                        <tr>
+                            <td><span class="inline-code">np.bitwise_or(a, b)</span></td>
+                            <td><span class="inline-code">|</span></td>
+                            <td>यदि दोनों में से कम से कम एक बिट <span class="inline-code">1</span> हो, तो परिणाम <span class="inline-code">1</span> होता है।</td>
+                        </tr>
+                        <tr>
+                            <td><span class="inline-code">np.bitwise_xor(a, b)</span></td>
+                            <td><span class="inline-code">^</span></td>
+                            <td>यदि दोनों बिट्स अलग-अलग हों (<span class="inline-code">1,0</span> या <span class="inline-code">0,1</span>), तो परिणाम <span class="inline-code">1</span> होता है।</td>
+                        </tr>
+                        <tr>
+                            <td><span class="inline-code">np.invert(a)</span></td>
+                            <td><span class="inline-code">~</span></td>
+                            <td>सभी बिट्स को पलट देता है (Bitwise NOT / 2's Complement)।</td>
+                        </tr>
+                        <tr>
+                            <td><span class="inline-code">np.left_shift(a, n)</span></td>
+                            <td><span class="inline-code">&lt;&lt;</span></td>
+                            <td>बिट्स को बाईं ओर <span class="inline-code">n</span> स्थान खिसकाता है (<span class="inline-code">a * 2^n</span> के बराबर)।</td>
+                        </tr>
+                        <tr>
+                            <td><span class="inline-code">np.right_shift(a, n)</span></td>
+                            <td><span class="inline-code">&gt;&gt;</span></td>
+                            <td>बिट्स को दाईं ओर <span class="inline-code">n</span> स्थान खिसकाता है (<span class="inline-code">a // 2^n</span> के बराबर)।</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+<div class="code-block"><span class="code-comment"># Binary (Bitwise) Operations in NumPy</span>
+import numpy as np
+
+a = np.array([10, 12])    <span class="code-comment"># Binary: 10 = 1010, 12 = 1100</span>
+b = np.array([6, 5])      <span class="code-comment"># Binary:  6 = 0110,  5 = 0101</span>
+
+print("Bitwise AND:", np.bitwise_and(a, b))       <span class="code-comment"># [2 4]</span>
+print("Bitwise OR:", np.bitwise_or(a, b))         <span class="code-comment"># [14 13]</span>
+print("Bitwise XOR:", np.bitwise_xor(a, b))       <span class="code-comment"># [12  9]</span>
+print("Left Shift by 1:", np.left_shift(a, 1))    <span class="code-comment"># [20 24]</span>
+print("Right Shift by 1:", np.right_shift(a, 1))  <span class="code-comment"># [ 5  6]</span>
+print("Binary representation of 10:", np.binary_repr(10, width=8))  <span class="code-comment"># 00001010</span></div>
+
+            <h3 class="sub-title">6.2 Mathematical Functions (Universal Functions / <span class="inline-code">ufuncs</span>)</h3>
+            <p>NumPy ऐरे के सभी तत्वों पर एक साथ (Vectorized) गणितीय गणनाएँ करने के लिए विशाल संग्रह प्रदान करता है:</p>
+            <ul class="ncert-list">
+                <li><strong>Arithmetic Functions:</strong> <span class="inline-code">np.add()</span>, <span class="inline-code">np.subtract()</span>, <span class="inline-code">np.multiply()</span>, <span class="inline-code">np.divide()</span>, <span class="inline-code">np.power()</span>, <span class="inline-code">np.mod()</span>।</li>
+                <li><strong>Trigonometric Functions:</strong> <span class="inline-code">np.sin()</span>, <span class="inline-code">np.cos()</span>, <span class="inline-code">np.tan()</span> (कोण Radians में होते हैं; डिग्री बदलने के लिए <span class="inline-code">np.deg2rad()</span> या <span class="inline-code">np.pi/180</span> उपयोग होता है)।</li>
+                <li><strong>Rounding Functions:</strong> <span class="inline-code">np.around(arr, decimals)</span> (निकटतम मान), <span class="inline-code">np.floor()</span> (नीचे का पूर्णांक), <span class="inline-code">np.ceil()</span> (ऊपर का पूर्णांक)।</li>
+                <li><strong>Exponential &amp; Logarithmic:</strong> <span class="inline-code">np.sqrt()</span>, <span class="inline-code">np.exp()</span>, <span class="inline-code">np.log()</span> (प्राकृतिक लॉग), <span class="inline-code">np.log10()</span>।</li>
+                <li><strong>Statistical / Aggregate Functions:</strong> <span class="inline-code">np.sum()</span>, <span class="inline-code">np.mean()</span> (औसत), <span class="inline-code">np.median()</span> (माध्यिका), <span class="inline-code">np.std()</span> (मानक विचलन), <span class="inline-code">np.var()</span> (प्रसरण), <span class="inline-code">np.min()</span>, <span class="inline-code">np.max()</span>।</li>
+            </ul>
+
+<div class="code-block"><span class="code-comment"># Mathematical, Trigonometric, Rounding, and Statistical Functions</span>
+import numpy as np
+
+x = np.array([10, 20, 30, 40])
+y = np.array([2, 4, 5, 8])
+
+<span class="code-comment"># 1. Arithmetic</span>
+print("Add:", np.add(x, y))                  <span class="code-comment"># [12 24 35 48]</span>
+print("Divide:", np.divide(x, y))            <span class="code-comment"># [5. 5. 6. 5.]</span>
+print("Power (y^2):", np.power(y, 2))        <span class="code-comment"># [ 4 16 25 64]</span>
+
+<span class="code-comment"># 2. Trigonometric</span>
+angles = np.array([0, 30, 45, 90])
+radians = np.deg2rad(angles)
+print("Sine values:", np.round(np.sin(radians), 2))   <span class="code-comment"># [0.   0.5  0.71 1.  ]</span>
+
+<span class="code-comment"># 3. Rounding</span>
+dec = np.array([1.23, 2.67, -1.5])
+print("Floor:", np.floor(dec))               <span class="code-comment"># [ 1.  2. -2.]</span>
+print("Ceil:", np.ceil(dec))                 <span class="code-comment"># [ 2.  3. -1.]</span>
+
+<span class="code-comment"># 4. Statistical &amp; Exponential</span>
+print("Sum:", np.sum(x), "| Mean:", np.mean(x), "| Std Dev:", np.round(np.std(x), 2))
+print("Square Root:", np.round(np.sqrt(y), 2))</div>
+
+            <h3 class="sub-title">6.3 String Operations (<span class="inline-code">numpy.char</span> Module)</h3>
+            <p>NumPy का <strong><span class="inline-code">np.char</span></strong> मॉड्यूल स्ट्रिंग ऐरे के सभी तत्वों पर एक साथ (Element-wise) वेक्टराइज़्ड स्ट्रिंग ऑपरेशन्स करने की सुविधा देता है। प्रमुख फंक्शन्स निम्नलिखित हैं:</p>
+
+            <div class="ncert-table-wrapper">
+                <table class="ncert-table">
+                    <thead>
+                        <tr>
+                            <th>Function</th>
+                            <th>Purpose in Hindi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="inline-code">np.char.add(s1, s2)</span></td>
+                            <td>दो स्ट्रिंग ऐरे के तत्वों को आपस में जोड़ता (Concatenate) है।</td>
+                        </tr>
+                        <tr>
+                            <td><span class="inline-code">np.char.multiply(s, n)</span></td>
+                            <td>प्रत्येक स्ट्रिंग तत्व को <span class="inline-code">n</span> बार दोहराता है।</td>
+                        </tr>
+                        <tr>
+                            <td><span class="inline-code">np.char.upper() / lower() / title() / capitalize()</span></td>
+                            <td>ऐरे की सभी स्ट्रिंग्स का अक्षर केस (Case) बदलता है।</td>
+                        </tr>
+                        <tr>
+                            <td><span class="inline-code">np.char.center(s, width, fillchar)</span></td>
+                            <td>स्ट्रिंग को बीच में रखकर दोनों तरफ <span class="inline-code">fillchar</span> भरता है।</td>
+                        </tr>
+                        <tr>
+                            <td><span class="inline-code">np.char.split() / splitlines() / join()</span></td>
+                            <td>स्ट्रिंग्स को तोड़ने और किसी विभाजक (Delimiter) से जोड़ने के लिए।</td>
+                        </tr>
+                        <tr>
+                            <td><span class="inline-code">np.char.strip() / replace()</span></td>
+                            <td>किनारों से खाली स्थान हटाने और किसी उप-स्ट्रिंग को बदलने के लिए।</td>
+                        </tr>
+                        <tr>
+                            <td><span class="inline-code">np.char.count() / find()</span></td>
+                            <td>किसी उप-स्ट्रिंग की आवृत्ति गिनने और उसका पहला इंडेक्स खोजने के लिए।</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+<div class="code-block"><span class="code-comment"># Vectorized String Operations using np.char module</span>
+import numpy as np
+
+first = np.array(["hello", "data"])
+second = np.array([" world", " science"])
+
+<span class="code-comment"># 1. Concatenation and Repetition</span>
+combined = np.char.add(first, second)
+print("Add:", combined)                          <span class="code-comment"># ['hello world' 'data science']</span>
+print("Multiply:", np.char.multiply(first, 2))   <span class="code-comment"># ['hellohello' 'datadata']</span>
+
+<span class="code-comment"># 2. Case Conversion &amp; Centering</span>
+print("Title Case:", np.char.title(combined))    <span class="code-comment"># ['Hello World' 'Data Science']</span>
+print("Upper Case:", np.char.upper(first))       <span class="code-comment"># ['HELLO' 'DATA']</span>
+print("Center:", np.char.center("NUMPY", 11, fillchar="*"))  <span class="code-comment"># ***NUMPY***</span>
+
+<span class="code-comment"># 3. Split, Join, Strip, Replace, Count, Find</span>
+print("Split:", np.char.split(combined))         <span class="code-comment"># [list(['hello', 'world']) list(['data', 'science'])]</span>
+print("Join:", np.char.join("-", first))         <span class="code-comment"># ['h-e-l-l-o' 'd-a-t-a']</span>
+print("Replace:", np.char.replace(combined, "world", "python"))
+print("Count 'a':", np.char.count(first, "a"))   <span class="code-comment"># [0 2]</span>
+print("Find 'e':", np.char.find(first, "e"))     <span class="code-comment"># [ 1 -1]</span></div>
+
+            <!-- Interactive Binary & Math Operations Tester -->
+            <div class="terminal-sim">
+                <div class="terminal-header">
+                    <span><i class="fa-solid fa-microchip text-green-400 mr-2"></i>Interactive Bitwise &amp; Arithmetic Tester</span>
+                    <span>Enter Two Positive Integers</span>
+                </div>
+                <div class="sim-controls">
+                    <label class="text-xs font-bold text-gray-700">a:</label>
+                    <input type="number" id="binA" class="sim-input w-20" value="10" min="0" max="255">
+                    <label class="text-xs font-bold text-gray-700">b:</label>
+                    <input type="number" id="binB" class="sim-input w-20" value="6" min="0" max="255">
+                    <button class="sim-btn" onclick="runBinarySim()">Compute Operations</button>
+                </div>
+                <div id="binOutput" class="terminal-body">a = 10 (Binary: 00001010) | b = 6 (Binary: 00000110)
+np.bitwise_and(a, b)   -> 2  (Binary: 00000010)
+np.bitwise_or(a, b)    -> 14 (Binary: 00001110)
+np.bitwise_xor(a, b)   -> 12 (Binary: 00001100)
+np.left_shift(a, 1)    -> 20 | np.right_shift(a, 1) -> 5
+np.add(a, b)           -> 16 | np.multiply(a, b)    -> 60</div>
+            </div>
+
+            <div class="ncert-box ncert-tip">
+                <div class="ncert-box-title text-green-800"><i class="fa-solid fa-check-double"></i> Quick Exam Revision Summary</div>
+                <ul class="ncert-list text-sm m-0">
+                    <li><strong>Fastest &amp; Homogeneous:</strong> NumPy <span class="inline-code">ndarray</span> uses contiguous C memory, up to 50x faster than Python Lists.</li>
+                    <li><strong>Creation:</strong> <span class="inline-code">arange</span> (step-based), <span class="inline-code">linspace</span> (count-based), <span class="inline-code">zeros</span>, <span class="inline-code">ones</span>, <span class="inline-code">eye</span>, <span class="inline-code">empty</span>, <span class="inline-code">full</span>, <span class="inline-code">meshgrid</span>.</li>
+                    <li><strong>Memory Safety:</strong> <span class="inline-code">copy()</span> owns data (<span class="inline-code">.base is None</span>); <span class="inline-code">view()</span> shares data with original.</li>
+                    <li><strong>String Module:</strong> Use <span class="inline-code">np.char</span> for vectorized string operations on NumPy arrays.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="w-full mt-12 pt-6 border-t border-gray-300 text-center pb-8">
+            <p class="text-gray-700 font-semibold text-lg m-0 flex items-center justify-center">
+                <i class="fa-solid fa-laptop-code text-primary-600 mr-2"></i> Author: Aakash Sen | BitVedas Study Portal
+            </p>
+        </footer>
+
+    </main>
+
+    <script>
+        // Top Sticky Topic Navigation / Filter
+        function selectTopic(sectionId, btnElement) {
+            const buttons = document.querySelectorAll('.topic-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+
+            const sections = document.querySelectorAll('.topic-section');
+
+            if (sectionId === 'all') {
+                sections.forEach(sec => sec.style.display = 'block');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                sections.forEach(sec => {
+                    sec.style.display = (sec.id === sectionId) ? 'block' : 'none';
+                });
+                const target = document.getElementById(sectionId);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        }
+
+        // Update 3rd label for arange vs linspace simulator
+        function updateGenLabels() {
+            const mode = document.getElementById('genMode').value;
+            const lbl = document.getElementById('genThirdLabel');
+            const inp = document.getElementById('genThird');
+            if (mode === 'arange') {
+                lbl.innerText = 'step:';
+                inp.value = 2;
+            } else {
+                lbl.innerText = 'num:';
+                inp.value = 5;
+            }
+            runArrayGen();
+        }
+
+        // Interactive arange() & linspace() Generator
+        function runArrayGen() {
+            const mode = document.getElementById('genMode').value;
+            const start = parseFloat(document.getElementById('genStart').value);
+            const stop = parseFloat(document.getElementById('genStop').value);
+            const third = parseFloat(document.getElementById('genThird').value);
+            const out = document.getElementById('genOutput');
+
+            if (isNaN(start) || isNaN(stop) || isNaN(third)) {
+                out.innerText = "Error: Please enter valid numeric values.";
+                return;
+            }
+
+            let res = [];
+            if (mode === 'arange') {
+                if (third === 0) {
+                    out.innerText = "ZeroDivisionError: step cannot be 0 in np.arange().";
+                    return;
+                }
+                let count = 0;
+                if (third > 0) {
+                    for (let v = start; v < stop && count < 50; v = +(v + third).toFixed(4)) {
+                        res.push(v);
+                        count++;
+                    }
+                } else {
+                    for (let v = start; v > stop && count < 50; v = +(v + third).toFixed(4)) {
+                        res.push(v);
+                        count++;
+                    }
+                }
+                out.innerText = `>>> np.arange(${start}, ${stop}, ${third})\narray([${res.join(", ")}])\nShape: (${res.length},) | Length: ${res.length}`;
+            } else {
+                const num = Math.floor(third);
+                if (num < 1 || num > 50) {
+                    out.innerText = "Error: Please enter num between 1 and 50.";
+                    return;
+                }
+                if (num === 1) {
+                    res.push(start);
+                } else {
+                    const step = (stop - start) / (num - 1);
+                    for (let i = 0; i < num; i++) {
+                        res.push(+(start + i * step).toFixed(4));
+                    }
+                }
+                out.innerText = `>>> np.linspace(${start}, ${stop}, ${num})\narray([${res.join(", ")}])\nShape: (${res.length},) | Endpoint Included: True`;
+            }
+        }
+
+        // Interactive Reshape Simulator (12 elements)
+        function runReshapeSim() {
+            const opt = document.getElementById('reshapeOpt').value;
+            const out = document.getElementById('reshapeOutput');
+            const data = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+
+            if (opt === "2,2,3") {
+                out.innerText =
+`>>> arr.reshape(2, 2, 3)
+[[[ 1,  2,  3],
+  [ 4,  5,  6]],
+
+ [[ 7,  8,  9],
+  [10, 11, 12]]]
+New Shape: (2, 2, 3) | ndim: 3`;
+                return;
+            }
+
+            const [rows, cols] = opt.split(',').map(Number);
+            let lines = [];
+            for (let r = 0; r < rows; r++) {
+                let rowVals = data.slice(r * cols, (r + 1) * cols).map(n => String(n).padStart(2, ' '));
+                lines.push((r === 0 ? "[[" : " [") + rowVals.join(", ") + (r === rows - 1 ? "]]" : "],"));
+            }
+
+            out.innerText = `>>> arr.reshape(${rows}, ${cols})\n${lines.join("\n")}\nNew Shape: (${rows}, ${cols}) | ndim: 2`;
+        }
+
+        // Interactive Binary & Arithmetic Simulator
+        function runBinarySim() {
+            const a = parseInt(document.getElementById('binA').value);
+            const b = parseInt(document.getElementById('binB').value);
+            const out = document.getElementById('binOutput');
+
+            if (isNaN(a) || isNaN(b) || a < 0 || b < 0) {
+                out.innerText = "Error: Please enter valid non-negative integers.";
+                return;
+            }
+
+            const toBin = (num) => num.toString(2).padStart(8, '0');
+            const bAnd = a & b;
+            const bOr = a | b;
+            const bXor = a ^ b;
+
+            out.innerText =
+`a = ${a} (Binary: ${toBin(a)}) | b = ${b} (Binary: ${toBin(b)})
+np.bitwise_and(a, b)   -> ${bAnd} (Binary: ${toBin(bAnd)})
+np.bitwise_or(a, b)    -> ${bOr} (Binary: ${toBin(bOr)})
+np.bitwise_xor(a, b)   -> ${bXor} (Binary: ${toBin(bXor)})
+np.left_shift(a, 1)    -> ${a << 1} | np.right_shift(a, 1) -> ${a >> 1}
+np.add(a, b)           -> ${a + b} | np.multiply(a, b)    -> ${a * b}`;
+        }
+    </script>
+</body>
+</html>

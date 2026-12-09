@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operating System Unit III: Concurrency, Synchronization, Deadlocks &amp; CPU Scheduling</title>
+    <!-- Google Fonts: Cascadia Code, Inter (English UI), Noto Sans Devanagari (Hindi) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cascadia+Code:wght@400;600&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { 50: '#eff6ff', 100: '#dbeafe', 600: '#1976d2', 700: '#1565c0', 800: '#1e40af' }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1976d2;
+            --accent: #d32f2f;
+            --bg-body: #f1f5f9;
+            --bg-page: #ffffff;
+            --text-main: #1e293b;
+            --code-bg: #1e1e1e;
+            --highlight-yellow: #fef08a;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+        }
+
+        .ncert-chapter {
+            background-color: var(--bg-page);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            padding: 35px 40px;
+            margin-bottom: 35px;
+            position: relative;
+            scroll-margin-top: 145px;
+        }
+
+        .chapter-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #1976d2, #0d47a1);
+            color: white;
+            font-weight: 700;
+            font-size: 0.82rem;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        h2.section-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #0f172a;
+            border-bottom: 3px solid #1976d2;
+            padding-bottom: 10px;
+            margin-top: 0;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h3.sub-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #b91c1c;
+            margin-top: 28px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        h4.mini-title {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: #1e40af;
+            margin-top: 18px;
+            margin-bottom: 8px;
+        }
+
+        p {
+            margin-top: 0;
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+
+        ul.ncert-list, ol.ncert-list {
+            padding-left: 24px;
+            margin-bottom: 18px;
+        }
+
+        ul.ncert-list li {
+            list-style-type: disc;
+            margin-bottom: 8px;
+        }
+
+        ol.ncert-list li {
+            list-style-type: decimal;
+            margin-bottom: 8px;
+        }
+
+        .highlight {
+            background-color: var(--highlight-yellow);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #000;
+        }
+
+        .inline-code {
+            font-family: 'Cascadia Code', Consolas, monospace;
+            background-color: #f1f5f9;
+            color: #c026d3;
+            border: 1px solid #cbd5e1;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        /* Pseudocode / Algorithm Code Block (100% English + Cascadia Code) */
+        .code-block {
+            font-family: 'Cascadia Code', Consolas, monospace;
+            font-size: 0.92rem;
+            color: #e2e8f0;
+            background-color: var(--code-bg);
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin: 16px 0;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            border-left: 5px solid #38bdf8;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+        }
+
+        .code-comment {
+            color: #6a9955;
+        }
+
+        /* Formal Academic Definition Box (Hindi + English Technical Terms) */
+        .definition-box {
+            background: linear-gradient(to right, #f8fafc, #ffffff);
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid #1e3a8a;
+            border-radius: 6px;
+            padding: 12px 16px;
+            margin: 10px 0 16px 0;
+            font-size: 0.95rem;
+            color: #0f172a;
+            line-height: 1.7;
+        }
+
+        .definition-label {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            color: #1e3a8a;
+            background-color: #dbeafe;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        /* Academic Formula Cards */
+        .formula-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+            margin: 18px 0;
+        }
+
+        .formula-card {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-top: 3px solid #1976d2;
+            border-radius: 8px;
+            padding: 14px 16px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        }
+
+        .formula-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: #475569;
+            margin-bottom: 6px;
+        }
+
+        .formula-expr {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 1.04rem;
+            font-weight: 700;
+            color: #0f172a;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 8px 12px;
+            margin-bottom: 6px;
+            text-align: center;
+        }
+
+        .formula-note {
+            font-size: 0.84rem;
+            color: #475569;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        /* Academic Worked Example Box */
+        .example-box {
+            background: #ffffff;
+            border: 1px solid #bfdbfe;
+            border-radius: 10px;
+            margin: 18px 0;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(30, 58, 138, 0.06);
+        }
+
+        .example-header {
+            background: linear-gradient(135deg, #eff6ff, #dbeafe);
+            border-bottom: 1px solid #bfdbfe;
+            padding: 10px 16px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #1e3a8a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .example-body {
+            padding: 16px 18px;
+            font-size: 0.93rem;
+            color: #1e293b;
+        }
+
+        .example-step {
+            padding: 8px 12px;
+            margin-bottom: 10px;
+            background: #f8fafc;
+            border-left: 3px solid #2563eb;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .example-result {
+            padding: 10px 14px;
+            background: #f0fdf4;
+            border: 1px solid #86efac;
+            border-left: 4px solid #16a34a;
+            border-radius: 6px;
+            font-weight: 600;
+            color: #166534;
+            margin-top: 10px;
+        }
+
+        /* NCERT Special Callout Boxes */
+        .ncert-box {
+            border-radius: 8px;
+            padding: 18px 22px;
+            margin: 22px 0;
+            border-left: 5px solid;
+        }
+
+        .ncert-think {
+            background-color: #eff6ff;
+            border-color: #2563eb;
+        }
+
+        .ncert-important {
+            background-color: #fef2f2;
+            border-color: #dc2626;
+        }
+
+        .ncert-tip {
+            background-color: #f0fdf4;
+            border-color: #16a34a;
+        }
+
+        .ncert-box-title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Tables */
+        .ncert-table-wrapper {
+            overflow-x: auto;
+            margin: 18px 0;
+        }
+
+        table.ncert-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.93rem;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        table.ncert-table th {
+            background-color: #1e3a8a;
+            color: white;
+            font-weight: 600;
+            padding: 11px 14px;
+            text-align: left;
+            border: 1px solid #1e3a8a;
+        }
+
+        table.ncert-table td {
+            padding: 11px 14px;
+            border: 1px solid #cbd5e1;
+            color: #1e293b;
+            vertical-align: top;
+        }
+
+        table.ncert-table tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        /* Diagram Box */
+        .diagram-box {
+            background: #f8fafc;
+            border: 2px dashed #94a3b8;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        /* Detail Cards */
+        .detail-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin: 18px 0;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+
+        .detail-card-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+        }
+
+        .tag-pill {
+            font-family: 'Cascadia Code', monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            background: #dbeafe;
+            color: #1e40af;
+            border: 1px solid #93c5fd;
+        }
+
+        /* Sticky Topic Navigation Bar */
+        .topic-nav-bar {
+            position: sticky;
+            top: 64px;
+            z-index: 40;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid #cbd5e1;
+            padding: 12px 16px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .topic-btn {
+            padding: 7px 14px;
+            border-radius: 9999px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            border: 2px solid #cbd5e1;
+            background-color: #ffffff;
+            color: #334155;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .topic-btn:hover {
+            border-color: #1976d2;
+            color: #1976d2;
+            background-color: #eff6ff;
+            transform: translateY(-1px);
+        }
+
+        .topic-btn.active {
+            background: linear-gradient(135deg, #1976d2, #1e40af);
+            color: #ffffff;
+            border-color: #1976d2;
+            box-shadow: 0 4px 10px rgba(25, 118, 210, 0.3);
+        }
+
+        /* Interactive Simulator Box */
+        .terminal-sim {
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 22px 0;
+        }
+
+        .terminal-header {
+            background-color: #1e293b;
+            padding: 10px 16px;
+            color: #94a3b8;
+            font-size: 0.86rem;
+            font-weight: 600;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .terminal-body {
+            padding: 18px;
+            color: #4ade80;
+            font-family: 'Cascadia Code', monospace;
+            font-size: 0.88rem;
+            white-space: pre-wrap;
+            line-height: 1.65;
+            overflow-x: auto;
+        }
+
+        .sim-controls {
+            background: #f8fafc;
+            padding: 14px 18px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .sim-input, .sim-select {
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-family: 'Cascadia Code', monospace;
+            font-size: 0.88rem;
+            color: #0f172a;
+            background: white;
+        }
+
+        .sim-btn {
+            background-color: #16a34a;
+            color: white;
+            border: none;
+            padding: 7px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.88rem;
+            transition: background 0.2s;
+        }
+
+        .sim-btn:hover {
+            background-color: #15803d;
+        }
+
+        /* Gantt Chart Visual Bar inside Simulator */
+        .gantt-strip {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: stretch;
+            background: #ffffff;
+            padding: 14px 16px 26px 16px;
+            border-bottom: 1px solid #334155;
+            gap: 2px;
+            overflow-x: auto;
+        }
+
+        .gantt-block {
+            position: relative;
+            min-width: 44px;
+            padding: 8px 10px;
+            text-align: center;
+            font-family: 'Cascadia Code', monospace;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #ffffff;
+            border-radius: 4px;
+        }
+
+        .gantt-time-start {
+            position: absolute;
+            bottom: -19px;
+            left: 0;
+            font-size: 0.72rem;
+            color: #334155;
+            font-weight: 700;
+        }
+
+        .gantt-time-end {
+            position: absolute;
+            bottom: -19px;
+            right: 0;
+            font-size: 0.72rem;
+            color: #334155;
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            .ncert-chapter {
+                padding: 20px 16px;
+            }
+            .detail-card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BitVedas Sticky Header -->
+    <header class="bg-white shadow-sm w-full sticky top-0 z-50 px-4 sm:px-6 lg:px-8 border-b">
+        <div class="max-w-7xl mx-auto flex justify-between items-center h-16">
+            <a href="https://bitsvedas.github.io/bitveda/" target="_blank" class="flex items-center cursor-pointer hover:opacity-80 transition" style="text-decoration: none;">
+                <i class="fa-solid fa-book-open-reader text-primary-600 text-3xl mr-3"></i>
+                <span class="font-bold text-2xl text-gray-900 tracking-tight">BitVedas</span>
+            </a>
+            
+            <div class="flex items-center space-x-4">
+                <a href="https://bitsvedas.github.io/bitveda/" target="_blank" class="text-gray-600 hover:text-primary-600 font-medium transition" style="text-decoration: none;">Home</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sticky Topic Navigation Buttons -->
+    <nav class="topic-nav-bar">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-2">
+            <button onclick="selectTopic('all', this)" class="topic-btn active">
+                <i class="fa-solid fa-layer-group"></i> All Topics
+            </button>
+            <button onclick="selectTopic('sec-sync', this)" class="topic-btn">
+                <i class="fa-solid fa-arrows-spin"></i> Process Sync &amp; Critical Section
+            </button>
+            <button onclick="selectTopic('sec-semaphores', this)" class="topic-btn">
+                <i class="fa-solid fa-traffic-light"></i> Semaphores
+            </button>
+            <button onclick="selectTopic('sec-deadlocks', this)" class="topic-btn">
+                <i class="fa-solid fa-lock"></i> Deadlocks
+            </button>
+            <button onclick="selectTopic('sec-scheduling', this)" class="topic-btn">
+                <i class="fa-solid fa-microchip"></i> CPU Scheduling
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="max-w-5xl mx-auto px-4 pb-12">
+
+        <!-- Title Banner -->
+        <div class="text-center mb-10 pb-8 border-b border-gray-300">
+            <span class="bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Operating Systems — Unit III</span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-primary-700 mt-3 mb-3 tracking-tight">Concurrency, Synchronization, Deadlocks &amp; CPU Scheduling</h1>
+            <p class="text-gray-600 text-lg max-w-3xl mx-auto m-0">संपूर्ण विश्वविद्यालय व परीक्षा-उन्मुख हिंदी नोट्स — Process Synchronization, Critical Sections, Semaphores, Deadlock (Prevention, Avoidance, Detection), Banker's Algorithm तथा CPU Scheduling के SVG डायग्राम्स, Worked Examples और इंटरैक्टिव सिम्युलेटर्स के साथ।</p>
+        </div>
+
+        <!-- ============================================================
+             SECTION 1: PROCESS SYNCHRONIZATION & CRITICAL SECTIONS
+             ============================================================ -->
+        <section id="sec-sync" class="ncert-chapter topic-section">
+            <span class="chapter-badge">Topic 1 &amp; 2: Synchronization</span>
+            <h2 class="section-title"><i class="fa-solid fa-arrows-spin text-primary-600"></i> Process Synchronization &amp; Critical Section Problem</h2>
+
+            <h3 class="sub-title">1.1 Concurrency &amp; Process Synchronization</h3>
+            <div class="definition-box">
+                <span class="definition-label">Formal Definition</span>
+                <strong>Process Synchronization</strong> ऑपरेटिंग सिस्टम की वह तकनीक है जिसके द्वारा एक साथ चलने वाले (<strong>Concurrent</strong>) <strong>Cooperating Processes</strong> के निष्पादन क्रम को इस प्रकार नियंत्रित किया जाता है कि साझा संसाधनों (<strong>Shared Resources</strong> जैसे Shared Memory, Files या Variables) पर एक समय में एक ही प्रक्रिया सुरक्षित रूप से बदलाव कर सके और <strong>Data Consistency</strong> बनी रहे।
+            </div>
+            <p>ऑपरेटिंग सिस्टम में Processes दो प्रकार के होते हैं:</p>
+            <ul class="ncert-list">
+                <li><strong>1. Independent Processes (स्वतंत्र प्रक्रियाएँ):</strong> वे प्रक्रियाएँ जिनका निष्पादन किसी अन्य प्रक्रिया को प्रभावित नहीं करता और वे कोई डेटा साझा (Share) नहीं करतीं।</li>
+                <li><strong>2. Cooperating Processes (सहयोगी प्रक्रियाएँ):</strong> वे प्रक्रियाएँ जो एक-दूसरे के साथ Shared Memory, Files या Variables साझा करती हैं। चूँकि <strong>Context Switching</strong> के कारण ये Processes समानांतर (Concurrently) चलती हैं, इसलिए बिना समन्वय (Synchronization) के डेटा गलत हो सकता है।</li>
+            </ul>
+
+            <h3 class="sub-title">1.2 Race Condition</h3>
+            <div class="definition-box">
+                <span class="definition-label">Formal Definition</span>
+                <strong>Race Condition</strong> एक ऐसी अवांछित स्थिति है जहाँ दो या दो से अधिक Processes एक ही समय पर किसी <strong>Shared Data</strong> को पढ़ने और बदलने (Read &amp; Write) का प्रयास करती हैं, और अंतिम परिणाम इस बात पर निर्भर करने लगता है कि किस क्रम (Execution Order) में Processes को CPU मिला।
+            </div>
+
+            <div class="example-box">
+                <div class="example-header"><i class="fa-solid fa-bolt"></i> Worked Example: How Race Condition Corrupts Shared Data (<span class="inline-code">count = 5</span>)</div>
+                <div class="example-body">
+                    <p class="text-sm mb-2">मान लीजिए एक साझा वेरिएबल <span class="inline-code">count = 5</span> है। Process <strong>P1</strong> इसे बढ़ाना (<span class="inline-code">count++</span>) चाहता है और Process <strong>P2</strong> इसे घटाना (<span class="inline-code">count--</span>) चाहता है। सही उत्तर अंत में <strong>5</strong> ही रहना चाहिए, लेकिन मशीन स्तर पर ये 3 चरणों में टूटते हैं:</p>
+                    <div class="example-step">
+                        <strong>Step 1:</strong> P1 साझा मान पढ़ता है: <span class="inline-code">R1 = count</span> (R1 = 5) &rarr; <span class="inline-code">R1 = R1 + 1</span> (R1 = 6)। तभी अचानक <strong>Context Switch</strong> होकर CPU P2 को मिल जाता है!
+                    </div>
+                    <div class="example-step">
+                        <strong>Step 2:</strong> P2 अभी भी पुराना मान पढ़ता है: <span class="inline-code">R2 = count</span> (R2 = 5) &rarr; <span class="inline-code">R2 = R2 - 1</span> (R2 = 4) &rarr; P2 लिखता है <span class="inline-code">count = 4</span>।
+                    </div>
+                    <div class="example-step">
+                        <strong>Step 3:</strong> अब CPU वापस P1 को मिलता है और P1 अपना पुराना R1 लिख देता है: <span class="inline-code">count = 6</span>।
+                    </div>
+                    <div class="example-result" style="background:#fef2f2; border-color:#fca5a5; border-left-color:#dc2626; color:#991b1b;">
+                        <i class="fa-solid fa-triangle-exclamation mr-1"></i> निष्कर्ष: सही उत्तर <strong>5</strong> होना चाहिए था, लेकिन Race Condition के कारण मान <strong>6</strong> (या <strong>4</strong>) हो गया! इसी को रोकने के लिए <strong>Critical Section Synchronization</strong> आवश्यक है।
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="sub-title">1.3 Critical Section Problem &amp; General Structure</h3>
+            <div class="definition-box">
+                <span class="definition-label">Formal Definition</span>
+                <strong>Critical Section</strong> किसी प्रोग्राम का वह विशिष्ट कोड खंड (Code Segment) है जहाँ एक Process साझा संसाधनों (<strong>Shared Variables, Tables, Files</strong>) को एक्सेस या मॉडिफाई करती है। <strong>Critical Section Problem</strong> का उद्देश्य एक ऐसा प्रोटोकॉल डिज़ाइन करना है जिससे एक समय में केवल एक ही Process अपने Critical Section में प्रवेश कर सके।
+            </div>
+
+            <!-- SVG Diagram: General Structure of a Process with Critical Section -->
+            <div class="diagram-box">
+                <div class="font-bold text-gray-800 mb-3">Figure 1.1: General Structure of a Process for Critical Section Synchronization</div>
+                <svg viewBox="0 0 740 165" class="w-full max-w-3xl mx-auto h-auto" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <marker id="csArr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                            <path d="M0,0 L0,8 L8,4 z" fill="#1e3a8a"/>
+                        </marker>
+                    </defs>
+                    <!-- Entry Section -->
+                    <rect x="20" y="32" width="150" height="72" rx="8" fill="#fef08a" stroke="#ca8a04" stroke-width="2.2"/>
+                    <text x="95" y="60" text-anchor="middle" font-size="12" font-weight="800" fill="#854d0e">1. Entry Section</text>
+                    <text x="95" y="79" text-anchor="middle" font-size="9.5" fill="#854d0e">Request Permission</text>
+                    <text x="95" y="93" text-anchor="middle" font-size="9.5" fill="#854d0e">(Acquire Lock / wait)</text>
+
+                    <line x1="170" y1="68" x2="202" y2="68" stroke="#1e3a8a" stroke-width="2.5" marker-end="url(#csArr)"/>
+
+                    <!-- Critical Section -->
+                    <rect x="206" y="25" width="165" height="86" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2.8"/>
+                    <text x="288" y="55" text-anchor="middle" font-size="12.5" font-weight="800" fill="#991b1b">2. Critical Section</text>
+                    <text x="288" y="75" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7f1d1d">Access Shared Data</text>
+                    <text x="288" y="92" text-anchor="middle" font-size="9" fill="#991b1b">(Only 1 Process Allowed!)</text>
+
+                    <line x1="371" y1="68" x2="403" y2="68" stroke="#1e3a8a" stroke-width="2.5" marker-end="url(#csArr)"/>
+
+                    <!-- Exit Section -->
+                    <rect x="407" y="32" width="145" height="72" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"/>
+                    <text x="479" y="60" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">3. Exit Section</text>
+                    <text x="479" y="79" text-anchor="middle" font-size="9.5" fill="#166534">Release Permission</text>
+                    <text x="479" y="93" text-anchor="middle" font-size="9.5" fill="#166534">(Unlock / signal)</text>
+
+                    <line x1="552" y1="68" x2="584" y2="68" stroke="#1e3a8a" stroke-width="2.5" marker-end="url(#csArr)"/>
+
+                    <!-- Remainder Section -->
+                    <rect x="588" y="32" width="135" height="72" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.2"/>
+                    <text x="655" y="60" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">4. Remainder</text>
+                    <text x="655" y="79" text-anchor="middle" font-size="9.5" fill="#1e40af">Non-critical local</text>
+                    <text x="655" y="93" text-anchor="middle" font-size="9.5" fill="#1e40af">code execution</text>
+
+                    <!-- Loop back arrow -->
+                    <path d="M 655 104 L 655 142 L 95 142 L 95 110" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#csArr)"/>
+                    <text x="375" y="157" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">Repeats inside while(true) loop during Process execution</text>
+                </svg>
+            </div>
+
+            <h3 class="sub-title">1.4 Three Mandatory Requirements for Critical Section Solution</h3>
+            <p>Critical Section Problem के किसी भी वैध समाधान को निम्नलिखित <span class="highlight">3 अनिवार्य शर्तों</span> को पूरा करना आवश्यक है:</p>
+            <ol class="ncert-list">
+                <li><strong>1. Mutual Exclusion (परस्पर अपवर्जन — Mandatory):</strong> यदि Process <strong>P<sub>i</sub></strong> अपने Critical Section में चल रही है, तो उस समय कोई भी दूसरी Process अपने Critical Section में प्रवेश <strong>नहीं</strong> कर सकती।</li>
+                <li><strong>2. Progress (प्रगति — Mandatory):</strong> यदि Critical Section खाली है और कुछ Processes उसमें जाना चाहती हैं, तो केवल वे Processes जो Remainder Section में नहीं हैं, यह निर्णय लेने में भाग लेंगी कि अगली कौन सी Process अंदर जाएगी—और यह निर्णय अनिश्चित काल तक टाला नहीं जा सकता।</li>
+                <li><strong>3. Bounded Waiting (सीमित प्रतीक्षा — Optional/Fairness):</strong> किसी Process द्वारा Critical Section में जाने का अनुरोध करने के बाद, अन्य Processes को उससे पहले कितनी बार प्रवेश मिलेगा, इसकी एक <strong>निश्चित सीमा (Upper Bound)</strong> होनी चाहिए। इससे <strong>Starvation (भुखमरी)</strong> रुकती है।</li>
+            </ol>
+
+            <h3 class="sub-title">1.5 Peterson's Solution (Classic Software Solution for 2 Processes)</h3>
+            <p><strong>Peterson's Algorithm</strong> दो Processes (<span class="inline-code">P0</span> और <span class="inline-code">P1</span>) के लिए एक शुद्ध सॉफ्टवेयर समाधान है जो तीनों शर्तों (Mutual Exclusion, Progress और Bounded Waiting) को पूरा करता है। यह दो साझा वेरिएबल्स का उपयोग करता है: <span class="inline-code">int turn</span> (जिसकी बारी है) और <span class="inline-code">boolean flag[2]</span> (कौन सी Process अंदर जाने को तैयार है)।</p>
+
+<div class="code-block"><span class="code-comment">// Shared Variables for Peterson's Solution (Process i and Process j)</span>
+int turn;
+boolean flag[2] = {false, false};
+
+<span class="code-comment">// Structure of Process Pi (where j = 1 - i)</span>
+while (true) {
+    flag[i] = true;                  <span class="code-comment">// Pi signals it is ready to enter</span>
+    turn = j;                        <span class="code-comment">// Politely gives turn to Pj</span>
+    while (flag[j] && turn == j);    <span class="code-comment">// Busy wait if Pj is ready and it is Pj's turn</span>
+
+    <span class="code-comment">/* --- CRITICAL SECTION --- */</span>
+
+    flag[i] = false;                 <span class="code-comment">// Exit Section: Pi leaves critical section</span>
+
+    <span class="code-comment">/* --- REMAINDER SECTION --- */</span>
+}</div>
+
+            <div class="ncert-box ncert-think">
+                <div class="ncert-box-title text-blue-800"><i class="fa-solid fa-microchip"></i> Hardware Synchronization Instructions</div>
+                <p class="text-sm m-0">आधुनिक मल्टीप्रोसेसर सिस्टम में CPU विशेष <strong>Atomic (अविभाज्य)</strong> हार्डवेयर निर्देश प्रदान करता है जो बिना रुके (Uninterruptible) एक ही चरण में पूरे होते हैं—जैसे <strong>TestAndSet()</strong> और <strong>CompareAndSwap (CAS)</strong>। ये Mutual Exclusion सुनिश्चित करते हैं।</p>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 2: SEMAPHORES & CLASSICAL SYNCHRONIZATION PROBLEMS
+             ============================================================ -->
+        <section id="sec-semaphores" class="ncert-chapter topic-section">
+            <span class="chapter-badge">Topic 3: Synchronization Tool</span>
+            <h2 class="section-title"><i class="fa-solid fa-traffic-light text-primary-600"></i> Semaphores &amp; Classical Synchronization Problems</h2>
+
+            <h3 class="sub-title">2.1 What is a Semaphore?</h3>
+            <div class="definition-box">
+                <span class="definition-label">Formal Definition</span>
+                <strong>Semaphore</strong> (1965 में <strong>Edsger Dijkstra</strong> द्वारा प्रस्तावित) एक विशेष पूर्णांक वेरिएबल (<strong>Integer Synchronization Variable</strong> <span class="inline-code">S</span>) है, जिसे प्रारंभिक मान (Initialization) के अलावा केवल दो <strong>Atomic Operations</strong>—<span class="inline-code">wait()</span> (या <span class="inline-code">P()</span> / <em>Proberen</em>) और <span class="inline-code">signal()</span> (या <span class="inline-code">V()</span> / <em>Verhogen</em>)—के माध्यम से ही एक्सेस और परिवर्तित किया जा सकता है।
+            </div>
+
+            <h4 class="mini-title">Two Atomic Operations of Semaphore:</h4>
+            <ul class="ncert-list">
+                <li><strong>1. <span class="inline-code">wait(S)</span> या <span class="inline-code">P(S)</span> / Down Operation:</strong> यह Entry Section में उपयोग होता है। यह Semaphore <span class="inline-code">S</span> का मान <strong>1 घटाता</strong> है। यदि <span class="inline-code">S &le; 0</span> हो (अर्थात संसाधन उपलब्ध न हो), तो Process तब तक प्रतीक्षा (Wait/Block) करती है जब तक मान धनात्मक न हो जाए।</li>
+                <li><strong>2. <span class="inline-code">signal(S)</span> या <span class="inline-code">V(S)</span> / Up Operation:</strong> यह Exit Section में उपयोग होता है। यह Semaphore <span class="inline-code">S</span> का मान <strong>1 बढ़ाता</strong> है और यदि कोई Process Waiting Queue में सो रही (Blocked) है, तो उसे जगाता (Wakeup) है।</li>
+            </ul>
+
+<div class="code-block"><span class="code-comment">// 1. Basic Spinlock Semaphore (Busy Waiting)</span>
+void wait(Semaphore S) {
+    while (S &lt;= 0);   <span class="code-comment">// Busy waiting (wastes CPU cycles)</span>
+    S--;
+}
+
+void signal(Semaphore S) {
+    S++;
+}
+
+<span class="code-comment">// 2. Semaphore without Busy Waiting (Block &amp; Wakeup using Waiting Queue)</span>
+typedef struct {
+    int value;
+    Queue *list;      <span class="code-comment">// Waiting Queue of blocked PCBs</span>
+} Semaphore;
+
+void wait(Semaphore *S) {
+    S-&gt;value--;
+    if (S-&gt;value &lt; 0) {
+        add_process_to(S-&gt;list);
+        block();      <span class="code-comment">// Suspends process to Waiting State (No CPU wasted!)</span>
+    }
+}
+
+void signal(Semaphore *S) {
+    S-&gt;value++;
+    if (S-&gt;value &lt;= 0) {
+        Process P = remove_process_from(S-&gt;list);
+        wakeup(P);    <span class="code-comment">// Moves P from Waiting Queue back to Ready Queue</span>
+    }
+}</div>
+
+            <!-- SVG Diagram: Semaphore Working with Block/Wakeup Queue -->
+            <div class="diagram-box">
+                <div class="font-bold text-gray-800 mb-3">Figure 2.1: Semaphore Synchronization Flow (Wait / Signal with Waiting Queue)</div>
+                <svg viewBox="0 0 740 160" class="w-full max-w-3xl mx-auto h-auto" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <marker id="semArr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                            <path d="M0,0 L0,8 L8,4 z" fill="#1e3a8a"/>
+                        </marker>
+                        <marker id="semRed" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                            <path d="M0,0 L0,8 L8,4 z" fill="#dc2626"/>
+                        </marker>
+                        <marker id="semGrn" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                            <path d="M0,0 L0,8 L8,4 z" fill="#16a34a"/>
+                        </marker>
+                    </defs>
+
+                    <!-- Incoming Process -->
+                    <rect x="20" y="35" width="115" height="44" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+                    <text x="77" y="55" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">Process P</text>
+                    <text x="77" y="70" text-anchor="middle" font-size="9.5" fill="#1e40af">Calls wait(S)</text>
+
+                    <line x1="135" y1="57" x2="180" y2="57" stroke="#1e3a8a" stroke-width="2.5" marker-end="url(#semArr)"/>
+
+                    <!-- Decision Box -->
+                    <rect x="184" y="27" width="145" height="60" rx="8" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+                    <text x="256" y="52" text-anchor="middle" font-size="11" font-weight="800" fill="#854d0e">S = S - 1</text>
+                    <text x="256" y="70" text-anchor="middle" font-size="10" font-weight="700" fill="#854d0e">Is S &ge; 0 ?</text>
+
+                    <!-- YES Path -> Critical Section -->
+                    <line x1="329" y1="57" x2="390" y2="57" stroke="#16a34a" stroke-width="2.5" marker-end="url(#semGrn)"/>
+                    <text x="358" y="49" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534">YES</text>
+
+                    <rect x="394" y="27" width="150" height="60" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"/>
+                    <text x="469" y="53" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534">Critical Section</text>
+                    <text x="469" y="70" text-anchor="middle" font-size="9.5" fill="#15803d">Accesses Resource</text>
+
+                    <line x1="544" y1="57" x2="588" y2="57" stroke="#1e3a8a" stroke-width="2.5" marker-end="url(#semArr)"/>
+
+                    <!-- Signal Box -->
+                    <rect x="592" y="27" width="130" height="60" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+                    <text x="657" y="52" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">Calls signal(S)</text>
+                    <text x="657" y="70" text-anchor="middle" font-size="9.5" fill="#1e40af">S = S + 1 &amp; wakeup()</text>
+
+                    <!-- NO Path -> Waiting Queue -->
+                    <line x1="256" y1="87" x2="256" y2="112" stroke="#dc2626" stroke-width="2.5" marker-end="url(#semRed)"/>
+                    <text x="275" y="103" font-size="9.5" font-weight="800" fill="#dc2626">NO (S &lt; 0)</text>
+
+                    <rect x="165" y="116" width="235" height="36" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+                    <text x="282" y="138" text-anchor="middle" font-size="10.5" font-weight="800" fill="#991b1b">Blocked in Waiting Queue [P2, P3]</text>
+
+                    <!-- Wakeup Return Line -->
+                    <path d="M 657 87 L 657 134 L 406 134" fill="none" stroke="#16a34a" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#semGrn)"/>
+                    <text x="530" y="128" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">Wakes up next waiting process</text>
+                </svg>
+            </div>
+
+            <h3 class="sub-title">2.2 Types of Semaphores (Binary vs. Counting)</h3>
+            <div class="ncert-table-wrapper">
+                <table class="ncert-table">
+                    <thead>
+                        <tr>
+                            <th>Basis</th>
+                            <th>1. Binary Semaphore (Mutex)</th>
+                            <th>2. Counting Semaphore</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Value Range</strong></td>
+                            <td>इसका मान केवल <strong><span class="inline-code">0</span> या <span class="inline-code">1</span></strong> हो सकता है।</td>
+                            <td>इसका मान किसी भी पूर्णांक (Unrestricted Integer Domain, जैसे <span class="inline-code">0</span> से <span class="inline-code">N</span> तक) हो सकता है।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Primary Purpose</strong></td>
+                            <td>केवल एकल संसाधन के लिए <strong>Mutual Exclusion</strong> लागू करने हेतु (Mutex Lock की तरह)।</td>
+                            <td>समान प्रकार के <strong>अनेक संसाधनों (Multiple Instances — जैसे 5 प्रिंटर या Buffer Slots)</strong> की पहुँच नियंत्रित करने हेतु।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Initialization</strong></td>
+                            <td>प्रारंभिक मान सामान्यतः <span class="inline-code">1</span> (Unlocked) रखा जाता है।</td>
+                            <td>प्रारंभिक मान उपलब्ध संसाधनों की कुल संख्या <span class="inline-code">N</span> के बराबर रखा जाता है।</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="sub-title">2.3 Classical Synchronization Problems (Using Semaphores)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-4">
+                <div class="detail-card m-0" style="margin:0;">
+                    <h4 class="mini-title mt-0"><i class="fa-solid fa-box-open mr-1"></i> 1. Producer-Consumer</h4>
+                    <p class="text-sm m-0"><strong>Bounded-Buffer Problem:</strong> Producer डेटा बनाकर सीमित बफर (<span class="inline-code">N</span> स्लॉट) में डालता है और Consumer निकालता है। इसके समाधान में 3 Semaphores लगते हैं: <span class="inline-code">mutex = 1</span> (Mutual Exclusion), <span class="inline-code">empty = N</span> (खाली स्लॉट), और <span class="inline-code">full = 0</span> (भरे स्लॉट)।</p>
+                </div>
+                <div class="detail-card m-0" style="margin:0;">
+                    <h4 class="mini-title mt-0"><i class="fa-solid fa-book-open mr-1"></i> 2. Readers-Writers</h4>
+                    <p class="text-sm m-0">एक साझा डेटाबेस को एक साथ <strong>कई Readers</strong> पढ़ सकते हैं, लेकिन जब कोई <strong>Writer</strong> लिख रहा हो तो न कोई दूसरा Writer और न ही कोई Reader प्रवेश कर सकता है। समाधान: <span class="inline-code">rw_mutex = 1</span>, <span class="inline-code">mutex = 1</span>, और <span class="inline-code">read_count = 0</span>।</p>
+                </div>
+                <div class="detail-card m-0" style="margin:0;">
+                    <h4 class="mini-title mt-0"><i class="fa-solid fa-utensils mr-1"></i> 3. Dining Philosophers</h4>
+                    <p class="text-sm m-0">5 दार्शनिक एक गोल मेज़ पर 5 Chopsticks के साथ बैठे हैं; खाने के लिए प्रत्येक को <strong>2 Chopsticks</strong> चाहिए। यदि सभी एक साथ बाईं चॉपस्टिक उठा लें तो <strong>Deadlock</strong> हो जाता है। समाधान: अधिकतम 4 दार्शनिकों को एक साथ बैठने देना या Asymmetric Pick-up।</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 3: DEADLOCKS (PREVENTION, AVOIDANCE, DETECTION)
+             ============================================================ -->
+        <section id="sec-deadlocks" class="ncert-chapter topic-section">
+            <span class="chapter-badge">Topic 4: Deadlock Handling</span>
+            <h2 class="section-title"><i class="fa-solid fa-lock text-primary-600"></i> Deadlocks (Prevention, Avoidance &amp; Detection)</h2>
+
+            <h3 class="sub-title">3.1 What is a Deadlock?</h3>
+            <div class="definition-box">
+                <span class="definition-label">Formal Definition</span>
+                <strong>Deadlock</strong> ऑपरेटिंग सिस्टम की एक स्थायी अवरोध स्थिति (<strong>Permanent Blocking State</strong>) है जिसमें Processes का एक समूह एक-दूसरे के पास रखे हुए संसाधनों (<strong>Resources</strong>) के मुक्त होने की अनंत प्रतीक्षा करता रहता है, जिसके कारण उस समूह की कोई भी Process आगे नहीं बढ़ पाती।
+            </div>
+            <p><em>उदाहरण:</em> Process <strong>P1</strong> ने Printer पकड़ रखा है और Scanner माँग रही है, जबकि Process <strong>P2</strong> ने Scanner पकड़ रखा है और Printer माँग रही है — अब दोनों हमेशा के लिए रुक जाएँगी!</p>
+
+            <h3 class="sub-title">3.2 Four Necessary Conditions for Deadlock (Coffman Conditions)</h3>
+            <p>किसी सिस्टम में Deadlock <strong>तभी और केवल तभी</strong> उत्पन्न हो सकता है जब निम्नलिखित <span class="highlight">चारों शर्तें एक साथ (Simultaneously)</span> सत्य हों:</p>
+            <ol class="ncert-list">
+                <li><strong>1. Mutual Exclusion (परस्पर अपवर्जन):</strong> कम से कम एक संसाधन Non-sharable मोड में होना चाहिए, अर्थात एक समय में केवल एक ही Process उसका उपयोग कर सके (जैसे Printer)।</li>
+                <li><strong>2. Hold and Wait (पकड़कर प्रतीक्षा करना):</strong> एक Process ने कम से कम एक संसाधन अपने पास पकड़ रखा हो और साथ ही किसी दूसरे ऐसे संसाधन की प्रतीक्षा कर रही हो जो किसी अन्य Process के पास है।</li>
+                <li><strong>3. No Preemption (बलपूर्वक न छीनना):</strong> किसी Process के पास मौजूद संसाधन को उससे जबरदस्ती छीना नहीं जा सकता; वह संसाधन तभी मुक्त होगा जब वह Process अपना कार्य पूरा करके स्वेच्छा से उसे छोड़े।</li>
+                <li><strong>4. Circular Wait (वृत्ताकार प्रतीक्षा):</strong> प्रतीक्षारत Processes की एक बंद श्रृंखला <span class="inline-code">{P0, P1, ..., Pn}</span> मौजूद हो, जहाँ P0 उस संसाधन के लिए रुकी हो जो P1 के पास है, P1 उसके लिए जो P2 के पास है, और अंततः Pn उसके लिए जो P0 के पास है।</li>
+            </ol>
+
+            <!-- SVG Diagram: Resource Allocation Graph (Safe vs Deadlock Cycle) -->
+            <div class="diagram-box">
+                <div class="font-bold text-gray-800 mb-3">Figure 3.1: Resource Allocation Graph (RAG) — Safe State vs. Deadlock State</div>
+                <svg viewBox="0 0 760 205" class="w-full max-w-3xl mx-auto h-auto" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <marker id="ragArr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                            <path d="M0,0 L0,8 L8,4 z" fill="#1e3a8a"/>
+                        </marker>
+                        <marker id="ragRed" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                            <path d="M0,0 L0,8 L8,4 z" fill="#dc2626"/>
+                        </marker>
+                    </defs>
+
+                    <!-- Left Panel: Deadlock Cycle -->
+                    <rect x="12" y="10" width="355" height="185" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+                    <text x="189" y="30" text-anchor="middle" font-size="12.5" font-weight="800" fill="#991b1b">1. Deadlock (Single Instance + Cycle)</text>
+
+                    <!-- Resources (Squares with 1 dot) -->
+                    <rect x="167" y="45" width="44" height="36" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+                    <text x="189" y="59" text-anchor="middle" font-size="10" font-weight="800" fill="#991b1b">R1</text>
+                    <circle cx="189" cy="70" r="4" fill="#dc2626"/>
+
+                    <rect x="167" y="135" width="44" height="36" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+                    <text x="189" y="149" text-anchor="middle" font-size="10" font-weight="800" fill="#991b1b">R2</text>
+                    <circle cx="189" cy="160" r="4" fill="#dc2626"/>
+
+                    <!-- Processes (Circles) -->
+                    <circle cx="75" cy="108" r="22" fill="#fee2e2" stroke="#991b1b" stroke-width="2.2"/>
+                    <text x="75" y="112" text-anchor="middle" font-size="11.5" font-weight="800" fill="#991b1b">P1</text>
+
+                    <circle cx="305" cy="108" r="22" fill="#fee2e2" stroke="#991b1b" stroke-width="2.2"/>
+                    <text x="305" y="112" text-anchor="middle" font-size="11.5" font-weight="800" fill="#991b1b">P2</text>
+
+                    <!-- Cycle Edges: R1->P1 (Assigned), P1->R2 (Requests), R2->P2 (Assigned), P2->R1 (Requests) -->
+                    <line x1="167" y1="63" x2="96" y2="94" stroke="#dc2626" stroke-width="2.3" marker-end="url(#ragRed)"/>
+                    <line x1="96" y1="120" x2="162" y2="148" stroke="#dc2626" stroke-width="2.3" stroke-dasharray="4,2" marker-end="url(#ragRed)"/>
+                    <line x1="211" y1="152" x2="282" y2="122" stroke="#dc2626" stroke-width="2.3" marker-end="url(#ragRed)"/>
+                    <line x1="284" y1="95" x2="217" y2="66" stroke="#dc2626" stroke-width="2.3" stroke-dasharray="4,2" marker-end="url(#ragRed)"/>
+
+                    <text x="118" y="72" font-size="8.5" font-weight="700" fill="#7f1d1d">Held</text>
+                    <text x="110" y="148" font-size="8.5" font-weight="700" fill="#7f1d1d">Waits</text>
+                    <text x="262" y="148" font-size="8.5" font-weight="700" fill="#7f1d1d">Held</text>
+                    <text x="258" y="72" font-size="8.5" font-weight="700" fill="#7f1d1d">Waits</text>
+
+                    <!-- Right Panel: Legend & Safe Explanation -->
+                    <rect x="392" y="10" width="356" height="185" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+                    <text x="570" y="30" text-anchor="middle" font-size="12.5" font-weight="800" fill="#166534">2. RAG Rules &amp; Cycle Conditions</text>
+
+                    <!-- Legend symbols -->
+                    <circle cx="430" cy="60" r="13" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+                    <text x="430" y="64" text-anchor="middle" font-size="9" font-weight="800" fill="#1e3a8a">Pi</text>
+                    <text x="455" y="64" font-size="10.5" font-weight="600" fill="#1e293b">Process Vertex (Circle)</text>
+
+                    <rect x="417" y="84" width="26" height="22" rx="3" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+                    <circle cx="425" cy="95" r="3" fill="#16a34a"/>
+                    <circle cx="435" cy="95" r="3" fill="#16a34a"/>
+                    <text x="455" y="99" font-size="10.5" font-weight="600" fill="#1e293b">Resource Type (Dots = Instances)</text>
+
+                    <line x1="414" y1="124" x2="446" y2="124" stroke="#1e3a8a" stroke-width="2.2" marker-end="url(#ragArr)"/>
+                    <text x="455" y="128" font-size="10" font-weight="600" fill="#1e293b">R &rarr; P: Assignment Edge | P &rarr; R: Request Edge</text>
+
+                    <rect x="412" y="142" width="316" height="42" rx="6" fill="#ffffff" stroke="#86efac"/>
+                    <text x="570" y="159" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534">• No Cycle in RAG &rArr; Guaranteed NO Deadlock</text>
+                    <text x="570" y="175" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b91c1c">• Cycle + Single Instance = Deadlock | Multi-Instance = May/May Not</text>
+                </svg>
+            </div>
+
+            <h3 class="sub-title">3.3 Deadlock Prevention (डेडलॉक की रोकथाम)</h3>
+            <div class="definition-box">
+                <span class="definition-label">Definition</span>
+                <strong>Deadlock Prevention</strong> एक सक्रिय रणनीति (Proactive Approach) है जिसमें सिस्टम को इस प्रकार डिज़ाइन किया जाता है कि <strong>4 Coffman Conditions में से कम से कम एक शर्त कभी भी सत्य न हो पाए</strong>, जिससे Deadlock उत्पन्न होने की संभावना ही समाप्त हो जाती है।
+            </div>
+            <div class="ncert-table-wrapper">
+                <table class="ncert-table">
+                    <thead>
+                        <tr>
+                            <th>Condition to Break</th>
+                            <th>Prevention Strategy (Hindi Explanation)</th>
+                            <th>Practical Limitation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Mutual Exclusion</strong></td>
+                            <td>संसाधनों को Sharable बनाना (जैसे Read-only files या प्रिंटर के लिए <strong>Spooling</strong> का उपयोग)।</td>
+                            <td>कई हार्डवेयर संसाधन (जैसे टेप ड्राइव या राइट लॉक) स्वभाव से Non-sharable होते हैं; इसे हमेशा नहीं तोड़ा जा सकता।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Hold and Wait</strong></td>
+                            <td>Process को शुरू होने से पहले ही उसके <strong>सभी आवश्यक संसाधन एक साथ</strong> आवंटित करना, या नया संसाधन माँगने से पहले पुराने सभी संसाधन छोड़ना।</td>
+                            <td>कम संसाधन उपयोग (Low Resource Utilization) और <strong>Starvation</strong> की संभावना।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. No Preemption</strong></td>
+                            <td>यदि कोई Process नया संसाधन माँगती है जो उपलब्ध नहीं है, तो उसके पास पहले से मौजूद सभी संसाधन बलपूर्वक <strong>Preempt (मुक्त)</strong> कर लिए जाएँ।</td>
+                            <td>केवल उन्हीं संसाधनों पर लागू हो सकता है जिनकी स्थिति आसानी से Save/Restore हो सके (जैसे CPU Registers/Memory, प्रिंटर पर नहीं)।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4. Circular Wait</strong></td>
+                            <td>सभी संसाधन प्रकारों को एक निश्चित संख्यात्मक क्रम (<strong>Total Ordering</strong> जैसे R1=1, R2=2, R3=3) देना और नियम बनाना कि Processes संसाधनों की माँग केवल <strong>बढ़ते क्रम (Increasing Order)</strong> में ही कर सकती हैं।</td>
+                            <td>व्यावहारिक रूप से सबसे प्रभावी रोकथाम विधि है, लेकिन प्रोग्रामिंग में अनुशासन आवश्यक होता है।</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="sub-title">3.4 Deadlock Avoidance &amp; Banker's Algorithm</h3>
+            <div class="definition-box">
+                <span class="definition-label">Definition</span>
+                <strong>Deadlock Avoidance</strong> में ऑपरेटिंग सिस्टम को प्रत्येक Process की <strong>अधिकतम संसाधन आवश्यकता (Maximum Need)</strong> की अग्रिम जानकारी (Prior Information) पहले से दी जाती है। प्रत्येक संसाधन अनुरोध को स्वीकार करने से पहले OS जांचता है कि क्या सिस्टम एक <strong>Safe State (सुरक्षित अवस्था)</strong> में बना रहेगा।
+            </div>
+            <ul class="ncert-list">
+                <li><strong>Safe State:</strong> सिस्टम तब Safe State में होता है जब एक ऐसा क्रम (<strong>Safe Sequence</strong> <span class="inline-code">&lt;P1, P2, ..., Pn&gt;</span>) मौजूद हो जिसमें हर Process अपनी अधिकतम माँग पूरी करके बिना Deadlock के समाप्त हो सके।</li>
+                <li><strong>Unsafe State:</strong> इसका अर्थ हमेशा Deadlock नहीं होता, लेकिन इसमें Deadlock होने का <strong>खतरा</strong> रहता है। इसलिए Avoidance एल्गोरिद्म सिस्टम को कभी Unsafe State में जाने ही नहीं देता।</li>
+                <li><strong>Banker's Algorithm (Dijkstra):</strong> यह <strong>Multiple Instances</strong> वाले संसाधनों के लिए प्रसिद्ध Deadlock Avoidance एल्गोरिद्म है। यह एक बैंकर की तरह काम करता है जो कभी इतना लोन नहीं देता कि वह बाकी ग्राहकों की ज़रूरत पूरी न कर सके।</li>
+            </ul>
+
+            <div class="formula-grid">
+                <div class="formula-card">
+                    <div class="formula-title">1. Need Matrix Formula</div>
+                    <div class="formula-expr">Need[i] = Max[i] &minus; Allocation[i]</div>
+                    <p class="formula-note">प्रत्येक Process P<sub>i</sub> को कार्य पूरा करने के लिए और कितने संसाधनों की आवश्यकता है।</p>
+                </div>
+                <div class="formula-card">
+                    <div class="formula-title">2. Safety Check Condition</div>
+                    <div class="formula-expr">Need[i] &le; Work (Available)</div>
+                    <p class="formula-note">यदि यह शर्त सत्य है तो P<sub>i</sub> चलकर समाप्त होगी और फिर <strong>Work = Work + Allocation[i]</strong> होगा।</p>
+                </div>
+            </div>
+
+            <!-- Worked Example: Banker's Algorithm -->
+            <div class="example-box">
+                <div class="example-header"><i class="fa-solid fa-building-columns"></i> Worked Example: Banker's Safety Algorithm (5 Processes, 3 Resource Types: A=10, B=5, C=7)</div>
+                <div class="example-body">
+                    <p class="text-sm mb-2">दिया गया है: कुल संसाधन <strong>A=10, B=5, C=7</strong>। वर्तमान आवंटन का योग (7, 2, 5) है, अतः प्रारंभिक उपलब्ध संसाधन <strong>Available = (3, 3, 2)</strong> हैं।</p>
+                    <div class="ncert-table-wrapper" style="margin: 10px 0;">
+                        <table class="ncert-table">
+                            <thead>
+                                <tr>
+                                    <th>Process</th>
+                                    <th>Allocation (A B C)</th>
+                                    <th>Max (A B C)</th>
+                                    <th>Need = Max &minus; Alloc (A B C)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>P0</strong></td><td>0 1 0</td><td>7 5 3</td><td><strong>7 4 3</strong></td></tr>
+                                <tr><td><strong>P1</strong></td><td>2 0 0</td><td>3 2 2</td><td><strong>1 2 2</strong></td></tr>
+                                <tr><td><strong>P2</strong></td><td>3 0 2</td><td>9 0 2</td><td><strong>6 0 0</strong></td></tr>
+                                <tr><td><strong>P3</strong></td><td>2 1 1</td><td>2 2 2</td><td><strong>0 1 1</strong></td></tr>
+                                <tr><td><strong>P4</strong></td><td>0 0 2</td><td>4 3 3</td><td><strong>4 3 1</strong></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="example-step">
+                        <strong>Step 1:</strong> प्रारंभिक <strong>Work = (3, 3, 2)</strong>। P0 की Need (7,4,3) &gt; (3,3,2) अतः प्रतीक्षा करेगी। <strong>P1</strong> की Need (1,2,2) &le; (3,3,2) &rArr; P1 चलेगी! नया Work = (3,3,2) + (2,0,0) = <strong>(5, 3, 2)</strong>।
+                    </div>
+                    <div class="example-step">
+                        <strong>Step 2:</strong> P2 की Need (6,0,0) &gt; (5,3,2)। <strong>P3</strong> की Need (0,1,1) &le; (5,3,2) &rArr; P3 चलेगी! नया Work = (5,3,2) + (2,1,1) = <strong>(7, 4, 3)</strong>।
+                    </div>
+                    <div class="example-step">
+                        <strong>Step 3:</strong> <strong>P4</strong> की Need (4,3,1) &le; (7,4,3) &rArr; P4 चलेगी! नया Work = (7,4,3) + (0,0,2) = <strong>(7, 4, 5)</strong>।
+                    </div>
+                    <div class="example-step">
+                        <strong>Step 4:</strong> अब <strong>P0</strong> की Need (7,4,3) &le; (7,4,5) &rArr; P0 चलेगी! Work = (7,4,5) + (0,1,0) = <strong>(7, 5, 5)</strong>। अंत में <strong>P2</strong> की Need (6,0,0) &le; (7,5,5) &rArr; P2 चलेगी! अंतिम Work = <strong>(10, 5, 7)</strong>।
+                    </div>
+                    <div class="example-result">
+                        <i class="fa-solid fa-circle-check mr-1"></i> निष्कर्ष: सिस्टम <strong>SAFE STATE</strong> में है और Safe Sequence = <strong>&lt; P1, P3, P4, P0, P2 &gt;</strong> है।
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Banker's Algorithm Simulator -->
+            <div class="terminal-sim">
+                <div class="terminal-header">
+                    <span><i class="fa-solid fa-shield-halved text-green-400 mr-2"></i>Interactive Banker's Algorithm Safety Tester</span>
+                    <span>Modify Available Resources (A, B, C) &amp; Test Safety</span>
+                </div>
+                <div class="sim-controls">
+                    <label class="text-xs font-bold text-gray-700">Available A:</label>
+                    <input type="number" id="bkA" class="sim-input w-20" value="3" min="0" max="15">
+                    <label class="text-xs font-bold text-gray-700">Available B:</label>
+                    <input type="number" id="bkB" class="sim-input w-20" value="3" min="0" max="15">
+                    <label class="text-xs font-bold text-gray-700">Available C:</label>
+                    <input type="number" id="bkC" class="sim-input w-20" value="2" min="0" max="15">
+                    <button class="sim-btn" onclick="runBankerSim()">Run Safety Check</button>
+                </div>
+                <div id="bankerOutput" class="terminal-body">Initial Work (Available) = [3, 3, 2]
+Step 1: P1 executes (Need [1,2,2] <= Work [3,3,2]) -> New Work = [5, 3, 2]
+Step 2: P3 executes (Need [0,1,1] <= Work [5,3,2]) -> New Work = [7, 4, 3]
+Step 3: P4 executes (Need [4,3,1] <= Work [7,4,3]) -> New Work = [7, 4, 5]
+Step 4: P0 executes (Need [7,4,3] <= Work [7,4,5]) -> New Work = [7, 5, 5]
+Step 5: P2 executes (Need [6,0,0] <= Work [7,5,5]) -> New Work = [10, 5, 7]
+-------------------------------------------------------------------------
+STATUS: [SAFE STATE] Safe Sequence = &lt; P1, P3, P4, P0, P2 &gt;</div>
+            </div>
+
+            <h3 class="sub-title">3.5 Deadlock Detection and Recovery</h3>
+            <div class="definition-box">
+                <span class="definition-label">Definition</span>
+                <strong>Deadlock Detection &amp; Recovery</strong> में ऑपरेटिंग सिस्टम न तो Deadlock को रोकता है और न ही पहले से बचाता है, बल्कि समय-समय पर एक <strong>Detection Algorithm</strong> चलाकर जांचता है कि क्या सिस्टम में Deadlock आ गया है; और यदि आ गया हो, तो <strong>Recovery Mechanism</strong> द्वारा उसे दूर करता है।
+            </div>
+            <ul class="ncert-list">
+                <li><strong>Single Instance of Each Resource (Wait-For Graph):</strong> Resource Allocation Graph से संसाधन नोड्स हटाकर केवल Processes का <strong>Wait-For Graph</strong> बनाया जाता है। यदि इसमें कोई <strong>Cycle (चक्र)</strong> है, तो 100% Deadlock मौजूद है (समय जटिलता: $O(n^2)$)।</li>
+                <li><strong>Multiple Instances of Resources:</strong> Banker's Algorithm के समान एक Matrix-आधारित Detection Algorithm (<span class="inline-code">Available</span>, <span class="inline-code">Allocation</span>, <span class="inline-code">Request</span>) चलाया जाता है। जो Processes अंत तक <span class="inline-code">Finish[i] == false</span> रह जाती हैं, वे Deadlocked होती हैं।</li>
+                <li><strong>Recovery from Deadlock (पुनर्प्राप्ति के 2 तरीके):</strong>
+                    <ol class="ncert-list mt-1 mb-0">
+                        <li><em>Process Termination:</em> या तो सभी Deadlocked Processes को एक साथ समाप्त (Abort) कर देना, या चक्र टूटने तक एक-एक करके कम प्राथमिकता वाली Process को समाप्त करना।</li>
+                        <li><em>Resource Preemption:</em> किसी Victim Process से संसाधन छीनकर दूसरी Process को देना और Victim Process को सुरक्षित स्थिति पर <strong>Rollback</strong> करके पुनः चलाना (ध्यान रहे कि एक ही Process बार-बार Victim न बने वरना Starvation हो सकता है)।</li>
+                    </ol>
+                </li>
+            </ul>
+        </section>
+
+        <!-- ============================================================
+             SECTION 4: CPU SCHEDULING
+             ============================================================ -->
+        <section id="sec-scheduling" class="ncert-chapter topic-section">
+            <span class="chapter-badge">Topic 5: Processor Management</span>
+            <h2 class="section-title"><i class="fa-solid fa-microchip text-primary-600"></i> CPU Scheduling</h2>
+
+            <h3 class="sub-title">4.1 Basic Concepts: CPU-I/O Burst Cycle &amp; Dispatcher</h3>
+            <div class="definition-box">
+                <span class="definition-label">Formal Definition</span>
+                <strong>CPU Scheduling</strong> ऑपरेटिंग सिस्टम के <strong>Short-Term Scheduler</strong> द्वारा किया जाने वाला वह कार्य है जिसमें <strong>Ready Queue</strong> में प्रतीक्षारत Processes में से किसी एक उपयुक्त Process का चयन करके उसे निष्पादन (Execution) के लिए <strong>CPU</strong> आवंटित किया जाता है, ताकि <strong>Multiprogramming</strong> और CPU का अधिकतम उपयोग सुनिश्चित हो सके।
+            </div>
+            <ul class="ncert-list">
+                <li><strong>CPU-I/O Burst Cycle:</strong> प्रत्येक Process अपने जीवनकाल में बारी-बारी से <strong>CPU Burst</strong> (गणना करना) और <strong>I/O Burst</strong> (डिस्क/कीबोर्ड प्रतीक्षा) के चक्रों से गुजरती है। जब एक Process I/O के लिए रुकती है, तो OS तुरंत CPU किसी दूसरी Ready Process को दे देता है।</li>
+                <li><strong>Preemptive vs. Non-Preemptive Scheduling:</strong>
+                    <ul class="ncert-list mt-1 mb-1">
+                        <li><em>Non-Preemptive (गैर-रिक्तिपूर्व):</em> एक बार किसी Process को CPU मिल जाने के बाद, वह तब तक CPU नहीं छोड़ती जब तक वह स्वयं समाप्त (Terminate) न हो जाए या Waiting State में न चली जाए (उदा: FCFS, Non-Preemptive SJF)।</li>
+                        <li><em>Preemptive (रिक्तिपूर्व):</em> OS किसी चल रही Process से बीच में ही CPU छीनकर किसी उच्च प्राथमिकता वाली या कम शेष समय वाली Process को दे सकता है (उदा: SRTF, Round Robin)।</li>
+                    </ul>
+                </li>
+                <li><strong>Dispatcher:</strong> वह मॉड्यूल जो Short-Term Scheduler द्वारा चुनी गई Process को वास्तव में CPU का नियंत्रण सौंपता है (Context Switching करता है)। इस प्रक्रिया में लगने वाले समय को <strong>Dispatch Latency</strong> कहते हैं।</li>
+            </ul>
+
+            <h3 class="sub-title">4.2 CPU Scheduling Criteria &amp; Essential Formulae</h3>
+            <p>विभिन्न Scheduling एल्गोरिद्म की गुणवत्ता मापने के लिए निम्नलिखित <strong>5 मानदंड (Criteria)</strong> उपयोग किए जाते हैं:</p>
+
+            <div class="formula-grid">
+                <div class="formula-card">
+                    <div class="formula-title">1. Turnaround Time (TAT) — Minimize</div>
+                    <div class="formula-expr">TAT = Completion Time (CT) &minus; Arrival Time (AT)</div>
+                    <p class="formula-note">Process के सिस्टम में आने (Submission) से लेकर पूरी तरह समाप्त होने तक का कुल समय।</p>
+                </div>
+                <div class="formula-card">
+                    <div class="formula-title">2. Waiting Time (WT) — Minimize</div>
+                    <div class="formula-expr">WT = Turnaround Time (TAT) &minus; Burst Time (BT)</div>
+                    <p class="formula-note">Process द्वारा <strong>Ready Queue</strong> में CPU की प्रतीक्षा करते हुए बिताया गया कुल समय।</p>
+                </div>
+                <div class="formula-card">
+                    <div class="formula-title">3. Response Time (RT) — Minimize</div>
+                    <div class="formula-expr">RT = First CPU Allocation Time &minus; Arrival Time</div>
+                    <p class="formula-note">अनुरोध करने के बाद Process को <strong>पहली बार</strong> CPU मिलने तक का समय (Interactive Systems में सबसे महत्वपूर्ण)।</p>
+                </div>
+                <div class="formula-card">
+                    <div class="formula-title">4. CPU Utilization &amp; Throughput — Maximize</div>
+                    <div class="formula-expr">Throughput = Total Processes / Total Time</div>
+                    <p class="formula-note"><strong>CPU Utilization</strong> (0–100% तक CPU व्यस्त रहे) और <strong>Throughput</strong> (प्रति इकाई समय में पूर्ण Processes) अधिकतम होने चाहिए।</p>
+                </div>
+            </div>
+
+            <h3 class="sub-title">4.3 Major CPU Scheduling Algorithms</h3>
+
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h4 class="mini-title m-0" style="margin:0;">1. FCFS (First-Come, First-Served Scheduling)</h4>
+                    <span class="tag-pill">Non-Preemptive | FIFO Queue</span>
+                </div>
+                <p class="text-sm m-0">जो Process Ready Queue में सबसे पहले आती है, उसे सबसे पहले CPU मिलता है। यह लागू करने में सबसे सरल है और इसमें Starvation नहीं होता। <strong>मुख्य दोष — Convoy Effect:</strong> यदि एक बहुत बड़े Burst Time वाली Process सबसे आगे आ जाए, तो उसके पीछे खड़ी सभी छोटी Processes को बहुत देर तक इंतज़ार करना पड़ता है, जिससे औसत Waiting Time बहुत बढ़ जाता है।</p>
+            </div>
+
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h4 class="mini-title m-0" style="margin:0;">2. SJF (Shortest Job First) &amp; SRTF (Shortest Remaining Time First)</h4>
+                    <span class="tag-pill">Optimal Minimum Avg. Waiting Time</span>
+                </div>
+                <ul class="ncert-list text-sm m-0">
+                    <li><strong>SJF (Non-Preemptive):</strong> Ready Queue में उपलब्ध Processes में से जिसका <strong>Burst Time सबसे कम</strong> होता है, उसे पहले CPU दिया जाता है। यह सिद्ध रूप से <strong>न्यूनतम औसत Waiting Time</strong> देता है।</li>
+                    <li><strong>SRTF (Preemptive SJF):</strong> यदि कोई नई Process आती है जिसका Burst Time वर्तमान में चल रही Process के <em>बचे हुए समय (Remaining Time)</em> से कम है, तो CPU वर्तमान Process से छीनकर नई छोटी Process को दे दिया जाता है।</li>
+                    <li><strong>दोष:</strong> अगले CPU Burst Time का सटीक अनुमान लगाना कठिन है और लगातार छोटी Processes आने से बड़ी Processes में <strong>Starvation</strong> हो सकता है।</li>
+                </ul>
+            </div>
+
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h4 class="mini-title m-0" style="margin:0;">3. Priority Scheduling</h4>
+                    <span class="tag-pill">Preemptive &amp; Non-Preemptive</span>
+                </div>
+                <p class="text-sm m-0">प्रत्येक Process के साथ एक प्राथमिकता संख्या (<strong>Priority Number</strong>) जुड़ी होती है और उच्चतम प्राथमिकता वाली Process को पहले CPU मिलता है। <strong>मुख्य समस्या:</strong> कम प्राथमिकता वाली Processes अनंत काल तक रुकी रह सकती हैं (<strong>Indefinite Blocking / Starvation</strong>)। <strong>समाधान — Aging:</strong> समय बीतने के साथ प्रतीक्षारत Process की प्राथमिकता धीरे-धीरे बढ़ाते जाना।</p>
+            </div>
+
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h4 class="mini-title m-0" style="margin:0;">4. Round Robin (RR) Scheduling</h4>
+                    <span class="tag-pill">Preemptive | Time-Sharing Systems | Time Quantum (q)</span>
+                </div>
+                <p class="text-sm m-0">यह आधुनिक <strong>Time-Sharing OS</strong> के लिए सबसे लोकप्रिय एल्गोरिद्म है। प्रत्येक Process को एक निश्चित छोटा समय खंड जिसे <span class="highlight">Time Quantum (q)</span> (आमतौर पर 10–100 ms) कहते हैं, दिया जाता है। यदि Process उस समय में पूरी नहीं होती, तो उसे रोककर Ready Queue के अंत में भेज दिया जाता है। इसमें <strong>Starvation बिल्कुल नहीं होता</strong> और Response Time बेहतरीन होता है। <em>(नोट: यदि q बहुत बड़ा हो तो RR = FCFS बन जाता है; यदि q बहुत छोटा हो तो Context Switch Overhead बढ़ जाता है)।</em></p>
+            </div>
+
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h4 class="mini-title m-0" style="margin:0;">5. Multilevel Queue (MLQ) &amp; Multilevel Feedback Queue (MLFQ)</h4>
+                    <span class="tag-pill">Advanced OS Scheduling</span>
+                </div>
+                <p class="text-sm m-0"><strong>MLQ</strong> में Ready Queue को Processes की श्रेणी (जैसे System, Interactive, Batch) के अनुसार कई अलग-अलग Queues में बांटा जाता है, जहाँ हर Queue का अपना Scheduling Algorithm होता है। <strong>MLFQ</strong> इसका उन्नत रूप है जो Processes को उनके व्यवहार (CPU Burst) के आधार पर एक Queue से दूसरी Queue में जाने की अनुमति देता है जिससे Aging व उच्च दक्षता प्राप्त होती है।</p>
+            </div>
+
+            <!-- SVG Diagram: Gantt Chart Comparison -->
+            <div class="diagram-box">
+                <div class="font-bold text-gray-800 mb-3">Figure 4.1: Gantt Chart Comparison — FCFS vs. SJF vs. Round Robin (TQ = 2 ms)</div>
+                <p class="text-xs text-gray-600 mb-3 text-center">Dataset: P1(AT=0, BT=5), P2(AT=1, BT=3), P3(AT=2, BT=1), P4(AT=3, BT=2)</p>
+                <svg viewBox="0 0 760 225" class="w-full max-w-3xl mx-auto h-auto" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Row 1: FCFS -->
+                    <text x="15" y="34" font-size="11.5" font-weight="800" fill="#1e3a8a">1. FCFS</text>
+                    <text x="15" y="48" font-size="9.5" fill="#475569">Avg WT = 4.00</text>
+                    <!-- Bars (1 unit = 54px, start x = 125) -->
+                    <rect x="125" y="16" width="270" height="34" fill="#2563eb" stroke="#fff" stroke-width="1.5"/>
+                    <text x="260" y="37" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">P1 (0-5)</text>
+                    <rect x="395" y="16" width="162" height="34" fill="#16a34a" stroke="#fff" stroke-width="1.5"/>
+                    <text x="476" y="37" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">P2 (5-8)</text>
+                    <rect x="557" y="16" width="54" height="34" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>
+                    <text x="584" y="37" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">P3</text>
+                    <rect x="611" y="16" width="108" height="34" fill="#7e22ce" stroke="#fff" stroke-width="1.5"/>
+                    <text x="665" y="37" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">P4 (9-11)</text>
+                    <!-- Times -->
+                    <text x="125" y="62" font-size="9.5" font-weight="700" fill="#334155">0</text>
+                    <text x="395" y="62" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">5</text>
+                    <text x="557" y="62" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">8</text>
+                    <text x="611" y="62" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">9</text>
+                    <text x="719" y="62" text-anchor="end" font-size="9.5" font-weight="700" fill="#334155">11</text>
+
+                    <!-- Row 2: SJF Non-Preemptive -->
+                    <text x="15" y="106" font-size="11.5" font-weight="800" fill="#166534">2. SJF (NP)</text>
+                    <text x="15" y="120" font-size="9.5" fill="#475569">Avg WT = 3.25</text>
+                    <rect x="125" y="88" width="270" height="34" fill="#2563eb" stroke="#fff" stroke-width="1.5"/>
+                    <text x="260" y="109" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">P1 (0-5)</text>
+                    <rect x="395" y="88" width="54" height="34" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>
+                    <text x="422" y="109" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">P3</text>
+                    <rect x="449" y="88" width="108" height="34" fill="#7e22ce" stroke="#fff" stroke-width="1.5"/>
+                    <text x="503" y="109" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">P4 (6-8)</text>
+                    <rect x="557" y="88" width="162" height="34" fill="#16a34a" stroke="#fff" stroke-width="1.5"/>
+                    <text x="638" y="109" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">P2 (8-11)</text>
+                    <text x="125" y="134" font-size="9.5" font-weight="700" fill="#334155">0</text>
+                    <text x="395" y="134" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">5</text>
+                    <text x="449" y="134" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">6</text>
+                    <text x="557" y="134" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">8</text>
+                    <text x="719" y="134" text-anchor="end" font-size="9.5" font-weight="700" fill="#334155">11</text>
+
+                    <!-- Row 3: Round Robin (TQ=2) -->
+                    <text x="15" y="178" font-size="11.5" font-weight="800" fill="#b91c1c">3. RR (q=2)</text>
+                    <text x="15" y="192" font-size="9.5" fill="#475569">Avg WT = 4.50</text>
+                    <rect x="125" y="160" width="108" height="34" fill="#2563eb" stroke="#fff" stroke-width="1.5"/>
+                    <text x="179" y="181" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">P1</text>
+                    <rect x="233" y="160" width="108" height="34" fill="#16a34a" stroke="#fff" stroke-width="1.5"/>
+                    <text x="287" y="181" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">P2</text>
+                    <rect x="341" y="160" width="54" height="34" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>
+                    <text x="368" y="181" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">P3</text>
+                    <rect x="395" y="160" width="108" height="34" fill="#2563eb" stroke="#fff" stroke-width="1.5"/>
+                    <text x="449" y="181" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">P1</text>
+                    <rect x="503" y="160" width="108" height="34" fill="#7e22ce" stroke="#fff" stroke-width="1.5"/>
+                    <text x="557" y="181" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">P4</text>
+                    <rect x="611" y="160" width="54" height="34" fill="#16a34a" stroke="#fff" stroke-width="1.5"/>
+                    <text x="638" y="181" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">P2</text>
+                    <rect x="665" y="160" width="54" height="34" fill="#2563eb" stroke="#fff" stroke-width="1.5"/>
+                    <text x="692" y="181" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">P1</text>
+                    <text x="125" y="206" font-size="9.5" font-weight="700" fill="#334155">0</text>
+                    <text x="233" y="206" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">2</text>
+                    <text x="341" y="206" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">4</text>
+                    <text x="395" y="206" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">5</text>
+                    <text x="503" y="206" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">7</text>
+                    <text x="611" y="206" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">9</text>
+                    <text x="665" y="206" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">10</text>
+                    <text x="719" y="206" text-anchor="end" font-size="9.5" font-weight="700" fill="#334155">11</text>
+                </svg>
+            </div>
+
+            <!-- Master Comparison Table of CPU Scheduling Algorithms -->
+            <h3 class="sub-title">4.4 Comparison of CPU Scheduling Algorithms</h3>
+            <div class="ncert-table-wrapper">
+                <table class="ncert-table">
+                    <thead>
+                        <tr>
+                            <th>Algorithm</th>
+                            <th>Mode</th>
+                            <th>Selection Criterion</th>
+                            <th>Starvation?</th>
+                            <th>Key Feature / Drawback</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>FCFS</strong></td>
+                            <td>Non-Preemptive</td>
+                            <td>Arrival Time (FIFO)</td>
+                            <td>No</td>
+                            <td>सरल लेकिन <strong>Convoy Effect</strong> से ग्रस्त।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>SJF</strong></td>
+                            <td>Non-Preemptive</td>
+                            <td>Minimum Burst Time</td>
+                            <td>Yes</td>
+                            <td>न्यूनतम औसत Waiting Time (Optimal)।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>SRTF</strong></td>
+                            <td>Preemptive</td>
+                            <td>Minimum Remaining Time</td>
+                            <td>Yes</td>
+                            <td>Preemptive एल्गोरिद्म में न्यूनतम Avg. Waiting Time।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Priority</strong></td>
+                            <td>Both</td>
+                            <td>Highest Priority Number</td>
+                            <td>Yes (Fixed by Aging)</td>
+                            <td>महत्वपूर्ण सिस्टम कार्यों को तुरंत CPU मिलता है।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Round Robin</strong></td>
+                            <td>Preemptive</td>
+                            <td>Time Quantum (<span class="inline-code">q</span>) + FIFO</td>
+                            <td>No</td>
+                            <td>बेहतरीन Response Time; Time-sharing OS में प्रयुक्त।</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Interactive CPU Scheduling Gantt Chart Simulator -->
+            <div class="terminal-sim">
+                <div class="terminal-header">
+                    <span><i class="fa-solid fa-play text-green-400 mr-2"></i>Interactive CPU Scheduling &amp; Gantt Chart Simulator</span>
+                    <span>Test FCFS, SJF, SRTF &amp; Round Robin Live</span>
+                </div>
+                <div class="sim-controls">
+                    <label class="text-xs font-bold text-gray-700">Algorithm:</label>
+                    <select id="cpuAlgo" class="sim-select" onchange="toggleQuantum()">
+                        <option value="FCFS">FCFS (First-Come, First-Served)</option>
+                        <option value="SJF">SJF (Non-Preemptive)</option>
+                        <option value="SRTF">SRTF (Preemptive SJF)</option>
+                        <option value="RR" selected>Round Robin (Preemptive)</option>
+                    </select>
+                    <label class="text-xs font-bold text-gray-700">Burst Times (P1–P4):</label>
+                    <input type="text" id="cpuBursts" class="sim-input w-36" value="5, 3, 1, 2" title="Comma-separated Burst Times for P1(AT=0), P2(AT=1), P3(AT=2), P4(AT=3)">
+                    <span id="qWrap" class="flex items-center gap-1">
+                        <label class="text-xs font-bold text-gray-700">Quantum (q):</label>
+                        <input type="number" id="cpuQuantum" class="sim-input w-16" value="2" min="1" max="20">
+                    </span>
+                    <button class="sim-btn" onclick="runCpuSim()">Simulate</button>
+                </div>
+                <div id="ganttVisual" class="gantt-strip"></div>
+                <div id="cpuOutput" class="terminal-body"></div>
+            </div>
+
+            <div class="ncert-box ncert-tip">
+                <div class="ncert-box-title text-green-800"><i class="fa-solid fa-check-double"></i> Ultimate Revision Checklist (Operating System — Unit III)</div>
+                <ul class="ncert-list text-sm m-0">
+                    <li><strong>Critical Section:</strong> 3 शर्तें — Mutual Exclusion, Progress, Bounded Waiting (Peterson's Algorithm तीनों पूरी करता है)।</li>
+                    <li><strong>Semaphores:</strong> Atomic <span class="inline-code">wait(S)</span> व <span class="inline-code">signal(S)</span>; प्रकार — Binary (0/1) व Counting (<span class="inline-code">0..N</span>); Block/Wakeup से Busy Waiting खत्म होती है।</li>
+                    <li><strong>Deadlocks:</strong> 4 Coffman शर्तें (Mutual Exclusion, Hold &amp; Wait, No Preemption, Circular Wait); Avoidance = <strong>Banker's Algorithm</strong> (<span class="inline-code">Need = Max - Alloc</span>)।</li>
+                    <li><strong>CPU Scheduling:</strong> <span class="inline-code">TAT = CT - AT</span> | <span class="inline-code">WT = TAT - BT</span> | FCFS में Convoy Effect, SJF/SRTF में न्यूनतम WT, Priority में Aging, और Round Robin में Time Quantum (<span class="inline-code">q</span>)।</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="w-full mt-12 pt-6 border-t border-gray-300 text-center pb-8">
+            <p class="text-gray-700 font-semibold text-lg m-0 flex items-center justify-center">
+                <i class="fa-solid fa-laptop-code text-primary-600 mr-2"></i> Author: Aakash Sen | BitVedas Study Portal
+            </p>
+        </footer>
+
+    </main>
+
+    <script>
+        // Sticky Topic Navigation Filter
+        function selectTopic(sectionId, btnElement) {
+            const buttons = document.querySelectorAll('.topic-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+
+            const sections = document.querySelectorAll('.topic-section');
+
+            if (sectionId === 'all') {
+                sections.forEach(sec => sec.style.display = 'block');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                sections.forEach(sec => {
+                    sec.style.display = (sec.id === sectionId) ? 'block' : 'none';
+                });
+                const target = document.getElementById(sectionId);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        }
+
+        // Interactive Banker's Algorithm Safety Tester
+        function runBankerSim() {
+            const a = parseInt(document.getElementById('bkA').value, 10);
+            const b = parseInt(document.getElementById('bkB').value, 10);
+            const c = parseInt(document.getElementById('bkC').value, 10);
+            const out = document.getElementById('bankerOutput');
+
+            if (isNaN(a) || isNaN(b) || isNaN(c) || a < 0 || b < 0 || c < 0) {
+                out.innerText = "Error: Please enter valid non-negative integers for Available A, B, and C.";
+                return;
+            }
+
+            const alloc = [
+                [0, 1, 0],
+                [2, 0, 0],
+                [3, 0, 2],
+                [2, 1, 1],
+                [0, 0, 2]
+            ];
+            const max = [
+                [7, 5, 3],
+                [3, 2, 2],
+                [9, 0, 2],
+                [2, 2, 2],
+                [4, 3, 3]
+            ];
+            const need = alloc.map((row, i) => row.map((val, j) => max[i][j] - val));
+            const finish = [false, false, false, false, false];
+            let work = [a, b, c];
+            const safeSeq = [];
+            let log = [`Initial Work (Available) = [${work.join(', ')}]`];
+
+            let progress = true;
+            let step = 1;
+            while (progress) {
+                progress = false;
+                for (let i = 0; i < 5; i++) {
+                    if (!finish[i] && need[i][0] <= work[0] && need[i][1] <= work[1] && need[i][2] <= work[2]) {
+                        const prevWork = [...work];
+                        work[0] += alloc[i][0];
+                        work[1] += alloc[i][1];
+                        work[2] += alloc[i][2];
+                        finish[i] = true;
+                        safeSeq.push(`P${i}`);
+                        log.push(`Step ${step++}: P${i} executes (Need [${need[i].join(',')}] <= Work [${prevWork.join(',')}]) -> New Work = [${work.join(', ')}]`);
+                        progress = true;
+                    }
+                }
+            }
+
+            log.push("-------------------------------------------------------------------------");
+            if (safeSeq.length === 5) {
+                log.push(`STATUS: [SAFE STATE] Safe Sequence = < ${safeSeq.join(', ')} >`);
+            } else {
+                const blocked = finish.map((f, i) => !f ? `P${i}` : null).filter(Boolean);
+                log.push(`STATUS: [UNSAFE STATE / POTENTIAL DEADLOCK] Blocked Processes: ${blocked.join(', ')}`);
+            }
+            out.innerText = log.join("\n");
+        }
+
+        // Toggle Quantum input visibility
+        function toggleQuantum() {
+            const algo = document.getElementById('cpuAlgo').value;
+            document.getElementById('qWrap').style.display = (algo === 'RR') ? 'flex' : 'none';
+            runCpuSim();
+        }
+
+        // Interactive CPU Scheduling Simulator (FCFS, SJF, SRTF, RR)
+        function runCpuSim() {
+            const algo = document.getElementById('cpuAlgo').value;
+            const rawBursts = document.getElementById('cpuBursts').value.split(',').map(x => parseInt(x.trim(), 10));
+            const q = parseInt(document.getElementById('cpuQuantum').value, 10) || 2;
+            const out = document.getElementById('cpuOutput');
+            const ganttDiv = document.getElementById('ganttVisual');
+
+            if (rawBursts.length !== 4 || rawBursts.some(x => isNaN(x) || x <= 0 || x > 30)) {
+                ganttDiv.innerHTML = "";
+                out.innerText = "Error: Please enter exactly 4 positive integers (1-30) separated by commas (e.g., 5, 3, 1, 2).";
+                return;
+            }
+            if (algo === 'RR' && (isNaN(q) || q < 1)) {
+                ganttDiv.innerText = "";
+                out.innerText = "Error: Time Quantum (q) must be >= 1.";
+                return;
+            }
+
+            const procs = rawBursts.map((bt, idx) => ({
+                id: `P${idx + 1}`,
+                at: idx, // AT = 0, 1, 2, 3
+                bt: bt,
+                rem: bt,
+                ct: 0,
+                tat: 0,
+                wt: 0,
+                done: false
+            }));
+
+            const colors = { P1: '#2563eb', P2: '#16a34a', P3: '#ea580c', P4: '#7e22ce' };
+            const timeline = []; // { id, start, end }
+            let time = 0;
+
+            if (algo === 'FCFS') {
+                for (const p of procs) {
+                    if (time < p.at) time = p.at;
+                    const start = time;
+                    time += p.bt;
+                    p.ct = time;
+                    timeline.push({ id: p.id, start, end: time });
+                }
+            } else if (algo === 'SJF') {
+                let completed = 0;
+                while (completed < procs.length) {
+                    const avail = procs.filter(p => !p.done && p.at <= time);
+                    if (avail.length === 0) { time++; continue; }
+                    avail.sort((a, b) => a.bt - b.bt || a.at - b.at);
+                    const cur = avail[0];
+                    const start = time;
+                    time += cur.bt;
+                    cur.ct = time;
+                    cur.done = true;
+                    completed++;
+                    timeline.push({ id: cur.id, start, end: time });
+                }
+            } else if (algo === 'SRTF') {
+                let completed = 0;
+                while (completed < procs.length) {
+                    const avail = procs.filter(p => !p.done && p.at <= time);
+                    if (avail.length === 0) { time++; continue; }
+                    avail.sort((a, b) => a.rem - b.rem || a.at - b.at);
+                    const cur = avail[0];
+                    const start = time;
+                    cur.rem--;
+                    time++;
+                    if (timeline.length > 0 && timeline[timeline.length - 1].id === cur.id && timeline[timeline.length - 1].end === start) {
+                        timeline[timeline.length - 1].end = time;
+                    } else {
+                        timeline.push({ id: cur.id, start, end: time });
+                    }
+                    if (cur.rem === 0) {
+                        cur.ct = time;
+                        cur.done = true;
+                        completed++;
+                    }
+                }
+            } else if (algo === 'RR') {
+                const queue = [];
+                const inQueue = [false, false, false, false];
+                let completed = 0;
+                queue.push(0);
+                inQueue[0] = true;
+
+                while (completed < procs.length) {
+                    if (queue.length === 0) {
+                        time++;
+                        procs.forEach((p, idx) => {
+                            if (!p.done && !inQueue[idx] && p.at <= time) {
+                                queue.push(idx);
+                                inQueue[idx] = true;
+                            }
+                        });
+                        continue;
+                    }
+                    const idx = queue.shift();
+                    const cur = procs[idx];
+                    const runTime = Math.min(q, cur.rem);
+                    const start = time;
+                    time += runTime;
+                    cur.rem -= runTime;
+                    timeline.push({ id: cur.id, start, end: time });
+
+                    // Add newly arrived processes during [start, time]
+                    procs.forEach((p, i) => {
+                        if (!p.done && !inQueue[i] && p.at <= time) {
+                            queue.push(i);
+                            inQueue[i] = true;
+                        }
+                    });
+
+                    if (cur.rem === 0) {
+                        cur.ct = time;
+                        cur.done = true;
+                        completed++;
+                    } else {
+                        queue.push(idx);
+                    }
+                }
+            }
+
+            // Compute TAT & WT
+            let totalTat = 0, totalWt = 0;
+            procs.forEach(p => {
+                p.tat = p.ct - p.at;
+                p.wt = p.tat - p.bt;
+                totalTat += p.tat;
+                totalWt += p.wt;
+            });
+
+            // Render visual Gantt strip
+            ganttDiv.innerHTML = timeline.map((seg, i) => {
+                const widthPx = Math.max(46, (seg.end - seg.start) * 34);
+                return `<div class="gantt-block" style="background:${colors[seg.id]}; width:${widthPx}px;">
+                    ${seg.id}
+                    ${i === 0 ? `<span class="gantt-time-start">${seg.start}</span>` : ''}
+                    <span class="gantt-time-end">${seg.end}</span>
+                </div>`;
+            }).join('');
+
+            // Render Metrics Table in Terminal
+            let rows = [
+                `Algorithm: ${algo}${algo === 'RR' ? ` (Time Quantum q = ${q} ms)` : ''}`,
+                `Process | AT  | BT  | CT  | TAT (CT-AT) | WT (TAT-BT)`,
+                `--------+-----+-----+-----+-------------+------------`
+            ];
+            procs.forEach(p => {
+                rows.push(
+                    `  ${p.id}    |  ${String(p.at).padEnd(2)} |  ${String(p.bt).padEnd(2)} | ${String(p.ct).padStart(2)}  |     ${String(p.tat).padStart(2)}      |     ${String(p.wt).padStart(2)}`
+                );
+            });
+            rows.push(`-----------------------------------------------------`);
+            rows.push(`Average Turnaround Time (Avg TAT) = ${(totalTat / procs.length).toFixed(2)} ms`);
+            rows.push(`Average Waiting Time    (Avg WT)  = ${(totalWt / procs.length).toFixed(2)} ms`);
+
+            out.innerText = rows.join("\n");
+        }
+
+        // Initialize default simulator view on load
+        window.onload = function () {
+            runCpuSim();
+        };
+    </script>
+</body>
+</html>

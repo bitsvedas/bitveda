@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IP Addressing, Subnetting, Routing, Network Protocols &amp; Security - Detailed Notes</title>
+    <!-- Google Fonts: Cascadia Code, Inter (English UI), Noto Sans Devanagari (Hindi) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cascadia+Code:wght@400;600&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { 50: '#eff6ff', 100: '#dbeafe', 600: '#1976d2', 700: '#1565c0', 800: '#1e40af' }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1976d2;
+            --accent: #d32f2f;
+            --bg-body: #f1f5f9;
+            --bg-page: #ffffff;
+            --text-main: #1e293b;
+            --highlight-yellow: #fef08a;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+        }
+
+        .ncert-chapter {
+            background-color: var(--bg-page);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            padding: 35px 40px;
+            margin-bottom: 35px;
+            position: relative;
+            scroll-margin-top: 145px;
+        }
+
+        .chapter-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #1976d2, #0d47a1);
+            color: white;
+            font-weight: 700;
+            font-size: 0.82rem;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        h2.section-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #0f172a;
+            border-bottom: 3px solid #1976d2;
+            padding-bottom: 10px;
+            margin-top: 0;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h3.sub-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #b91c1c;
+            margin-top: 28px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        h4.mini-title {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: #1e40af;
+            margin-top: 18px;
+            margin-bottom: 8px;
+        }
+
+        p {
+            margin-top: 0;
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+
+        ul.ncert-list, ol.ncert-list {
+            padding-left: 24px;
+            margin-bottom: 18px;
+        }
+
+        ul.ncert-list li {
+            list-style-type: disc;
+            margin-bottom: 8px;
+        }
+
+        ol.ncert-list li {
+            list-style-type: decimal;
+            margin-bottom: 8px;
+        }
+
+        .highlight {
+            background-color: var(--highlight-yellow);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #000;
+        }
+
+        .inline-code {
+            font-family: 'Cascadia Code', Consolas, monospace;
+            background-color: #f1f5f9;
+            color: #c026d3;
+            border: 1px solid #cbd5e1;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        /* Formal Academic English Definition Box */
+        .definition-box {
+            background: linear-gradient(to right, #f8fafc, #ffffff);
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid #1e3a8a;
+            border-radius: 6px;
+            padding: 12px 16px;
+            margin: 10px 0 16px 0;
+            font-size: 0.94rem;
+            color: #0f172a;
+            line-height: 1.65;
+        }
+
+        .definition-label {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            color: #1e3a8a;
+            background-color: #dbeafe;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        /* Academic Formula Cards */
+        .formula-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+            margin: 18px 0;
+        }
+
+        .formula-card {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-top: 3px solid #1976d2;
+            border-radius: 8px;
+            padding: 14px 16px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        }
+
+        .formula-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: #475569;
+            margin-bottom: 6px;
+        }
+
+        .formula-expr {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 1.06rem;
+            font-weight: 700;
+            color: #0f172a;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 8px 12px;
+            margin-bottom: 6px;
+            text-align: center;
+        }
+
+        .formula-note {
+            font-size: 0.82rem;
+            color: #475569;
+            margin: 0;
+            line-height: 1.45;
+        }
+
+        /* Academic Worked Example Box */
+        .example-box {
+            background: #ffffff;
+            border: 1px solid #bfdbfe;
+            border-radius: 10px;
+            margin: 16px 0;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(30, 58, 138, 0.06);
+        }
+
+        .example-header {
+            background: linear-gradient(135deg, #eff6ff, #dbeafe);
+            border-bottom: 1px solid #bfdbfe;
+            padding: 10px 16px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #1e3a8a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .example-body {
+            padding: 16px 18px;
+            font-size: 0.93rem;
+            color: #1e293b;
+        }
+
+        .example-step {
+            padding: 8px 12px;
+            margin-bottom: 10px;
+            background: #f8fafc;
+            border-left: 3px solid #2563eb;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .example-result {
+            padding: 10px 14px;
+            background: #f0fdf4;
+            border: 1px solid #86efac;
+            border-left: 4px solid #16a34a;
+            border-radius: 6px;
+            font-weight: 600;
+            color: #166534;
+            margin-top: 10px;
+        }
+
+        /* NCERT Special Callout Boxes */
+        .ncert-box {
+            border-radius: 8px;
+            padding: 18px 22px;
+            margin: 22px 0;
+            border-left: 5px solid;
+        }
+
+        .ncert-think {
+            background-color: #eff6ff;
+            border-color: #2563eb;
+        }
+
+        .ncert-important {
+            background-color: #fef2f2;
+            border-color: #dc2626;
+        }
+
+        .ncert-tip {
+            background-color: #f0fdf4;
+            border-color: #16a34a;
+        }
+
+        .ncert-box-title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Tables */
+        .ncert-table-wrapper {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        table.ncert-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.93rem;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        table.ncert-table th {
+            background-color: #1e3a8a;
+            color: white;
+            font-weight: 600;
+            padding: 11px 14px;
+            text-align: left;
+            border: 1px solid #1e3a8a;
+        }
+
+        table.ncert-table td {
+            padding: 11px 14px;
+            border: 1px solid #cbd5e1;
+            color: #1e293b;
+            vertical-align: top;
+        }
+
+        table.ncert-table tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        /* Diagram Box */
+        .diagram-box {
+            background: #f8fafc;
+            border: 2px dashed #94a3b8;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        /* Detail Cards */
+        .detail-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin: 18px 0;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+
+        .detail-card-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+        }
+
+        .tag-pill {
+            font-family: 'Cascadia Code', monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            background: #dbeafe;
+            color: #1e40af;
+            border: 1px solid #93c5fd;
+        }
+
+        /* Sticky Topic Navigation Bar */
+        .topic-nav-bar {
+            position: sticky;
+            top: 64px;
+            z-index: 40;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid #cbd5e1;
+            padding: 12px 16px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .topic-btn {
+            padding: 7px 14px;
+            border-radius: 9999px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            border: 2px solid #cbd5e1;
+            background-color: #ffffff;
+            color: #334155;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .topic-btn:hover {
+            border-color: #1976d2;
+            color: #1976d2;
+            background-color: #eff6ff;
+            transform: translateY(-1px);
+        }
+
+        .topic-btn.active {
+            background: linear-gradient(135deg, #1976d2, #1e40af);
+            color: #ffffff;
+            border-color: #1976d2;
+            box-shadow: 0 4px 10px rgba(25, 118, 210, 0.3);
+        }
+
+        /* Interactive Simulator Box */
+        .terminal-sim {
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 22px 0;
+        }
+
+        .terminal-header {
+            background-color: #1e293b;
+            padding: 10px 16px;
+            color: #94a3b8;
+            font-size: 0.86rem;
+            font-weight: 600;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .terminal-body {
+            padding: 18px;
+            color: #4ade80;
+            font-family: 'Cascadia Code', monospace;
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+            line-height: 1.65;
+        }
+
+        .sim-controls {
+            background: #f8fafc;
+            padding: 14px 18px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .sim-input, .sim-select {
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-family: 'Cascadia Code', monospace;
+            font-size: 0.9rem;
+            color: #0f172a;
+            background: white;
+        }
+
+        .sim-btn {
+            background-color: #16a34a;
+            color: white;
+            border: none;
+            padding: 7px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+
+        .sim-btn:hover {
+            background-color: #15803d;
+        }
+
+        @media (max-width: 768px) {
+            .ncert-chapter {
+                padding: 20px 16px;
+            }
+            .detail-card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BitVedas Sticky Header -->
+    <header class="bg-white shadow-sm w-full sticky top-0 z-50 px-4 sm:px-6 lg:px-8 border-b">
+        <div class="max-w-7xl mx-auto flex justify-between items-center h-16">
+            <a href="https://bitsvedas.github.io/bitveda/" target="_blank" class="flex items-center cursor-pointer hover:opacity-80 transition" style="text-decoration: none;">
+                <i class="fa-solid fa-book-open-reader text-primary-600 text-3xl mr-3"></i>
+                <span class="font-bold text-2xl text-gray-900 tracking-tight">BitVedas</span>
+            </a>
+            
+            <div class="flex items-center space-x-4">
+                <a href="https://bitsvedas.github.io/bitveda/" target="_blank" class="text-gray-600 hover:text-primary-600 font-medium transition" style="text-decoration: none;">Home</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sticky Topic Navigation Buttons -->
+    <nav class="topic-nav-bar">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-2">
+            <button onclick="selectTopic('all', this)" class="topic-btn active">
+                <i class="fa-solid fa-layer-group"></i> All Topics
+            </button>
+            <button onclick="selectTopic('sec-ip', this)" class="topic-btn">
+                <i class="fa-solid fa-location-dot"></i> IPv4 &amp; IPv6
+            </button>
+            <button onclick="selectTopic('sec-subnet', this)" class="topic-btn">
+                <i class="fa-solid fa-scissors"></i> Subnetting
+            </button>
+            <button onclick="selectTopic('sec-routing', this)" class="topic-btn">
+                <i class="fa-solid fa-route"></i> Routing &amp; Algorithms
+            </button>
+            <button onclick="selectTopic('sec-netproto', this)" class="topic-btn">
+                <i class="fa-solid fa-arrows-left-right"></i> ARP, RARP, ICMP, DHCP
+            </button>
+            <button onclick="selectTopic('sec-appproto', this)" class="topic-btn">
+                <i class="fa-solid fa-globe"></i> DNS, HTTP, FTP, Mail
+            </button>
+            <button onclick="selectTopic('sec-security', this)" class="topic-btn">
+                <i class="fa-solid fa-shield-halved"></i> Security &amp; Firewalls
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="max-w-5xl mx-auto px-4 pb-12">
+
+        <!-- Title Banner -->
+        <div class="text-center mb-10 pb-8 border-b border-gray-300">
+            <span class="bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Data Communication &amp; Computer Networks — Unit III</span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-primary-700 mt-3 mb-3 tracking-tight">IP Addressing, Routing, Protocols &amp; Network Security</h1>
+            <p class="text-gray-600 text-lg max-w-3xl mx-auto m-0">संपूर्ण NCERT व विश्वविद्यालय स्तरीय नोट्स — IPv4/IPv6 एड्रेसिंग, सबनेटिंग, राउटिंग एल्गोरिद्म, ARP/RARP/ICMP/DHCP, एप्लीकेशन लेयर प्रोटोकॉल्स, फायरवॉल, प्रॉक्सी सर्वर तथा साइबर सुरक्षा के मानक अकादमिक परिभाषाओं, SVG डायग्राम्स और इंटरैक्टिव टूल्स के साथ।</p>
+        </div>
+
+        <!-- ============================================================
+             UNIT 1: IP ADDRESSING (IPv4 AND IPv6)
+             ============================================================ -->
+        <section id="sec-ip" class="ncert-chapter topic-section">
+            <span class="chapter-badge">Unit 1: Logical Addressing</span>
+            <h2 class="section-title"><i class="fa-solid fa-location-dot text-primary-600"></i> IP Addressing (IPv4 and IPv6)</h2>
+
+            <div class="definition-box">
+                <span class="definition-label">Formal Definition</span>
+                <strong>Internet Protocol (IP) Address</strong> एक वैश्विक रूप से अद्वितीय (Globally Unique) और पदानुक्रमित <strong>Logical Identifier</strong> है, जो IP-आधारित इंटरनेटवर्क (<strong>Layer 3</strong>) से जुड़े प्रत्येक Network Interface को आवंटित किया जाता है। इसका मुख्य उद्देश्य Host की पहचान करना तथा आपस में जुड़े नेटवर्कों के बीच <strong>Packet Routing</strong> को संभव बनाना है।
+            </div>
+            <p>जहाँ <strong>MAC Address</strong> किसी डिवाइस का स्थायी भौतिक पता (Physical Address) होता है, वहीं <strong>IP Address</strong> उसका तार्किक पता (Logical Address) होता है जो नेटवर्क बदलने पर बदल जाता है। प्रत्येक IP एड्रेस के दो प्रमुख भाग होते हैं: <strong>Network ID (NetID)</strong> जो नेटवर्क की पहचान करता है, और <strong>Host ID (HostID)</strong> जो उस नेटवर्क के भीतर विशिष्ट डिवाइस की पहचान करता है।</p>
+
+            <h3 class="sub-title">1.1 IPv4 Addressing (Internet Protocol Version 4)</h3>
+            <div class="definition-box">
+                <span class="definition-label">Definition</span>
+                <strong>IPv4</strong> एक <strong>32-bit</strong> Logical Addressing प्रणाली है, जो कुल <strong>2<sup>32</sup></strong> (4,294,967,296) अद्वितीय पतों का Address Space प्रदान करती है। इसे सामान्यतः <strong>Dotted-Decimal Notation</strong> में चार 8-bit <strong>Octets</strong> के रूप में लिखा जाता है, जहाँ प्रत्येक Octet का मान <span class="inline-code">0</span> से <span class="inline-code">255</span> के बीच होता है और उन्हें डॉट (<span class="inline-code">.</span>) से अलग किया जाता है (उदाहरण: <span class="inline-code">192.168.1.10</span>)।
+            </div>
+
+            <!-- SVG Diagram: IPv4 Structure & Classful Divisions -->
+            <div class="diagram-box">
+                <div class="font-bold text-gray-800 mb-3">Figure 1.1: IPv4 32-Bit Structure (4 Octets) &amp; Classful Addressing Partition</div>
+                <svg viewBox="0 0 760 225" class="w-full max-w-3xl mx-auto h-auto" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Top 32-bit Octets representation -->
+                    <text x="380" y="18" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">Example IPv4 Address: 192.168.10.25 (32 Bits = 4 Bytes / Octets)</text>
+
+                    <rect x="60" y="28" width="150" height="44" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+                    <text x="135" y="47" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">Octet 1: 192</text>
+                    <text x="135" y="64" text-anchor="middle" font-family="Cascadia Code, monospace" font-size="10.5" fill="#1e40af">11000000 (8 bits)</text>
+
+                    <text x="218" y="56" text-anchor="middle" font-size="20" font-weight="800" fill="#0f172a">.</text>
+
+                    <rect x="226" y="28" width="150" height="44" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+                    <text x="301" y="47" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">Octet 2: 168</text>
+                    <text x="301" y="64" text-anchor="middle" font-family="Cascadia Code, monospace" font-size="10.5" fill="#1e40af">10101000 (8 bits)</text>
+
+                    <text x="384" y="56" text-anchor="middle" font-size="20" font-weight="800" fill="#0f172a">.</text>
+
+                    <rect x="392" y="28" width="150" height="44" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+                    <text x="467" y="47" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">Octet 3: 10</text>
+                    <text x="467" y="64" text-anchor="middle" font-family="Cascadia Code, monospace" font-size="10.5" fill="#1e40af">00001010 (8 bits)</text>
+
+                    <text x="550" y="56" text-anchor="middle" font-size="20" font-weight="800" fill="#0f172a">.</text>
+
+                    <rect x="558" y="28" width="150" height="44" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+                    <text x="633" y="47" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">Octet 4: 25</text>
+                    <text x="633" y="64" text-anchor="middle" font-family="Cascadia Code, monospace" font-size="10.5" fill="#15803d">00011001 (8 bits)</text>
+
+                    <!-- Classful Partition Bars -->
+                    <text x="380" y="96" text-anchor="middle" font-size="12" font-weight="800" fill="#b91c1c">Classful IPv4 Partitioning (Network ID vs Host ID)</text>
+
+                    <!-- Class A -->
+                    <text x="62" y="122" font-size="11.5" font-weight="800" fill="#1e293b">Class A</text>
+                    <rect x="125" y="106" width="38" height="24" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>
+                    <text x="144" y="122" text-anchor="middle" font-size="10" font-weight="800" fill="#854d0e">0</text>
+                    <rect x="163" y="106" width="115" height="24" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5"/>
+                    <text x="220" y="122" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">NetID (7 bits)</text>
+                    <rect x="278" y="106" width="420" height="24" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+                    <text x="488" y="122" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">HostID (24 bits) — Default Mask: 255.0.0.0 (/8)</text>
+
+                    <!-- Class B -->
+                    <text x="62" y="154" font-size="11.5" font-weight="800" fill="#1e293b">Class B</text>
+                    <rect x="125" y="138" width="46" height="24" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>
+                    <text x="148" y="154" text-anchor="middle" font-size="10" font-weight="800" fill="#854d0e">10</text>
+                    <rect x="171" y="138" width="242" height="24" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5"/>
+                    <text x="292" y="154" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">NetID (14 bits)</text>
+                    <rect x="413" y="138" width="285" height="24" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+                    <text x="555" y="154" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">HostID (16 bits) — Mask: 255.255.0.0 (/16)</text>
+
+                    <!-- Class C -->
+                    <text x="62" y="186" font-size="11.5" font-weight="800" fill="#1e293b">Class C</text>
+                    <rect x="125" y="170" width="54" height="24" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>
+                    <text x="152" y="186" text-anchor="middle" font-size="10" font-weight="800" fill="#854d0e">110</text>
+                    <rect x="179" y="170" width="366" height="24" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5"/>
+                    <text x="362" y="186" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">NetID (21 bits)</text>
+                    <rect x="545" y="170" width="153" height="24" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+                    <text x="621" y="186" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">HostID (8 bits) (/24)</text>
+
+                    <!-- Class D & E -->
+                    <text x="62" y="216" font-size="11.5" font-weight="800" fill="#1e293b">Class D/E</text>
+                    <rect x="125" y="200" width="280" height="22" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.5"/>
+                    <text x="265" y="215" text-anchor="middle" font-size="10" font-weight="700" fill="#581c87">Class D (1110): Multicast (224–239)</text>
+                    <rect x="415" y="200" width="283" height="22" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+                    <text x="556" y="215" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b">Class E (1111): Experimental / R&amp;D (240–255)</text>
+                </svg>
+            </div>
+
+            <h4 class="mini-title">Classful IPv4 Addressing Table (Classes A, B, C, D &amp; E):</h4>
+            <div class="ncert-table-wrapper">
+                <table class="ncert-table">
+                    <thead>
+                        <tr>
+                            <th>Class</th>
+                            <th>Leading Bits</th>
+                            <th>1st Octet Range</th>
+                            <th>Default Subnet Mask</th>
+                            <th>Usable Hosts / Network</th>
+                            <th>Primary Usage</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Class A</strong></td>
+                            <td><span class="inline-code">0</span></td>
+                            <td><strong>1 – 126</strong><br><small>(0 &amp; 127 reserved)</small></td>
+                            <td><span class="inline-code">255.0.0.0</span> (<span class="inline-code">/8</span>)</td>
+                            <td>2<sup>24</sup> &minus; 2 = <strong>16,777,214</strong></td>
+                            <td>अत्यंत बड़े संगठन / ISPs</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Class B</strong></td>
+                            <td><span class="inline-code">10</span></td>
+                            <td><strong>128 – 191</strong></td>
+                            <td><span class="inline-code">255.255.0.0</span> (<span class="inline-code">/16</span>)</td>
+                            <td>2<sup>16</sup> &minus; 2 = <strong>65,534</strong></td>
+                            <td>मध्यम से बड़े संस्थान / विश्वविद्यालय</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Class C</strong></td>
+                            <td><span class="inline-code">110</span></td>
+                            <td><strong>192 – 223</strong></td>
+                            <td><span class="inline-code">255.255.255.0</span> (<span class="inline-code">/24</span>)</td>
+                            <td>2<sup>8</sup> &minus; 2 = <strong>254</strong></td>
+                            <td>छोटे व्यवसाय, स्कूल व होम LAN</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Class D</strong></td>
+                            <td><span class="inline-code">1110</span></td>
+                            <td><strong>224 – 239</strong></td>
+                            <td>Not Applicable</td>
+                            <td>N/A</td>
+                            <td><strong>Multicasting</strong> (ग्रुप ब्रॉडकास्ट)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Class E</strong></td>
+                            <td><span class="inline-code">1111</span></td>
+                            <td><strong>240 – 255</strong></td>
+                            <td>Not Applicable</td>
+                            <td>N/A</td>
+                            <td>भविष्य के अनुसंधान व प्रयोग (R&amp;D)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="ncert-box ncert-think">
+                <div class="ncert-box-title text-blue-800"><i class="fa-solid fa-star"></i> Special &amp; Private IPv4 Addresses (RFC 1918 — Exam Favorite)</div>
+                <ul class="ncert-list text-sm m-0">
+                    <li><strong>Loopback Address (<span class="inline-code">127.0.0.1</span>):</strong> सिस्टम के अपने ही नेटवर्क कार्ड (TCP/IP Stack) का स्वयं परीक्षण (Self-testing / Localhost) करने के लिए आरक्षित है।</li>
+                    <li><strong>Private IP Ranges (Free for Internal LANs, Non-Routable on Public Internet):</strong>
+                        Class A: <span class="inline-code">10.0.0.0 – 10.255.255.255</span> |
+                        Class B: <span class="inline-code">172.16.0.0 – 172.31.255.255</span> |
+                        Class C: <span class="inline-code">192.168.0.0 – 192.168.255.255</span>।</li>
+                    <li><strong>APIPA (<span class="inline-code">169.254.x.x</span>):</strong> यदि DHCP सर्वर उपलब्ध न हो, तो Windows स्वतः इस रेंज का पता दे देता है।</li>
+                </ul>
+            </div>
+
+            <h3 class="sub-title">1.2 IPv6 Addressing (Internet Protocol Version 6)</h3>
+            <div class="definition-box">
+                <span class="definition-label">Definition</span>
+                <strong>IPv6</strong> (IETF RFC 8200 द्वारा मानकीकृत) एक <strong>128-bit</strong> की अगली पीढ़ी का Logical Addressing Protocol है, जिसे IPv4 के <strong>Address Exhaustion</strong> (पतों की कमी) की समस्या को हल करने के लिए विकसित किया गया है। यह <strong>2<sup>128</sup></strong> (&approx; 3.4 &times; 10<sup>38</sup>) पतों का विशाल Address Space प्रदान करता है और इसे <strong>Colon-Hexadecimal Notation</strong> में आठ 16-bit Hexadecimal समूहों (कोलन <span class="inline-code">:</span> से अलग) के रूप में दर्शाया जाता है।
+            </div>
+            <ul class="ncert-list">
+                <li><strong>Notation &amp; Abbreviation Rules:</strong> पूर्ण उदाहरण: <span class="inline-code">2001:0db8:0000:0000:0000:ff00:0042:8329</span>।
+                    <ol class="ncert-list mt-1 mb-1">
+                        <li><em>Leading Zero Suppression:</em> प्रत्येक ब्लॉक के शुरुआती शून्य हटाए जा सकते हैं (<span class="inline-code">0db8 &rarr; db8</span>, <span class="inline-code">0042 &rarr; 42</span>)।</li>
+                        <li><em>Double-Colon Zero Compression (<span class="inline-code">::</span>):</em> लगातार शून्य वाले ब्लॉकों के एक समूह को केवल <strong>एक बार</strong> <span class="inline-code">::</span> से प्रतिस्थापित किया जा सकता है। संक्षिप्त रूप: <span class="highlight">2001:db8::ff00:42:8329</span>।</li>
+                    </ol>
+                </li>
+                <li><strong>Address Types:</strong> IPv6 में <strong>Broadcast नहीं होता</strong>; इसके स्थान पर <strong>Unicast</strong> (एक-से-एक), <strong>Multicast</strong> (एक-से-कई) और <strong>Anycast</strong> (एक-से-निकटतम) का उपयोग होता है। IPv6 का Loopback पता <span class="inline-code">::1</span> है।</li>
+            </ul>
+
+            <h3 class="sub-title">1.3 Comparison: IPv4 vs. IPv6</h3>
+            <div class="ncert-table-wrapper">
+                <table class="ncert-table">
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>IPv4</th>
+                            <th>IPv6</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Address Length</strong></td>
+                            <td><strong>32 bits</strong> (4 Bytes)</td>
+                            <td><strong>128 bits</strong> (16 Bytes)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Address Space</strong></td>
+                            <td>2<sup>32</sup> (&approx; 4.3 Billion — लगभग समाप्त)</td>
+                            <td>2<sup>128</sup> (&approx; 3.4 &times; 10<sup>38</sup> — व्यावहारिक रूप से असीमित)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Notation</strong></td>
+                            <td>Dotted Decimal (<span class="inline-code">192.168.1.1</span>)</td>
+                            <td>Colon Hexadecimal (<span class="inline-code">2001:db8::1</span>)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Header Size</strong></td>
+                            <td>Variable (20 to 60 Bytes) with Checksum</td>
+                            <td>Fixed (<strong>40 Bytes</strong>), Simplified &amp; Faster Routing</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Security (IPsec)</strong></td>
+                            <td>Optional (वैकल्पिक)</td>
+                            <td><strong>Built-in / Mandatory Support</strong> (IPsec अंतर्निहित)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Configuration</strong></td>
+                            <td>Manual या DHCP आवश्यक</td>
+                            <td><strong>SLAAC</strong> (Stateless Auto-Configuration) व DHCPv6</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Broadcast Support</strong></td>
+                            <td>Supported</td>
+                            <td>Not Supported (Multicast व Anycast द्वारा प्रतिस्थापित)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             UNIT 2: SUBNETTING
+             ============================================================ -->
+        <section id="sec-subnet" class="ncert-chapter topic-section">
+            <span class="chapter-badge">Unit 2: Network Partitioning</span>
+            <h2 class="section-title"><i class="fa-solid fa-scissors text-primary-600"></i> Subnetting (Classless / CIDR &amp; Subnet Masking)</h2>
+
+            <div class="definition-box">
+                <span class="definition-label">Formal Definition</span>
+                <strong>Subnetting</strong> किसी एक बड़े IP Network को दो या दो से अधिक छोटे, पृथक उप-नेटवर्कों (<strong>Subnets</strong>) में तार्किक रूप से विभाजित करने की प्रक्रिया है। इसमें IP Address के <em>Host ID</em> भाग से उच्च-क्रम (High-order) के कुछ बिट्स उधार (Borrow) लेकर उन्हें <em>Network Prefix (Subnet ID)</em> के विस्तार में उपयोग किया जाता है।
+            </div>
+            <p><strong>सबनेटिंग क्यों आवश्यक है?</strong> (1) IPv4 एड्रेस की बर्बादी रोकना, (2) बड़े Broadcast Domain को छोटे हिस्सों में बांटकर नेटवर्क ट्रैफिक कम करना, (3) विभागों (जैसे HR, Sales, IT) को अलग-अलग रखकर सुरक्षा बढ़ाना, और (4) राउटिंग को अधिक व्यवस्थित बनाना।</p>
+
+            <h3 class="sub-title">2.1 Subnet Mask, CIDR Notation &amp; Essential Formulae</h3>
+            <div class="definition-box">
+                <span class="definition-label">Formal Definitions</span>
+                • <strong>Subnet Mask:</strong> यह एक 32-bit Binary Bitmask है जिसमें Network/Subnet भाग के लिए लगातार <span class="inline-code">1</span>s और Host भाग के लिए लगातार <span class="inline-code">0</span>s होते हैं। IP Address के साथ <strong>Bitwise AND</strong> ऑपरेशन करके इससे <strong>Network ID</strong> निकाली जाती है।<br>
+                • <strong>CIDR (Classless Inter-Domain Routing):</strong> यह एक आधुनिक Addressing पद्धति है जो निश्चित Class सीमाओं को हटाकर परिवर्तनीय लंबाई वाले Prefix Notation <span class="inline-code">IP_Address / n</span> का उपयोग करती है, जहाँ <span class="inline-code">n</span> कुल Network Bits की सटीक संख्या दर्शाता है।<br>
+                • <strong>FLSM vs. VLSM:</strong> <em>Fixed-Length Subnet Masking (FLSM)</em> में सभी Subnets बराबर आकार के होते हैं, जबकि <em>Variable-Length Subnet Masking (VLSM)</em> में प्रत्येक विभाग की वास्तविक Host आवश्यकता के अनुसार अलग-अलग आकार के Subnets बनाए जाते हैं।
+            </div>
+
+            <!-- Formula Cards -->
+            <div class="formula-grid">
+                <div class="formula-card">
+                    <div class="formula-title">1. Number of Subnets Created</div>
+                    <div class="formula-expr">Subnets = 2<sup><i>s</i></sup></div>
+                    <p class="formula-note">जहाँ <i>s</i> मूल <strong>Host ID</strong> से उधार लिए गए (Borrowed) बिट्स की संख्या है।</p>
+                </div>
+                <div class="formula-card">
+                    <div class="formula-title">2. Usable Hosts per Subnet</div>
+                    <div class="formula-expr">Usable Hosts = 2<sup><i>h</i></sup> &minus; 2</div>
+                    <p class="formula-note">जहाँ <i>h</i> = 32 &minus; CIDR Prefix है। दो पते (<strong>Network ID</strong> व <strong>Broadcast ID</strong>) आरक्षित रहते हैं।</p>
+                </div>
+                <div class="formula-card">
+                    <div class="formula-title">3. Block Size (Subnet Increment)</div>
+                    <div class="formula-expr">Block Size = 256 &minus; Interesting Octet</div>
+                    <p class="formula-note">यह दो क्रमिक Subnets की शुरुआती Network ID के बीच का अंतर (Jump) निर्धारित करता है।</p>
+                </div>
+                <div class="formula-card">
+                    <div class="formula-title">4. Extracting Network ID</div>
+                    <div class="formula-expr">Network ID = IP Address &amp; Subnet Mask</div>
+                    <p class="formula-note">IP Address और Subnet Mask के बीच <strong>Bitwise Logical AND</strong> ऑपरेशन द्वारा ज्ञात किया जाता है।</p>
+                </div>
+            </div>
+
+            <!-- Worked Example: Class C Subnetting -->
+            <div class="example-box">
+                <div class="example-header"><i class="fa-solid fa-pen-to-square"></i> Worked Example: Subnetting Class C Network 192.168.10.0/24 into 4 Equal Subnets</div>
+                <div class="example-body">
+                    <div class="example-step">
+                        <strong>Step 1 — Borrowed Bits (<i>s</i>) ज्ञात करना:</strong> हमें 4 बराबर Subnets बनाने हैं। चूँकि 2<sup><i>s</i></sup> = 4 &rArr; 8-bit Host ID से <strong><i>s</i> = 2 bits</strong> उधार (Borrow) लेने होंगे।
+                    </div>
+                    <div class="example-step">
+                        <strong>Step 2 — नया CIDR Prefix और Subnet Mask:</strong> मूल Prefix = /24 है। अतः नया Prefix = 24 + 2 = <strong>/26</strong> होगा।<br>
+                        अंतिम Octet बाइनरी में <strong>11000000<sub>2</sub> = 128 + 64 = 192</strong> हो जाता है &rArr; नया Subnet Mask = <strong>255.255.255.192</strong>।
+                    </div>
+                    <div class="example-step">
+                        <strong>Step 3 — Block Size और Usable Hosts:</strong> शेष Host Bits <i>h</i> = 32 &minus; 26 = <strong>6 bits</strong>।<br>
+                        • Block Size = 256 &minus; 192 = <strong>64</strong> (अर्थात Subnets 64 के अंतराल पर बनेंगे: 0, 64, 128, 192)।<br>
+                        • प्रति Subnet Usable Hosts = 2<sup>6</sup> &minus; 2 = 64 &minus; 2 = <strong>62 वैध Hosts</strong>।
+                    </div>
+
+                    <div class="ncert-table-wrapper" style="margin: 12px 0 6px 0;">
+                        <table class="ncert-table">
+                            <thead>
+                                <tr>
+                                    <th>Subnet #</th>
+                                    <th>Network ID</th>
+                                    <th>First Usable Host</th>
+                                    <th>Last Usable Host</th>
+                                    <th>Broadcast Address</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Subnet 1</strong></td>
+                                    <td><span class="inline-code">192.168.10.0</span></td>
+                                    <td><span class="inline-code">192.168.10.1</span></td>
+                                    <td><span class="inline-code">192.168.10.62</span></td>
+                                    <td><span class="inline-code">192.168.10.63</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Subnet 2</strong></td>
+                                    <td><span class="inline-code">192.168.10.64</span></td>
+                                    <td><span class="inline-code">192.168.10.65</span></td>
+                                    <td><span class="inline-code">192.168.10.126</span></td>
+                                    <td><span class="inline-code">192.168.10.127</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Subnet 3</strong></td>
+                                    <td><span class="inline-code">192.168.10.128</span></td>
+                                    <td><span class="inline-code">192.168.10.129</span></td>
+                                    <td><span class="inline-code">192.168.10.190</span></td>
+                                    <td><span class="inline-code">192.168.10.191</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Subnet 4</strong></td>
+                                    <td><span class="inline-code">192.168.10.192</span></td>
+                                    <td><span class="inline-code">192.168.10.193</span></td>
+                                    <td><span class="inline-code">192.168.10.254</span></td>
+                                    <td><span class="inline-code">192.168.10.255</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive IPv4 Class & Subnet Calculator -->
+            <div class="terminal-sim">
+                <div class="terminal-header">
+                    <span><i class="fa-solid fa-calculator text-green-400 mr-2"></i>Interactive IPv4 Class &amp; CIDR Subnet Calculator</span>
+                    <span>Enter Any IPv4 Address &amp; Prefix (/8 to /30)</span>
+                </div>
+                <div class="sim-controls">
+                    <label class="text-xs font-bold text-gray-700">IPv4 Address:</label>
+                    <input type="text" id="subIp" class="sim-input w-40" value="192.168.10.75" placeholder="e.g. 192.168.10.75">
+                    <label class="text-xs font-bold text-gray-700">CIDR (/n):</label>
+                    <input type="number" id="subCidr" class="sim-input w-20" value="26" min="8" max="30">
+                    <button class="sim-btn" onclick="calcSubnet()">Calculate Subnet</button>
+                </div>
+                <div id="subOutput" class="terminal-body">IPv4 Address      : 192.168.10.75 /26
+Address Class     : Class C (Private IP - RFC 1918)
+Subnet Mask       : 255.255.255.192
+Network ID        : 192.168.10.64
+Broadcast Address : 192.168.10.127
+Usable Host Range : 192.168.10.65  to  192.168.10.126
+Total Usable Hosts: 62 (Host Bits h = 6)</div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             UNIT 3: ROUTING CONCEPTS, STATIC/DYNAMIC & ALGORITHMS
+             ============================================================ -->
+        <section id="sec-routing" class="ncert-chapter topic-section">
+            <span class="chapter-badge">Unit 3: Network Layer Forwarding</span>
+            <h2 class="section-title"><i class="fa-solid fa-route text-primary-600"></i> Routing Concepts, Static &amp; Dynamic Routing, and Routing Algorithms</h2>
+
+            <h3 class="sub-title">3.1 Routing Concepts</h3>
+            <div class="definition-box">
+                <span class="definition-label">Formal Definition</span>
+                <strong>Routing</strong> नेटवर्क लेयर (<strong>Layer 3</strong>) की वह प्रक्रिया है जिसमें आपस में जुड़े एक या अधिक नेटवर्कों के माध्यम से Source Host से Destination Host तक <strong>IP Packets</strong> को भेजने के लिए सर्वोत्तम मार्ग (<strong>Optimal Path</strong>) का चयन किया जाता है। यह प्रक्रिया Routers में संधारित <strong>Routing Tables</strong> द्वारा निर्देशित होती है।
+            </div>
+            <ul class="ncert-list">
+                <li><strong>Routing vs. Forwarding:</strong> <em>Routing</em> संपूर्ण नेटवर्क का नक्शा बनाकर सबसे अच्छा रास्ता तय करने की प्रक्रिया है (Control Plane), जबकि <em>Forwarding</em> राउटर द्वारा एक इनकमिंग पैकेट को उसकी Routing Table देखकर सही आउटगोइंग पोर्ट पर भेजने की तात्कालिक क्रिया है (Data Plane)।</li>
+                <li><strong>Routing Table:</strong> प्रत्येक राउटर के अंदर एक तालिका होती है जिसमें Destination Network, Subnet Mask, Next-Hop Router IP, Outgoing Interface और <strong>Metric</strong> (रास्ते की लागत जैसे Hop Count, Bandwidth या Delay) दर्ज होती है।</li>
+                <li><strong>Autonomous System (AS):</strong> एक ही प्रशासनिक नियंत्रण (जैसे कोई एक ISP या विश्वविद्यालय) के अधीन आने वाले राउटर्स और नेटवर्कों का समूह। AS के भीतर प्रयुक्त प्रोटोकॉल को <strong>IGP (Interior Gateway Protocol — RIP, OSPF)</strong> और दो अलग-अलग AS के बीच प्रयुक्त प्रोटोकॉल को <strong>EGP (Exterior Gateway Protocol — BGP)</strong> कहते हैं।</li>
+            </ul>
+
+            <h3 class="sub-title">3.2 Static Routing vs. Dynamic Routing</h3>
+            <div class="definition-box">
+                <span class="definition-label">Formal Definitions</span>
+                • <strong>Static Routing:</strong> यह एक गैर-अनुकूली (<strong>Non-Adaptive</strong>) Routing पद्धति है, जिसमें Network Administrator द्वारा Router की Routing Table में सभी मार्ग मैन्युअल रूप से कॉन्फ़िगर किए जाते हैं और Topology बदलने पर भी वे स्थिर रहते हैं।<br>
+                • <strong>Dynamic Routing:</strong> यह एक अनुकूली (<strong>Adaptive</strong>) Routing पद्धति है, जिसमें Routers मानक Routing Protocols (जैसे <strong>RIP, OSPF, BGP</strong>) का उपयोग करके स्वतः ही Topology की जानकारी का आदान-प्रदान करते हैं और वास्तविक समय (Real-time) में सर्वोत्तम मार्ग की गणना व अपडेट करते हैं।
+            </div>
+
+            <div class="ncert-table-wrapper">
+                <table class="ncert-table">
+                    <thead>
+                        <tr>
+                            <th>Basis of Comparison</th>
+                            <th>Static Routing (स्थिर राउटिंग)</th>
+                            <th>Dynamic Routing (गतिशील राउटिंग)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Configuration</strong></td>
+                            <td>नेटवर्क एडमिनिस्ट्रेटर द्वारा <strong>मैन्युअल रूप से</strong> सेट किया जाता है।</td>
+                            <td>राउटिंग प्रोटोकॉल्स द्वारा <strong>स्वचालित (Automatic)</strong> रूप से अपडेट होता है।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Adaptability (Link Failure)</strong></td>
+                            <td>कोई लिंक टूटने पर स्वयं नया रास्ता नहीं ढूँढ सकता।</td>
+                            <td>लिंक फेल होने पर स्वतः वैकल्पिक रास्ता (Re-routing) खोज लेता है।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>CPU &amp; Bandwidth Overhead</strong></td>
+                            <td><strong>न्यूनतम (Lowest)</strong> — कोई अतिरिक्त राउटिंग पैकेट नहीं भेजे जाते।</td>
+                            <td><strong>अधिक</strong> — लगातार अपडेट संदेश और एल्गोरिद्म गणना चलती है।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Security</strong></td>
+                            <td>अधिक सुरक्षित (क्योंकि राउट्स किसी से साझा नहीं किए जाते)।</td>
+                            <td>अपेक्षाकृत कम सुरक्षित (राउटिंग अपडेट्स को Authenticate करना पड़ता है)।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ideal Network Size</strong></td>
+                            <td>छोटे और सरल नेटवर्क (Stub Networks)।</td>
+                            <td>बड़े, जटिल और लगातार बदलने वाले नेटवर्क (इंटरनेट, एंटरप्राइज़ WAN)।</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="sub-title">3.3 Routing Algorithms</h3>
+            <div class="definition-box">
+                <span class="definition-label">Formal Definition</span>
+                <strong>Routing Algorithm</strong> नेटवर्क लेयर सॉफ्टवेयर में प्रयुक्त वह गणितीय निर्णय प्रक्रिया (Mathematical Decision Procedure) है जो पूर्वनिर्धारित <strong>Optimization Metrics</strong> (जैसे न्यूनतम Hop Count, न्यूनतम Delay, अधिकतम Bandwidth या न्यूनतम Cost) के आधार पर आने वाले Packet के लिए सर्वोत्तम आउटगोइंग लाइन तय करती है।
+            </div>
+
+            <!-- SVG Diagram: Distance Vector vs Link State Routing -->
+            <div class="diagram-box">
+                <div class="font-bold text-gray-800 mb-3">Figure 3.1: Distance Vector (Bellman-Ford) vs. Link State (Dijkstra's SPF) Routing</div>
+                <svg viewBox="0 0 760 215" class="w-full max-w-3xl mx-auto h-auto" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <marker id="rtArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                            <path d="M0,0 L0,8 L8,4 z" fill="#1d4ed8"/>
+                        </marker>
+                        <marker id="rtGreen" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                            <path d="M0,0 L0,8 L8,4 z" fill="#16a34a"/>
+                        </marker>
+                    </defs>
+
+                    <!-- Left Panel: Distance Vector -->
+                    <rect x="10" y="8" width="360" height="198" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+                    <text x="190" y="29" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e3a8a">1. Distance Vector Routing (RIP)</text>
+                    <text x="190" y="45" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">"Routing by Rumor" — Shares full table ONLY with neighbors</text>
+
+                    <circle cx="70" cy="110" r="22" fill="#1e3a8a"/>
+                    <text x="70" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">R1</text>
+                    <circle cx="190" cy="110" r="22" fill="#2563eb"/>
+                    <text x="190" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">R2</text>
+                    <circle cx="310" cy="110" r="22" fill="#1e3a8a"/>
+                    <text x="310" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">R3</text>
+
+                    <line x1="94" y1="103" x2="164" y2="103" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#rtArrow)"/>
+                    <line x1="166" y1="117" x2="96" y2="117" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#rtArrow)"/>
+                    <line x1="214" y1="103" x2="284" y2="103" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#rtArrow)"/>
+                    <line x1="286" y1="117" x2="216" y2="117" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#rtArrow)"/>
+
+                    <text x="130" y="95" text-anchor="middle" font-size="9" font-weight="700" fill="#1e40af">Cost = 2</text>
+                    <text x="250" y="95" text-anchor="middle" font-size="9" font-weight="700" fill="#1e40af">Cost = 3</text>
+
+                    <rect x="35" y="148" width="310" height="44" rx="6" fill="#ffffff" stroke="#bfdbfe"/>
+                    <text x="190" y="166" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">Algorithm: Bellman-Ford Equation</text>
+                    <text x="190" y="182" text-anchor="middle" font-size="9.5" fill="#475569">Periodic updates (30s) | Max Hops (RIP) = 15</text>
+
+                    <!-- Right Panel: Link State -->
+                    <rect x="390" y="8" width="360" height="198" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+                    <text x="570" y="29" text-anchor="middle" font-size="12.5" font-weight="800" fill="#166534">2. Link State Routing (OSPF)</text>
+                    <text x="570" y="45" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">"Complete Map" — Floods Link State Info to ALL routers</text>
+
+                    <!-- Mesh graph of 4 routers -->
+                    <line x1="470" y1="88" x2="570" y2="68" stroke="#16a34a" stroke-width="2.5"/>
+                    <line x1="570" y1="68" x2="670" y2="88" stroke="#16a34a" stroke-width="2.5"/>
+                    <line x1="470" y1="88" x2="570" y2="128" stroke="#16a34a" stroke-width="2.5"/>
+                    <line x1="570" y1="128" x2="670" y2="88" stroke="#16a34a" stroke-width="2.5"/>
+                    <line x1="570" y1="68" x2="570" y2="128" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3,2"/>
+
+                    <circle cx="470" cy="88" r="18" fill="#15803d"/>
+                    <text x="470" y="92" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">A</text>
+                    <circle cx="570" cy="68" r="16" fill="#16a34a"/>
+                    <text x="570" y="72" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">B</text>
+                    <circle cx="570" cy="128" r="16" fill="#16a34a"/>
+                    <text x="570" y="132" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">C</text>
+                    <circle cx="670" cy="88" r="18" fill="#15803d"/>
+                    <text x="670" y="92" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">D</text>
+
+                    <text x="515" y="72" font-size="9.5" font-weight="800" fill="#166534">2</text>
+                    <text x="620" y="72" font-size="9.5" font-weight="800" fill="#166534">5</text>
+                    <text x="515" y="120" font-size="9.5" font-weight="800" fill="#166534">1</text>
+                    <text x="620" y="120" font-size="9.5" font-weight="800" fill="#166534">2</text>
+
+                    <rect x="415" y="152" width="310" height="40" rx="6" fill="#ffffff" stroke="#86efac"/>
+                    <text x="570" y="168" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">Algorithm: Dijkstra's Shortest Path First (SPF)</text>
+                    <text x="570" y="183" text-anchor="middle" font-size="9.5" fill="#475569">Shortest Path A &rarr; D: A &rarr; C &rarr; D (Cost = 1 + 2 = 3)</text>
+                </svg>
+            </div>
+
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h4 class="mini-title m-0" style="margin:0;">1. Distance Vector Routing Algorithm (Bellman-Ford)</h4>
+                    <span class="tag-pill">Protocol: RIP (Routing Information Protocol)</span>
+                </div>
+                <div class="definition-box">
+                    <span class="definition-label">Definition</span>
+                    <strong>Distance Vector Routing</strong> एक पुनरावृत्त व वितरित (Iterative &amp; Distributed) एल्गोरिद्म है जो <strong>Bellman-Ford Equation</strong> पर आधारित है। इसमें प्रत्येक Router सभी गंतव्यों तक की न्यूनतम दूरी की एक तालिका (Vector) रखता है और नियमित अंतराल पर अपनी पूरी तालिका केवल अपने सीधे जुड़े पड़ोसी Routers (Directly Connected Neighbors) के साथ साझा करता है।
+                </div>
+                <ul class="ncert-list text-sm m-0">
+                    <li><strong>कार्यप्रणाली:</strong> हर राउटर अपने पड़ोसी से दूरी की जानकारी लेता है और सूत्र <strong>D<sub>x</sub>(y) = min<sub>v</sub> { c(x, v) + D<sub>v</sub>(y) }</strong> से न्यूनतम दूरी निकालता है।</li>
+                    <li><strong>सीमाएँ:</strong> धीमा कन्वर्जेन्स (Slow Convergence) और <strong>Count-to-Infinity</strong> (राउटिंग लूप) समस्या, जिसे Split Horizon और Poison Reverse से कम किया जाता है। RIP में अधिकतम 15 Hops अनुमत हैं (16 = Unreachable)।</li>
+                </ul>
+            </div>
+
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h4 class="mini-title m-0" style="margin:0;">2. Link State Routing Algorithm (Dijkstra's SPF)</h4>
+                    <span class="tag-pill">Protocol: OSPF (Open Shortest Path First)</span>
+                </div>
+                <div class="definition-box">
+                    <span class="definition-label">Definition</span>
+                    <strong>Link State Routing</strong> एक वैश्विक (Global) राउटिंग एल्गोरिद्म है जिसमें प्रत्येक Router अपने निकटतम पड़ोसियों और उनसे जुड़े लिंक की लागत का पता लगाता है, इस जानकारी को <strong>Link State Packets (LSPs / Flooding)</strong> द्वारा पूरे नेटवर्क के सभी Routers को भेजता है, संपूर्ण नेटवर्क का नक्शा (Topology Map) तैयार करता है और फिर <strong>Dijkstra's Shortest Path First (SPF)</strong> एल्गोरिद्म चलाकर सबसे छोटा रास्ता निकालता है।
+                </div>
+                <ul class="ncert-list text-sm m-0">
+                    <li><strong>लाभ:</strong> अत्यंत तेज़ कन्वर्जेन्स (Fast Convergence), कोई Count-to-Infinity समस्या नहीं, और बड़े नेटवर्कों के लिए सर्वश्रेष्ठ। अपडेट केवल तभी भेजे जाते हैं जब कोई लिंक बदलता है (Triggered Updates)।</li>
+                </ul>
+            </div>
+
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h4 class="mini-title m-0" style="margin:0;">3. Path Vector Routing Algorithm</h4>
+                    <span class="tag-pill">Protocol: BGP (Border Gateway Protocol)</span>
+                </div>
+                <div class="definition-box">
+                    <span class="definition-label">Definition</span>
+                    <strong>Path Vector Routing</strong> एक Inter-Domain राउटिंग तकनीक है जिसका उपयोग विभिन्न <strong>Autonomous Systems (AS)</strong> के बीच किया जाता है। इसमें Routing Updates के साथ गंतव्य तक पहुँचने वाले सभी Autonomous Systems का पूरा क्रमित मार्ग (<em>AS-PATH</em>) भेजा जाता है, जिससे वैश्विक इंटरनेट में <strong>Routing Loops</strong> स्वतः रुक जाते हैं।
+                </div>
+                <p class="text-sm m-0">आधुनिक इंटरनेट के विभिन्न ISPs को आपस में जोड़ने के लिए <strong>BGP</strong> का ही उपयोग किया जाता है।</p>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             UNIT 4: SUPPORT PROTOCOLS (ARP, RARP, ICMP, DHCP)
+             ============================================================ -->
+        <section id="sec-netproto" class="ncert-chapter topic-section">
+            <span class="chapter-badge">Unit 4: Core Supporting Protocols</span>
+            <h2 class="section-title"><i class="fa-solid fa-arrows-left-right text-primary-600"></i> ARP, RARP, ICMP &amp; DHCP</h2>
+
+            <!-- ARP -->
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h3 class="sub-title m-0" style="margin:0;">4.1 ARP (Address Resolution Protocol)</h3>
+                    <span class="tag-pill">Maps Known IP &rarr; Unknown MAC</span>
+                </div>
+                <div class="definition-box">
+                    <span class="definition-label">Definition</span>
+                    <strong>Address Resolution Protocol (ARP)</strong> (RFC 826) एक संचार प्रोटोकॉल है जो Network Layer और Data Link Layer की सीमा पर कार्य करता है। इसका उपयोग किसी Local Area Network (LAN) के भीतर ज्ञात 32-bit <strong>IPv4 Address</strong> के संगत अज्ञात 48-bit भौतिक <strong>MAC Address</strong> का गतिशील रूप से पता लगाने (Resolve करने) के लिए किया जाता है।
+                </div>
+                <ol class="ncert-list text-sm m-0">
+                    <li><strong>ARP Request (Broadcast):</strong> जब Host A को Host B का IP पता है लेकिन MAC नहीं, तो वह पूरे LAN में एक <strong>Broadcast</strong> (<span class="inline-code">FF:FF:FF:FF:FF:FF</span>) संदेश भेजता है: <em>"Who has IP 192.168.1.5? Tell 192.168.1.2"</em>।</li>
+                    <li><strong>ARP Reply (Unicast):</strong> केवल Host B (जिसका IP मेल खाता है) सीधे Host A को <strong>Unicast</strong> उत्तर में अपना MAC एड्रेस भेजता है।</li>
+                    <li><strong>ARP Cache:</strong> Host A इस IP-to-MAC जोड़े को अस्थायी रूप से अपनी <strong>ARP Cache Table</strong> में सेव कर लेता है ताकि बार-बार ब्रॉडकास्ट न करना पड़े।</li>
+                </ol>
+            </div>
+
+            <!-- RARP -->
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h3 class="sub-title m-0" style="margin:0;">4.2 RARP (Reverse Address Resolution Protocol)</h3>
+                    <span class="tag-pill">Maps Known MAC &rarr; Unknown IP</span>
+                </div>
+                <div class="definition-box">
+                    <span class="definition-label">Definition</span>
+                    <strong>Reverse Address Resolution Protocol (RARP)</strong> (RFC 903) एक पारंपरिक नेटवर्क प्रोटोकॉल है जिसका उपयोग Diskless Workstations द्वारा अपने ज्ञात भौतिक <strong>MAC Address</strong> को Broadcast करके किसी केंद्रीय RARP Server से अपना तार्किक <strong>IPv4 Address</strong> प्राप्त करने के लिए किया जाता था।
+                </div>
+                <p class="text-sm m-0"><strong>सीमाएँ:</strong> चूँकि RARP केवल स्थानीय LAN पर ब्रॉडकास्ट करता है और राउटर पार नहीं कर सकता (साथ ही यह Subnet Mask या Default Gateway नहीं दे पाता), इसलिए आधुनिक नेटवर्कों में इसे <strong>BOOTP</strong> और फिर <strong>DHCP</strong> द्वारा प्रतिस्थापित कर दिया गया है।</p>
+            </div>
+
+            <!-- ICMP -->
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h3 class="sub-title m-0" style="margin:0;">4.3 ICMP (Internet Control Message Protocol)</h3>
+                    <span class="tag-pill">Layer 3 Diagnostic &amp; Error Reporting</span>
+                </div>
+                <div class="definition-box">
+                    <span class="definition-label">Definition</span>
+                    <strong>Internet Control Message Protocol (ICMP)</strong> (RFC 792) नेटवर्क लेयर पर IP का एक सहायक प्रोटोकॉल है, जो IP Packet की डिलीवरी में कोई समस्या आने पर Source Host को <strong>Diagnostic, Operational Status</strong> तथा <strong>Error-Reporting</strong> संदेश प्रदान करता है।
+                </div>
+                <p class="text-sm mb-2">क्योंकि IP स्वयं एक <em>Best-Effort, Unreliable</em> प्रोटोकॉल है और त्रुटियों की सूचना नहीं देता, इसलिए ICMP इसकी कमी पूरी करता है। इसके दो वर्ग हैं:</p>
+                <ul class="ncert-list text-sm m-0">
+                    <li><strong>1. Error-Reporting Messages:</strong> <em>Destination Unreachable</em>, <em>Time Exceeded</em> (जब TTL = 0 हो जाए), <em>Parameter Problem</em>, <em>Redirect</em>।</li>
+                    <li><strong>2. Query / Diagnostic Messages:</strong> <strong>Echo Request &amp; Echo Reply</strong> जिनका उपयोग प्रसिद्ध नेटवर्क टूल्स <span class="highlight">ping</span> (कनेक्टिविटी जांचने हेतु) और <span class="highlight">traceroute / tracert</span> (पैकेट का पूरा मार्ग देखने हेतु) में किया जाता है।</li>
+                </ul>
+            </div>
+
+            <!-- DHCP -->
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h3 class="sub-title m-0" style="margin:0;">4.4 DHCP (Dynamic Host Configuration Protocol)</h3>
+                    <span class="tag-pill">UDP Ports 67 (Server) &amp; 68 (Client) | DORA Process</span>
+                </div>
+                <div class="definition-box">
+                    <span class="definition-label">Definition</span>
+                    <strong>Dynamic Host Configuration Protocol (DHCP)</strong> (RFC 2131) एक Client-Server नेटवर्क प्रबंधन प्रोटोकॉल है जो नेटवर्क से जुड़ने वाले Client Hosts को स्वचालित रूप से (Automatically) गतिशील <strong>IP Address</strong> के साथ-साथ अन्य आवश्यक पैरामीटर्स—जैसे <strong>Subnet Mask, Default Gateway और DNS Server Address</strong>—एक निश्चित अवधि (Lease Time) के लिए आवंटित करता है।
+                </div>
+
+                <!-- SVG Diagram: DHCP DORA Process -->
+                <div class="diagram-box" style="margin: 14px 0;">
+                    <div class="font-bold text-gray-800 mb-3">Figure 4.1: DHCP 4-Step Handshake — The DORA Process</div>
+                    <svg viewBox="0 0 700 190" class="w-full max-w-2xl mx-auto h-auto" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <marker id="doraR" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                                <path d="M0,0 L0,8 L8,4 z" fill="#1d4ed8"/>
+                            </marker>
+                            <marker id="doraL" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                                <path d="M0,0 L0,8 L8,4 z" fill="#15803d"/>
+                            </marker>
+                        </defs>
+                        <!-- Client & Server Pillars -->
+                        <rect x="35" y="10" width="130" height="36" rx="6" fill="#1e3a8a"/>
+                        <text x="100" y="32" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">DHCP Client</text>
+                        <line x1="100" y1="46" x2="100" y2="180" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="4,3"/>
+
+                        <rect x="535" y="10" width="130" height="36" rx="6" fill="#15803d"/>
+                        <text x="600" y="32" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">DHCP Server</text>
+                        <line x1="600" y1="46" x2="600" y2="180" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="4,3"/>
+
+                        <!-- D: Discover -->
+                        <line x1="104" y1="68" x2="588" y2="68" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#doraR)"/>
+                        <text x="350" y="62" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">1. D — DHCPDISCOVER (Broadcast: "Is any DHCP server available?")</text>
+
+                        <!-- O: Offer -->
+                        <line x1="596" y1="102" x2="112" y2="102" stroke="#15803d" stroke-width="2.5" marker-end="url(#doraL)"/>
+                        <text x="350" y="96" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">2. O — DHCPOFFER (Server offers an IP e.g. 192.168.1.50 + Lease Time)</text>
+
+                        <!-- R: Request -->
+                        <line x1="104" y1="136" x2="588" y2="136" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#doraR)"/>
+                        <text x="350" y="130" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">3. R — DHCPREQUEST (Broadcast: "I accept the offered IP 192.168.1.50")</text>
+
+                        <!-- A: Acknowledge -->
+                        <line x1="596" y1="170" x2="112" y2="170" stroke="#15803d" stroke-width="2.5" marker-end="url(#doraL)"/>
+                        <text x="350" y="164" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">4. A — DHCPACK (Server confirms lease + sends Subnet Mask, Gateway, DNS)</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             UNIT 5: APPLICATION LAYER PROTOCOLS
+             (DNS, HTTP, HTTPS, FTP, SMTP, POP3)
+             ============================================================ -->
+        <section id="sec-appproto" class="ncert-chapter topic-section">
+            <span class="chapter-badge">Unit 5: Application Layer Services</span>
+            <h2 class="section-title"><i class="fa-solid fa-globe text-primary-600"></i> Application Layer Protocols (DNS, HTTP, HTTPS, FTP, SMTP, POP3)</h2>
+
+            <!-- 1. DNS -->
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h3 class="sub-title m-0" style="margin:0;">5.1 DNS (Domain Name System)</h3>
+                    <span class="tag-pill">Port 53 (UDP/TCP) | "Phonebook of the Internet"</span>
+                </div>
+                <div class="definition-box">
+                    <span class="definition-label">Definition</span>
+                    <strong>Domain Name System (DNS)</strong> एक वैश्विक स्तर पर वितरित और पदानुक्रमित (Distributed &amp; Hierarchical) नेमिंग डेटाबेस है, जो मानव द्वारा आसानी से पढ़े जाने वाले <strong>Domain Names</strong> (जैसे <span class="inline-code">www.example.com</span>) को मशीन द्वारा समझने योग्य संख्यात्मक <strong>IP Addresses</strong> (IPv4/IPv6) में अनुवादित करता है।
+                </div>
+                <ul class="ncert-list text-sm m-0">
+                    <li><strong>Hierarchy of DNS Servers:</strong> (1) <strong>Root DNS Server</strong> (<span class="inline-code">.</span>), (2) <strong>TLD (Top-Level Domain) Server</strong> (<span class="inline-code">.com, .org, .edu, .in</span>), तथा (3) <strong>Authoritative Name Server</strong> (जो वेबसाइट का अंतिम IP पता रखता है)।</li>
+                    <li><strong>Resolution Types:</strong> <em>Recursive Query</em> (जहाँ लोकल DNS सर्वर अंतिम IP खुद ढूँढकर क्लाइंट को देता है) और <em>Iterative Query</em> (जहाँ सर्वर अगले बेहतर सर्वर का रेफरल पता देता है)।</li>
+                    <li><strong>Common DNS Records:</strong> <span class="inline-code">A</span> (IPv4), <span class="inline-code">AAAA</span> (IPv6), <span class="inline-code">MX</span> (Mail Server), <span class="inline-code">CNAME</span> (Alias)।</li>
+                </ul>
+            </div>
+
+            <!-- 2. HTTP & HTTPS -->
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h3 class="sub-title m-0" style="margin:0;">5.2 HTTP and HTTPS</h3>
+                    <span class="tag-pill">HTTP: TCP Port 80 | HTTPS: TCP Port 443</span>
+                </div>
+                <div class="definition-box">
+                    <span class="definition-label">Formal Definitions</span>
+                    • <strong>HTTP (Hypertext Transfer Protocol):</strong> यह TCP पर आधारित एक <strong>Stateless, Request-Response</strong> Application Layer प्रोटोकॉल है, जो Web Clients (Browsers) और Web Servers के बीच Hypermedia दस्तावेजों (HTML, CSS, Images, JSON) को सादे टेक्स्ट (<strong>Plaintext</strong>) में स्थानांतरित करने के नियम तय करता है।<br>
+                    • <strong>HTTPS (HTTP Secure):</strong> यह HTTP का सुरक्षित विस्तार है जो <strong>TLS/SSL (Transport Layer Security)</strong> क्रिप्टोग्राफिक प्रोटोकॉल के ऊपर चलता है और X.509 <strong>Digital Certificates</strong> के माध्यम से एंड-टू-एंड <strong>Encryption, Data Integrity</strong> और <strong>Server Authentication</strong> सुनिश्चित करता है।
+                </div>
+                <ul class="ncert-list text-sm m-0">
+                    <li><strong>Key HTTP Methods:</strong> <span class="inline-code">GET</span> (डेटा प्राप्त करना), <span class="inline-code">POST</span> (फॉर्म/नया डेटा भेजना), <span class="inline-code">PUT</span> (डेटा अपडेट करना), <span class="inline-code">DELETE</span> (डेटा हटाना)।</li>
+                    <li><strong>HTTP Status Codes:</strong> <span class="inline-code">200 OK</span> (सफल), <span class="inline-code">301 Moved Permanently</span>, <span class="inline-code">403 Forbidden</span>, <span class="inline-code">404 Not Found</span>, <span class="inline-code">500 Internal Server Error</span>।</li>
+                    <li><strong>Stateless Nature:</strong> HTTP हर रिक्वेस्ट को स्वतंत्र मानता है और पिछली स्थिति याद नहीं रखता (यूज़र लॉगिन याद रखने के लिए <em>Cookies</em> व <em>Sessions</em> का उपयोग होता है)।</li>
+                </ul>
+            </div>
+
+            <!-- 3. FTP -->
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h3 class="sub-title m-0" style="margin:0;">5.3 FTP (File Transfer Protocol)</h3>
+                    <span class="tag-pill">TCP Port 21 (Control) &amp; Port 20 (Data)</span>
+                </div>
+                <div class="definition-box">
+                    <span class="definition-label">Definition</span>
+                    <strong>File Transfer Protocol (FTP)</strong> (RFC 959) TCP पर आधारित एक <strong>Stateful, Client-Server</strong> Application Layer प्रोटोकॉल है, जिसे रिमोट होस्ट्स के बीच फाइलों को विश्वसनीय रूप से Upload और Download करने के लिए <strong>Out-of-Band Dual-Connection Architecture</strong> के साथ बनाया गया है।
+                </div>
+                <ul class="ncert-list text-sm m-0">
+                    <li><strong>Control Connection (Port 21):</strong> पूरे सत्र (Session) के दौरान खुला रहता है और लॉगिन प्रमाण-पत्र व कमांड्स (जैसे <span class="inline-code">USER, PASS, LIST, RETR</span>) भेजता है।</li>
+                    <li><strong>Data Connection (Port 20):</strong> केवल वास्तविक फाइल ट्रांसफर के समय खुलता है और फाइल पूरा होते ही बंद हो जाता है। सुरक्षित संस्करणों के रूप में <strong>FTPS</strong> और <strong>SFTP</strong> (SSH पर आधारित, Port 22) उपयोग किए जाते हैं।</li>
+                </ul>
+            </div>
+
+            <!-- 4. SMTP & POP3 -->
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h3 class="sub-title m-0" style="margin:0;">5.4 Email Protocols: SMTP and POP3</h3>
+                    <span class="tag-pill">SMTP: Port 25/587 (Push) | POP3: Port 110/995 (Pull)</span>
+                </div>
+                <div class="definition-box">
+                    <span class="definition-label">Formal Definitions</span>
+                    • <strong>SMTP (Simple Mail Transfer Protocol):</strong> यह एक Connection-Oriented, टेक्स्ट-आधारित <strong>Push Protocol</strong> (TCP Port 25 / 587) है, जिसका कार्य प्रेषक के Mail Client से Mail Server तक तथा विभिन्न Mail Servers के बीच आउटगोइंग ईमेल संदेशों को भेजना (Transmit एवं Relay करना) है।<br>
+                    • <strong>POP3 (Post Office Protocol Version 3):</strong> यह एक सरल <strong>Pull (Message Access) Protocol</strong> (TCP Port 110; TLS पर 995) है, जो प्राप्तकर्ता के ईमेल क्लाइंट को रिमोट Mail Server पर लॉगिन करके संग्रहीत ईमेल्स को स्थानीय डिवाइस पर Download करने (और सामान्यतः सर्वर से हटाने) की सुविधा देता है।
+                </div>
+                <p class="text-sm m-0"><strong>SMTP बनाम POP3 (एवं IMAP):</strong> ईमेल <em>भेजने</em> के लिए हमेशा <strong>SMTP</strong> उपयोग होता है, जबकि ईमेल <em>प्राप्त करने (पढ़ने)</em> के लिए <strong>POP3</strong> (जो ईमेल डाउनलोड करके सर्वर से हटा देता है, सिंगल डिवाइस के लिए उपयुक्त) या आधुनिक <strong>IMAP (Port 143/993)</strong> (जो ईमेल सर्वर पर ही सिंक रखता है, मल्टी-डिवाइस के लिए उपयुक्त) का प्रयोग किया जाता है।</p>
+            </div>
+
+            <!-- Master Protocol Summary Table -->
+            <h3 class="sub-title">5.5 Master Comparison Table of Essential Protocols &amp; Ports</h3>
+            <div class="ncert-table-wrapper">
+                <table class="ncert-table">
+                    <thead>
+                        <tr>
+                            <th>Protocol</th>
+                            <th>Transport</th>
+                            <th>Default Port(s)</th>
+                            <th>Primary Function</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>DNS</strong></td>
+                            <td>UDP (Query) / TCP (Zone Transfer)</td>
+                            <td><span class="inline-code">53</span></td>
+                            <td>Domain Names को IP Addresses में अनुवादित (Resolve) करता है।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>DHCP</strong></td>
+                            <td>UDP</td>
+                            <td><span class="inline-code">67</span> (Server), <span class="inline-code">68</span> (Client)</td>
+                            <td><strong>DORA Process</strong> द्वारा स्वचालित Dynamic IP व नेटवर्क कॉन्फ़िगरेशन प्रदान करता है।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>HTTP</strong></td>
+                            <td>TCP</td>
+                            <td><span class="inline-code">80</span></td>
+                            <td>बिना एन्क्रिप्शन (Plaintext) के Web Pages का स्थानांतरण करता है।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>HTTPS</strong></td>
+                            <td>TCP + TLS/SSL</td>
+                            <td><span class="inline-code">443</span></td>
+                            <td>Encrypted और Authenticated (सुरक्षित) वेब संचार सुनिश्चित करता है।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>FTP</strong></td>
+                            <td>TCP (Dual Connection)</td>
+                            <td><span class="inline-code">21</span> (Control), <span class="inline-code">20</span> (Data)</td>
+                            <td>क्लाइंट और सर्वर के बीच विश्वसनीय File Upload व Download करता है।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>SMTP</strong></td>
+                            <td>TCP</td>
+                            <td><span class="inline-code">25</span> / <span class="inline-code">587</span></td>
+                            <td>Outgoing Emails भेजने और Relay करने का कार्य (<strong>Push Protocol</strong>)।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>POP3</strong></td>
+                            <td>TCP</td>
+                            <td><span class="inline-code">110</span> (Plain) / <span class="inline-code">995</span> (SSL)</td>
+                            <td>Mail Server से स्थानीय डिवाइस पर ईमेल Download करना (<strong>Pull Protocol</strong>)।</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Interactive Protocol & Port Explorer -->
+            <div class="terminal-sim">
+                <div class="terminal-header">
+                    <span><i class="fa-solid fa-terminal text-blue-400 mr-2"></i>Interactive Protocol &amp; Port Exam Inspector</span>
+                    <span>Select Any Protocol</span>
+                </div>
+                <div class="sim-controls">
+                    <label class="text-xs font-bold text-gray-700">Choose Protocol:</label>
+                    <select id="protoSelect" class="sim-select" onchange="inspectProtocol()">
+                        <option value="ARP">ARP</option>
+                        <option value="RARP">RARP</option>
+                        <option value="ICMP">ICMP</option>
+                        <option value="DHCP">DHCP</option>
+                        <option value="DNS">DNS</option>
+                        <option value="HTTP">HTTP</option>
+                        <option value="HTTPS" selected>HTTPS</option>
+                        <option value="FTP">FTP</option>
+                        <option value="SMTP">SMTP</option>
+                        <option value="POP3">POP3</option>
+                    </select>
+                    <button class="sim-btn" onclick="inspectProtocol()">Inspect Protocol</button>
+                </div>
+                <div id="protoOutput" class="terminal-body">Protocol       : HTTPS (Hypertext Transfer Protocol Secure)
+OSI Layer      : Layer 7 (Application Layer) + TLS/SSL Security
+Transport/Port : TCP | Port 443
+Security       : Encrypted payload + X.509 Digital Certificate Verification
+Exam Key Fact  : Prevents eavesdropping and Man-in-the-Middle attacks on the web.</div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             UNIT 6: NETWORK SECURITY, FIREWALLS, PROXY SERVERS & THREATS
+             ============================================================ -->
+        <section id="sec-security" class="ncert-chapter topic-section">
+            <span class="chapter-badge">Unit 6: Information Assurance &amp; Defense</span>
+            <h2 class="section-title"><i class="fa-solid fa-shield-halved text-primary-600"></i> Network Security Basics, Firewalls, Proxy Servers &amp; Cyber Threats</h2>
+
+            <h3 class="sub-title">6.1 Network Security Basics &amp; The CIA Triad</h3>
+            <div class="definition-box">
+                <span class="definition-label">Formal Definition</span>
+                <strong>Network Security</strong> के अंतर्गत वे सभी सुरक्षा नीतियाँ (Policies), क्रिप्टोग्राफिक तकनीकें (Cryptographic Mechanisms), हार्डवेयर उपकरण तथा सॉफ्टवेयर नियंत्रण शामिल होते हैं, जिनका उद्देश्य कंप्यूटर नेटवर्क और डेटा को अनधिकृत पहुँच (Unauthorized Access), दुरुपयोग, छेड़छाड़ या <strong>Denial of Service</strong> से बचाकर उनकी <strong>Confidentiality, Integrity</strong> और <strong>Availability</strong> सुरक्षित रखना है।
+            </div>
+            <p>नेटवर्क सुरक्षा के तीन मूलभूत स्तंभों को <span class="highlight">CIA Triad</span> कहा जाता है:</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-4">
+                <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                    <h4 class="font-bold text-primary-700 mt-0 mb-1"><i class="fa-solid fa-lock mr-1"></i> 1. Confidentiality (गोपनीयता)</h4>
+                    <p class="text-sm m-0">डेटा केवल अधिकृत (Authorized) व्यक्तियों को ही दिखाई देना चाहिए। इसे <strong>Encryption</strong> (जैसे AES, RSA) और Access Control से प्राप्त किया जाता है।</p>
+                </div>
+                <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                    <h4 class="font-bold text-green-700 mt-0 mb-1"><i class="fa-solid fa-file-shield mr-1"></i> 2. Integrity (अखंडता)</h4>
+                    <p class="text-sm m-0">संचरण या स्टोरेज के दौरान डेटा में कोई अनधिकृत छेड़छाड़ नहीं होनी चाहिए। इसे <strong>Hashing (SHA-256)</strong> व <strong>Digital Signatures</strong> से सुनिश्चित करते हैं।</p>
+                </div>
+                <div class="bg-amber-50 border border-amber-200 rounded-lg p-4">
+                    <h4 class="font-bold text-amber-800 mt-0 mb-1"><i class="fa-solid fa-server mr-1"></i> 3. Availability (उपलब्धता)</h4>
+                    <p class="text-sm m-0">अधिकृत यूज़र्स को जरूरत पड़ने पर सिस्टम और डेटा हमेशा उपलब्ध रहना चाहिए। इसे <strong>Backups, Redundancy</strong> व <strong>DDoS Protection</strong> से बनाए रखते हैं।</p>
+                </div>
+            </div>
+            <p class="text-sm"><strong>अतिरिक्त सिद्धांत:</strong> <em>Authentication</em> (यूज़र की पहचान सत्यापित करना) तथा <em>Non-Repudiation</em> (प्रेषक बाद में यह मुकर न सके कि संदेश उसने नहीं भेजा)।</p>
+
+            <h3 class="sub-title">6.2 Firewalls</h3>
+            <div class="definition-box">
+                <span class="definition-label">Formal Definition</span>
+                <strong>Firewall</strong> एक समर्पित Hardware Appliance या Software-आधारित नेटवर्क सुरक्षा प्रणाली है, जिसे किसी विश्वसनीय आंतरिक नेटवर्क (Trusted Internal Network) और अविश्वसनीय बाहरी नेटवर्क (जैसे Internet) की सीमा (Perimeter) पर स्थापित किया जाता है। यह पूर्वनिर्धारित सुरक्षा नियमों (<strong>Access Control Lists — ACL</strong>) के आधार पर आने-जाने वाले नेटवर्क ट्रैफिक की निगरानी, फ़िल्टरिंग और नियंत्रण करता है।
+            </div>
+
+            <!-- SVG Diagram: Firewall & Proxy Server Architecture -->
+            <div class="diagram-box">
+                <div class="font-bold text-gray-800 mb-3">Figure 6.1: Network Perimeter Defense — Role of Firewall and Proxy Server</div>
+                <svg viewBox="0 0 760 175" class="w-full max-w-3xl mx-auto h-auto" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <marker id="secArr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                            <path d="M0,0 L0,8 L8,4 z" fill="#1e3a8a"/>
+                        </marker>
+                        <marker id="secBlk" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                            <path d="M0,0 L0,8 L8,4 z" fill="#dc2626"/>
+                        </marker>
+                    </defs>
+
+                    <!-- Internal Trusted LAN -->
+                    <rect x="18" y="25" width="165" height="125" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+                    <text x="100" y="48" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534">Trusted Internal LAN</text>
+                    <rect x="42" y="62" width="116" height="28" rx="5" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+                    <text x="100" y="80" text-anchor="middle" font-size="10" font-weight="700" fill="#14532d">Client PCs / Hosts</text>
+                    <rect x="42" y="102" width="116" height="28" rx="5" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+                    <text x="100" y="120" text-anchor="middle" font-size="10" font-weight="700" fill="#14532d">Internal Servers</text>
+
+                    <!-- Proxy Server -->
+                    <rect x="235" y="42" width="128" height="90" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.2"/>
+                    <text x="299" y="75" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">PROXY SERVER</text>
+                    <text x="299" y="95" text-anchor="middle" font-size="9.5" fill="#1e40af">Caching, Anonymity,</text>
+                    <text x="299" y="110" text-anchor="middle" font-size="9.5" fill="#1e40af">URL Content Filter</text>
+
+                    <!-- Firewall Brick Barrier -->
+                    <rect x="418" y="22" width="122" height="130" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+                    <text x="479" y="65" text-anchor="middle" font-size="12.5" font-weight="800" fill="#991b1b">FIREWALL</text>
+                    <text x="479" y="86" text-anchor="middle" font-size="9.5" font-weight="600" fill="#7f1d1d">Allow / Deny Rules</text>
+                    <text x="479" y="103" text-anchor="middle" font-size="9.5" fill="#7f1d1d">(IP, Port, Protocol,</text>
+                    <text x="479" y="118" text-anchor="middle" font-size="9.5" fill="#7f1d1d">Stateful Inspection)</text>
+
+                    <!-- Untrusted Internet -->
+                    <rect x="598" y="25" width="145" height="125" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+                    <text x="670" y="50" text-anchor="middle" font-size="12" font-weight="800" fill="#9a3412">Untrusted Internet</text>
+                    <text x="670" y="78" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">&#10003; Legitimate Traffic</text>
+                    <text x="670" y="112" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">&#10007; Malicious Attacks</text>
+                    <text x="670" y="128" text-anchor="middle" font-size="9" fill="#991b1b">(Blocked at Firewall)</text>
+
+                    <!-- Connections -->
+                    <line x1="183" y1="87" x2="229" y2="87" stroke="#1e3a8a" stroke-width="2.5" marker-end="url(#secArr)"/>
+                    <line x1="363" y1="87" x2="412" y2="87" stroke="#1e3a8a" stroke-width="2.5" marker-end="url(#secArr)"/>
+                    <line x1="540" y1="73" x2="592" y2="73" stroke="#16a34a" stroke-width="2.5" marker-end="url(#secArr)"/>
+                    <line x1="598" y1="112" x2="546" y2="112" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="4,3" marker-end="url(#secBlk)"/>
+                </svg>
+            </div>
+
+            <h4 class="mini-title">Types of Firewalls:</h4>
+            <ul class="ncert-list">
+                <li><strong>1. Packet-Filtering Firewall (Stateless — Layer 3/4):</strong> प्रत्येक पैकेट के हेडर (Source/Destination IP, Port Number, Protocol) को नियम सूची (ACL) से मिलाता है और Allow या Drop करता है। यह बहुत तेज़ है लेकिन पेलोड (Payload) की जांच नहीं करता।</li>
+                <li><strong>2. Stateful Inspection Firewall:</strong> यह सक्रिय कनेक्शनों की स्थिति (State Table) को ट्रैक करता है और केवल वैध स्थापित सत्रों के पैकेट्स को ही अंदर आने देता है।</li>
+                <li><strong>3. Application-Level Gateway (Proxy Firewall — Layer 7):</strong> यह एप्लीकेशन डेटा (जैसे HTTP, FTP कमांड्स) की गहराई से जांच करता है और क्लाइंट व सर्वर के बीच सीधा कनेक्शन नहीं बनने देता।</li>
+                <li><strong>4. Next-Generation Firewall (NGFW):</strong> इसमें Deep Packet Inspection (DPI), Intrusion Prevention System (IPS) और एप्लीकेशन-स्तरीय थ्रेट इंटेलिजेंस एकीकृत होता है।</li>
+            </ul>
+
+            <h3 class="sub-title">6.3 Proxy Servers</h3>
+            <div class="definition-box">
+                <span class="definition-label">Formal Definition</span>
+                <strong>Proxy Server</strong> एक Application-Layer मध्यस्थ (<strong>Intermediary</strong>) सिस्टम है जो Client Hosts या Backend Servers के प्रतिनिधि के रूप में कार्य करता है। यह नेटवर्क रिक्वेस्ट्स को बीच में रोककर उनका मूल्यांकन, <strong>Caching</strong> और Forwarding करता है, जिससे क्लाइंट का वास्तविक <strong>IP Address</strong> छुपा रहता है और संस्थान की Access Policies लागू होती हैं।
+            </div>
+            <ul class="ncert-list">
+                <li><strong>Forward Proxy:</strong> क्लाइंट्स के सामने बैठकर उनकी तरफ से इंटरनेट पर रिक्वेस्ट भेजता है—क्लाइंट का असली IP छुपाता है (Anonymity), बार-बार खुलने वाले वेब पेजों को <strong>Cache</strong> करके स्पीड बढ़ाता है, और अवांछित वेबसाइटों को ब्लॉक (Content Filtering) करता है।</li>
+                <li><strong>Reverse Proxy:</strong> वेब सर्वरों के सामने बैठकर बाहर से आने वाले ट्रैफिक को कई सर्वरों में बांटता है (<strong>Load Balancing</strong>), SSL टर्मिनेशन करता है और मूल सर्वर को सीधे हमलों से बचाता है।</li>
+            </ul>
+
+            <div class="ncert-table-wrapper">
+                <table class="ncert-table">
+                    <thead>
+                        <tr>
+                            <th>Basis</th>
+                            <th>Firewall</th>
+                            <th>Proxy Server</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Primary Role</strong></td>
+                            <td>IP, पोर्ट व प्रोटोकॉल नियमों के आधार पर पूरे नेटवर्क ट्रैफिक को ब्लॉक या अनुमति देना।</td>
+                            <td>क्लाइंट/सर्वर के प्रतिनिधि (Intermediary) के रूप में रिक्वेस्ट फॉरवर्ड करना, कैशिंग और पहचान छिपाना।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>OSI Operating Layer</strong></td>
+                            <td>मुख्यतः Layer 3 &amp; 4 (NGFW में Layer 7 भी)।</td>
+                            <td>मुख्यतः Layer 7 (Application Layer)।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Web Caching &amp; Anonymity</strong></td>
+                            <td>डेटा कैश नहीं करता।</td>
+                            <td>वेब पेजों को Cache करता है और क्लाइंट का IP मास्क करता है।</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="sub-title">6.4 Introduction to Cyber Security Threats and Prevention</h3>
+            <div class="definition-box">
+                <span class="definition-label">Formal Definition</span>
+                <strong>Cyber Security Threat</strong> कोई भी दुर्भावनापूर्ण परिस्थिति, हानिकारक सॉफ्टवेयर (Malicious Payload) या साइबर हमला है जो सिस्टम की कमजोरियों (<strong>Vulnerabilities</strong>) का लाभ उठाकर डिजिटल संपत्तियों एवं नेटवर्क इन्फ्रास्ट्रक्चर की <strong>Confidentiality, Integrity</strong> या <strong>Availability</strong> को नुकसान पहुँचा सकता है।
+            </div>
+
+            <div class="ncert-table-wrapper">
+                <table class="ncert-table">
+                    <thead>
+                        <tr>
+                            <th>Threat Category</th>
+                            <th>Formal Technical Description &amp; Mechanism</th>
+                            <th>Primary Prevention Measures</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Malware</strong><br><small>(Virus, Worm, Trojan, Ransomware, Spyware)</small></td>
+                            <td>• <strong>Virus:</strong> होस्ट फाइल से जुड़कर फैलता है।<br>• <strong>Worm:</strong> बिना होस्ट फाइल के नेटवर्क में स्वतः अपनी कॉपी फैलाता है।<br>• <strong>Trojan Horse:</strong> उपयोगी सॉफ्टवेयर का रूप धारण कर बैकडोर खोलता है।<br>• <strong>Ransomware:</strong> यूज़र की फाइलों को Encrypt करके फिरौती माँगता है।<br>• <strong>Spyware:</strong> गुप्त रूप से कीस्ट्रोक/गतिविधि चुराता है।</td>
+                            <td>अपडेटेड Antivirus / EDR, केवल आधिकारिक स्रोतों से सॉफ्टवेयर डाउनलोड करना, नियमित ऑफलाइन बैकअप (3-2-1 Rule)।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Phishing &amp; Social Engineering</strong></td>
+                            <td>वैध संस्थान (बैंक/कंपनी) का नकली ईमेल, SMS या वेबसाइट बनाकर यूज़र को धोखे से पासवर्ड, OTP या कार्ड विवरण देने के लिए प्रेरित करना।</td>
+                            <td>URL/HTTPS सर्टिफिकेट जांचना, अज्ञात लिंक/अटैचमेंट न खोलना, Multi-Factor Authentication (MFA) और यूज़र जागरूकता।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. DoS &amp; DDoS Attack</strong><br><small>(Denial of Service)</small></td>
+                            <td>लक्षित सर्वर पर लाखों नकली रिक्वेस्ट्स (अक्सर Botnets द्वारा) की बाढ़ लाकर उसकी बैंडविड्थ और CPU को ठप्प कर देना ताकि वैध यूज़र सेवा न ले सकें।</td>
+                            <td>Rate Limiting, DDoS Mitigation Services (CDN/WAF), Firewall ट्रैफिक फ़िल्टरिंग व Load Balancers।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4. Man-in-the-Middle (MitM) &amp; Sniffing</strong></td>
+                            <td>हमलावर असुरक्षित नेटवर्क (जैसे Public Wi-Fi) में Sender और Receiver के बीच गुप्त रूप से घुसकर डेटा को सुनता (Eavesdropping) या बदल देता है।</td>
+                            <td>एंड-टू-एंड एन्क्रिप्शन (<strong>HTTPS / TLS</strong>), असुरक्षित Wi-Fi पर <strong>VPN</strong> का उपयोग, और मजबूत WPA3 Wi-Fi सुरक्षा।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>5. SQL Injection &amp; Spoofing</strong></td>
+                            <td>• <strong>SQL Injection:</strong> वेब फॉर्म में दुर्भावनापूर्ण SQL कोड डालकर डेटाबेस से गोपनीय डेटा चुराना।<br>• <strong>IP / ARP Spoofing:</strong> नकली IP या MAC पता दिखाकर नेटवर्क को धोखा देना।</td>
+                            <td>Parameterized Queries / Input Validation, Web Application Firewall (WAF), और Packet Filtering।</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="ncert-box ncert-tip">
+                <div class="ncert-box-title text-green-800"><i class="fa-solid fa-check-double"></i> Ultimate Revision Checklist (Unit III DCCN)</div>
+                <ul class="ncert-list text-sm m-0">
+                    <li><strong>IPv4 vs IPv6:</strong> IPv4 = 32-bit Dotted Decimal (Classes A–E); IPv6 = 128-bit Colon Hexadecimal (Built-in IPsec, Broadcast नहीं होता)।</li>
+                    <li><strong>Subnetting Formulae:</strong> Subnets = 2<sup><i>s</i></sup> | Usable Hosts = 2<sup><i>h</i></sup> &minus; 2 | Block Size = 256 &minus; Mask Octet।</li>
+                    <li><strong>Routing Algorithms:</strong> Distance Vector (Bellman-Ford &rarr; RIP), Link State (Dijkstra SPF &rarr; OSPF), Path Vector (BGP)।</li>
+                    <li><strong>Support Protocols:</strong> ARP (IP&rarr;MAC), RARP (MAC&rarr;IP), ICMP (Ping/Errors), DHCP (DORA: Discover-Offer-Request-Ack)।</li>
+                    <li><strong>Application Protocols:</strong> DNS (53), HTTP (80), HTTPS (443), FTP (21/20), SMTP (25/587 Push), POP3 (110 Pull)।</li>
+                    <li><strong>Security:</strong> CIA Triad (Confidentiality, Integrity, Availability), Firewalls (Traffic Filter), Proxy Servers (Intermediary/Cache), तथा Malware, Phishing, DDoS व MitM से बचाव।</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="w-full mt-12 pt-6 border-t border-gray-300 text-center pb-8">
+            <p class="text-gray-700 font-semibold text-lg m-0 flex items-center justify-center">
+                <i class="fa-solid fa-laptop-code text-primary-600 mr-2"></i> Author: Aakash Sen | BitVedas Study Portal
+            </p>
+        </footer>
+
+    </main>
+
+    <script>
+        // Sticky Topic Navigation Filter
+        function selectTopic(sectionId, btnElement) {
+            const buttons = document.querySelectorAll('.topic-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+
+            const sections = document.querySelectorAll('.topic-section');
+
+            if (sectionId === 'all') {
+                sections.forEach(sec => sec.style.display = 'block');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                sections.forEach(sec => {
+                    sec.style.display = (sec.id === sectionId) ? 'block' : 'none';
+                });
+                const target = document.getElementById(sectionId);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        }
+
+        // Interactive IPv4 Class & CIDR Subnet Calculator
+        function calcSubnet() {
+            const ipStr = document.getElementById('subIp').value.trim();
+            const cidr = parseInt(document.getElementById('subCidr').value, 10);
+            const out = document.getElementById('subOutput');
+
+            const parts = ipStr.split('.');
+            if (parts.length !== 4 || parts.some(p => p === '' || isNaN(p) || Number(p) < 0 || Number(p) > 255 || !/^\d+$/.test(p))) {
+                out.innerText = "Error: Please enter a valid IPv4 address (e.g., 192.168.10.75). Each octet must be 0–255.";
+                return;
+            }
+            if (isNaN(cidr) || cidr < 8 || cidr > 30) {
+                out.innerText = "Error: Please enter a valid CIDR prefix between 8 and 30.";
+                return;
+            }
+
+            const octets = parts.map(Number);
+            const ipInt = (((octets[0] << 24) | (octets[1] << 16) | (octets[2] << 8) | octets[3]) >>> 0);
+            const maskInt = (cidr === 0) ? 0 : ((0xFFFFFFFF << (32 - cidr)) >>> 0);
+            const netInt = (ipInt & maskInt) >>> 0;
+            const bcastInt = (netInt | (~maskInt >>> 0)) >>> 0;
+
+            const intToIp = (n) => [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join('.');
+
+            // Determine Class & Private/Public note
+            let cls = "Class E (Experimental)";
+            if (octets[0] >= 1 && octets[0] <= 126) cls = "Class A";
+            else if (octets[0] === 127) cls = "Loopback Reserved (127.x.x.x)";
+            else if (octets[0] >= 128 && octets[0] <= 191) cls = "Class B";
+            else if (octets[0] >= 192 && octets[0] <= 223) cls = "Class C";
+            else if (octets[0] >= 224 && octets[0] <= 239) cls = "Class D (Multicast)";
+            else if (octets[0] === 0) cls = "Reserved (0.x.x.x)";
+
+            let scope = "Public IP";
+            if (octets[0] === 10 || (octets[0] === 172 && octets[1] >= 16 && octets[1] <= 31) || (octets[0] === 192 && octets[1] === 168)) {
+                scope = "Private IP - RFC 1918";
+            } else if (octets[0] === 127) {
+                scope = "Localhost Loopback";
+            }
+
+            const hostBits = 32 - cidr;
+            const usableHosts = Math.pow(2, hostBits) - 2;
+            const firstHost = intToIp((netInt + 1) >>> 0);
+            const lastHost = intToIp((bcastInt - 1) >>> 0);
+
+            out.innerText =
+`IPv4 Address      : ${ipStr} /${cidr}
+Address Class     : ${cls} (${scope})
+Subnet Mask       : ${intToIp(maskInt)}
+Network ID        : ${intToIp(netInt)}
+Broadcast Address : ${intToIp(bcastInt)}
+Usable Host Range : ${firstHost}  to  ${lastHost}
+Total Usable Hosts: ${usableHosts.toLocaleString()} (Host Bits h = ${hostBits})`;
+        }
+
+        // Interactive Protocol & Port Explorer
+        function inspectProtocol() {
+            const p = document.getElementById('protoSelect').value;
+            const out = document.getElementById('protoOutput');
+
+            const info = {
+                ARP:
+`Protocol       : ARP (Address Resolution Protocol)
+OSI Layer      : Layer 2 / Layer 3 Boundary
+Mechanism      : Broadcast Request -> Unicast Reply (Cached in ARP Table)
+Exam Key Fact  : Resolves a known IPv4 Address into an unknown 48-bit MAC Address.`,
+                RARP:
+`Protocol       : RARP (Reverse Address Resolution Protocol)
+OSI Layer      : Layer 2 / Layer 3 Boundary
+Mechanism      : Diskless client broadcasts its MAC to learn its IPv4 address
+Exam Key Fact  : Obsolete today; replaced by BOOTP and DHCP.`,
+                ICMP:
+`Protocol       : ICMP (Internet Control Message Protocol)
+OSI Layer      : Layer 3 (Network Layer, encapsulated inside IP)
+Mechanism      : Error Reporting (Time Exceeded, Unreachable) & Echo Queries
+Exam Key Fact  : Powers network diagnostic tools 'ping' and 'traceroute'.`,
+                DHCP:
+`Protocol       : DHCP (Dynamic Host Configuration Protocol)
+OSI Layer      : Layer 7 (Application Layer)
+Transport/Port : UDP | Port 67 (Server) & Port 68 (Client)
+Mechanism      : 4-Step DORA Process (Discover -> Offer -> Request -> Acknowledge)
+Exam Key Fact  : Automatically assigns IP, Subnet Mask, Default Gateway & DNS.`,
+                DNS:
+`Protocol       : DNS (Domain Name System)
+OSI Layer      : Layer 7 (Application Layer)
+Transport/Port : UDP (Queries) & TCP (Zone Transfers) | Port 53
+Hierarchy      : Root Server -> TLD Server -> Authoritative Name Server
+Exam Key Fact  : Translates human-readable domain names into IP addresses.`,
+                HTTP:
+`Protocol       : HTTP (Hypertext Transfer Protocol)
+OSI Layer      : Layer 7 (Application Layer)
+Transport/Port : TCP | Port 80
+Nature         : Stateless, Plaintext Request-Response Protocol (GET, POST, PUT)
+Exam Key Fact  : Foundation of data communication on the World Wide Web.`,
+                HTTPS:
+`Protocol       : HTTPS (Hypertext Transfer Protocol Secure)
+OSI Layer      : Layer 7 (Application Layer) + TLS/SSL Security
+Transport/Port : TCP | Port 443
+Security       : Encrypted payload + X.509 Digital Certificate Verification
+Exam Key Fact  : Prevents eavesdropping and Man-in-the-Middle attacks on the web.`,
+                FTP:
+`Protocol       : FTP (File Transfer Protocol)
+OSI Layer      : Layer 7 (Application Layer)
+Transport/Port : TCP | Port 21 (Control Connection) & Port 20 (Data Connection)
+Nature         : Stateful Out-of-Band Dual-Connection File Transfer
+Exam Key Fact  : Control connection stays open; Data connection opens per file.`,
+                SMTP:
+`Protocol       : SMTP (Simple Mail Transfer Protocol)
+OSI Layer      : Layer 7 (Application Layer)
+Transport/Port : TCP | Port 25 (Relay) / Port 587 (Client Submission)
+Direction      : PUSH Protocol (Sending & Relaying Outgoing Emails)
+Exam Key Fact  : Used strictly for sending mail, never for retrieving mail.`,
+                POP3:
+`Protocol       : POP3 (Post Office Protocol Version 3)
+OSI Layer      : Layer 7 (Application Layer)
+Transport/Port : TCP | Port 110 (Plaintext) / Port 995 (POP3S over TLS)
+Direction      : PULL Protocol (Retrieving Emails from Mail Server)
+Exam Key Fact  : Downloads emails locally and typically deletes them from server.`
+            };
+
+            out.innerText = info[p] || "";
+        }
+    </script>
+</body>
+</html>

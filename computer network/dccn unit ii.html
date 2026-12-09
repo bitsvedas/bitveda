@@ -1,0 +1,1923 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSI Model, TCP/IP, Signals, Switching, Multiplexing &amp; Error Control - Detailed Notes</title>
+    <!-- Google Fonts: Cascadia Code, Inter (English UI), Noto Sans Devanagari (Hindi) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cascadia+Code:wght@400;600&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { 50: '#eff6ff', 100: '#dbeafe', 600: '#1976d2', 700: '#1565c0', 800: '#1e40af' }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1976d2;
+            --accent: #d32f2f;
+            --bg-body: #f1f5f9;
+            --bg-page: #ffffff;
+            --text-main: #1e293b;
+            --code-bg: #1e1e1e;
+            --highlight-yellow: #fef08a;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+        }
+
+        .ncert-chapter {
+            background-color: var(--bg-page);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            padding: 35px 40px;
+            margin-bottom: 35px;
+            position: relative;
+            scroll-margin-top: 145px;
+        }
+
+        .chapter-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #1976d2, #0d47a1);
+            color: white;
+            font-weight: 700;
+            font-size: 0.82rem;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        h2.section-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #0f172a;
+            border-bottom: 3px solid #1976d2;
+            padding-bottom: 10px;
+            margin-top: 0;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h3.sub-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #b91c1c;
+            margin-top: 28px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        h4.mini-title {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: #1e40af;
+            margin-top: 18px;
+            margin-bottom: 8px;
+        }
+
+        p {
+            margin-top: 0;
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+
+        ul.ncert-list, ol.ncert-list {
+            padding-left: 24px;
+            margin-bottom: 18px;
+        }
+
+        ul.ncert-list li {
+            list-style-type: disc;
+            margin-bottom: 8px;
+        }
+
+        ol.ncert-list li {
+            list-style-type: decimal;
+            margin-bottom: 8px;
+        }
+
+        .highlight {
+            background-color: var(--highlight-yellow);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #000;
+        }
+
+        .inline-code {
+            font-family: 'Cascadia Code', Consolas, monospace;
+            background-color: #f1f5f9;
+            color: #c026d3;
+            border: 1px solid #cbd5e1;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        /* Technical / Formula / Example Block - Cascadia Code (Strictly English) */
+        .code-block {
+            font-family: 'Cascadia Code', Consolas, monospace;
+            font-size: 0.93rem;
+            color: #e2e8f0;
+            background-color: var(--code-bg);
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin: 16px 0;
+            line-height: 1.65;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            border-left: 5px solid #38bdf8;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.14);
+        }
+
+        .code-comment {
+            color: #6a9955;
+        }
+
+        /* Formal Academic English Definition Box */
+        .definition-box {
+            background: linear-gradient(to right, #f8fafc, #ffffff);
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid #1e3a8a;
+            border-radius: 6px;
+            padding: 12px 16px;
+            margin: 10px 0 16px 0;
+            font-size: 0.94rem;
+            color: #0f172a;
+            line-height: 1.65;
+        }
+
+        .definition-label {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            color: #1e3a8a;
+            background-color: #dbeafe;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        /* Academic Formula Cards (Replaces code-block for formulas) */
+        .formula-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 14px;
+            margin: 18px 0;
+        }
+
+        .formula-card {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-top: 3px solid #1976d2;
+            border-radius: 8px;
+            padding: 14px 16px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        }
+
+        .formula-title {
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: #475569;
+            margin-bottom: 6px;
+        }
+
+        .formula-expr {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: #0f172a;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 8px 12px;
+            margin-bottom: 6px;
+            text-align: center;
+        }
+
+        .formula-note {
+            font-size: 0.82rem;
+            color: #475569;
+            margin: 0;
+            line-height: 1.45;
+        }
+
+        /* Academic Worked Example Box (Replaces code-block for CRC & Hamming) */
+        .example-box {
+            background: #ffffff;
+            border: 1px solid #bfdbfe;
+            border-radius: 10px;
+            margin: 16px 0;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(30, 58, 138, 0.06);
+        }
+
+        .example-header {
+            background: linear-gradient(135deg, #eff6ff, #dbeafe);
+            border-bottom: 1px solid #bfdbfe;
+            padding: 10px 16px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #1e3a8a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .example-body {
+            padding: 16px 18px;
+            font-size: 0.93rem;
+            color: #1e293b;
+        }
+
+        .example-step {
+            padding: 8px 12px;
+            margin-bottom: 10px;
+            background: #f8fafc;
+            border-left: 3px solid #2563eb;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .example-result {
+            padding: 10px 14px;
+            background: #f0fdf4;
+            border: 1px solid #86efac;
+            border-left: 4px solid #16a34a;
+            border-radius: 6px;
+            font-weight: 600;
+            color: #166534;
+            margin-top: 10px;
+        }
+
+        /* Bit Layout Table for Hamming Code */
+        .bit-table {
+            width: 100%;
+            max-width: 520px;
+            margin: 12px auto;
+            border-collapse: collapse;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .bit-table th, .bit-table td {
+            border: 1px solid #94a3b8;
+            padding: 7px 10px;
+        }
+
+        .bit-table th {
+            background: #1e293b;
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .bit-parity {
+            background: #fef08a;
+            color: #854d0e;
+            font-weight: 800;
+        }
+
+        .bit-data {
+            background: #eff6ff;
+            color: #1e3a8a;
+            font-weight: 700;
+        }
+
+        /* NCERT Special Callout Boxes */
+        .ncert-box {
+            border-radius: 8px;
+            padding: 18px 22px;
+            margin: 22px 0;
+            border-left: 5px solid;
+        }
+
+        .ncert-think {
+            background-color: #eff6ff;
+            border-color: #2563eb;
+        }
+
+        .ncert-important {
+            background-color: #fef2f2;
+            border-color: #dc2626;
+        }
+
+        .ncert-tip {
+            background-color: #f0fdf4;
+            border-color: #16a34a;
+        }
+
+        .ncert-box-title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Tables */
+        .ncert-table-wrapper {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        table.ncert-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.94rem;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        table.ncert-table th {
+            background-color: #1e3a8a;
+            color: white;
+            font-weight: 600;
+            padding: 12px 15px;
+            text-align: left;
+            border: 1px solid #1e3a8a;
+        }
+
+        table.ncert-table td {
+            padding: 12px 15px;
+            border: 1px solid #cbd5e1;
+            color: #1e293b;
+            vertical-align: top;
+        }
+
+        table.ncert-table tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        /* Diagram Box */
+        .diagram-box {
+            background: #f8fafc;
+            border: 2px dashed #94a3b8;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        /* Detail Cards */
+        .detail-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin: 18px 0;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+
+        .detail-card-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+        }
+
+        .tag-pill {
+            font-family: 'Cascadia Code', monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            background: #dbeafe;
+            color: #1e40af;
+            border: 1px solid #93c5fd;
+        }
+
+        /* Sticky Topic Navigation Bar */
+        .topic-nav-bar {
+            position: sticky;
+            top: 64px;
+            z-index: 40;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid #cbd5e1;
+            padding: 12px 16px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .topic-btn {
+            padding: 7px 14px;
+            border-radius: 9999px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            border: 2px solid #cbd5e1;
+            background-color: #ffffff;
+            color: #334155;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .topic-btn:hover {
+            border-color: #1976d2;
+            color: #1976d2;
+            background-color: #eff6ff;
+            transform: translateY(-1px);
+        }
+
+        .topic-btn.active {
+            background: linear-gradient(135deg, #1976d2, #1e40af);
+            color: #ffffff;
+            border-color: #1976d2;
+            box-shadow: 0 4px 10px rgba(25, 118, 210, 0.3);
+        }
+
+        /* Interactive Simulator Box */
+        .terminal-sim {
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 22px 0;
+        }
+
+        .terminal-header {
+            background-color: #1e293b;
+            padding: 10px 16px;
+            color: #94a3b8;
+            font-size: 0.86rem;
+            font-weight: 600;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .terminal-body {
+            padding: 18px;
+            color: #4ade80;
+            font-family: 'Cascadia Code', monospace;
+            font-size: 0.92rem;
+            white-space: pre-wrap;
+            line-height: 1.65;
+        }
+
+        .sim-controls {
+            background: #f8fafc;
+            padding: 14px 18px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .sim-input, .sim-select {
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-family: 'Cascadia Code', monospace;
+            font-size: 0.9rem;
+            color: #0f172a;
+            background: white;
+        }
+
+        .sim-btn {
+            background-color: #16a34a;
+            color: white;
+            border: none;
+            padding: 7px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+
+        .sim-btn:hover {
+            background-color: #15803d;
+        }
+
+        @media (max-width: 768px) {
+            .ncert-chapter {
+                padding: 20px 16px;
+            }
+            .detail-card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BitVedas Sticky Header -->
+    <header class="bg-white shadow-sm w-full sticky top-0 z-50 px-4 sm:px-6 lg:px-8 border-b">
+        <div class="max-w-7xl mx-auto flex justify-between items-center h-16">
+            <a href="https://bitsvedas.github.io/bitveda/" target="_blank" class="flex items-center cursor-pointer hover:opacity-80 transition" style="text-decoration: none;">
+                <i class="fa-solid fa-book-open-reader text-primary-600 text-3xl mr-3"></i>
+                <span class="font-bold text-2xl text-gray-900 tracking-tight">BitVedas</span>
+            </a>
+            
+            <div class="flex items-center space-x-4">
+                <a href="https://bitsvedas.github.io/bitveda/" target="_blank" class="text-gray-600 hover:text-primary-600 font-medium transition" style="text-decoration: none;">Home</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sticky Topic Navigation Buttons -->
+    <nav class="topic-nav-bar">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-2">
+            <button onclick="selectTopic('all', this)" class="topic-btn active">
+                <i class="fa-solid fa-layer-group"></i> All Topics
+            </button>
+            <button onclick="selectTopic('sec-osi', this)" class="topic-btn">
+                <i class="fa-solid fa-bars-staggered"></i> OSI Model
+            </button>
+            <button onclick="selectTopic('sec-tcpip', this)" class="topic-btn">
+                <i class="fa-solid fa-scale-balanced"></i> TCP/IP &amp; Comparison
+            </button>
+            <button onclick="selectTopic('sec-signals', this)" class="topic-btn">
+                <i class="fa-solid fa-wave-square"></i> Signals &amp; Bandwidth
+            </button>
+            <button onclick="selectTopic('sec-switching', this)" class="topic-btn">
+                <i class="fa-solid fa-shuffle"></i> Switching
+            </button>
+            <button onclick="selectTopic('sec-multiplexing', this)" class="topic-btn">
+                <i class="fa-solid fa-code-merge"></i> Multiplexing
+            </button>
+            <button onclick="selectTopic('sec-errors', this)" class="topic-btn">
+                <i class="fa-solid fa-shield-virus"></i> Error Control
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="max-w-5xl mx-auto px-4 pb-12">
+
+        <!-- Title Banner -->
+        <div class="text-center mb-10 pb-8 border-b border-gray-300">
+            <span class="bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Data Communication &amp; Computer Networks — Unit II</span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-primary-700 mt-3 mb-3 tracking-tight">Network Models, Data Transmission &amp; Error Control</h1>
+            <p class="text-gray-600 text-lg max-w-3xl mx-auto m-0">संपूर्ण NCERT और विश्वविद्यालय स्तरीय हिंदी नोट्स — OSI एवं TCP/IP मॉडल, सिग्नल्स व बैंडविड्थ, स्विचिंग, मल्टीप्लेक्सिंग, तथा Error Detection व Correction (CRC, Checksum, Hamming Code) के डायग्राम्स और इंटरैक्टिव टूल्स के साथ।</p>
+        </div>
+
+        <!-- ============================================================
+             UNIT 1: OSI REFERENCE MODEL & FUNCTIONS OF ALL 7 LAYERS
+             ============================================================ -->
+        <section id="sec-osi" class="ncert-chapter topic-section">
+            <span class="chapter-badge">Unit 1: Network Architecture</span>
+            <h2 class="section-title"><i class="fa-solid fa-bars-staggered text-primary-600"></i> OSI Reference Model &amp; Functions of All Seven Layers</h2>
+
+            <h3 class="sub-title">1.1 Introduction to the OSI Model</h3>
+            <div class="definition-box">
+                <span class="definition-label">Formal Definition</span>
+                The <strong>Open Systems Interconnection (OSI) Reference Model</strong>, standardized by the <strong>International Organization for Standardization (ISO)</strong> in 1984 (ISO/IEC 7498), is a layered architectural framework that partitions network communication functions into seven distinct abstraction layers to enable interoperability between heterogeneous computing systems.
+            </div>
+            <p>यह एक <strong>वैचारिक संदर्भ मॉडल (Conceptual Reference Model)</strong> है जो यह स्पष्ट करता है कि किसी कंप्यूटर नेटवर्क में प्रेषक (Sender) के एप्लीकेशन से डेटा <strong>Encapsulation</strong> की प्रक्रिया द्वारा <strong>7 लेयर्स</strong> से गुजरकर भौतिक माध्यम पर जाता है और प्राप्तकर्ता (Receiver) पर <strong>Decapsulation</strong> द्वारा मूल रूप में प्राप्त होता है।</p>
+            <ul class="ncert-list">
+                <li><strong>Upper Layers (Software / Host Layers — Layers 7, 6, 5):</strong> Application, Presentation और Session लेयर्स मुख्यतः यूज़र सॉफ्टवेयर, डेटा प्रस्तुति और सत्र प्रबंधन से संबंधित होती हैं।</li>
+                <li><strong>Heart of OSI (Layer 4):</strong> Transport Layer को OSI मॉडल का हृदय कहा जाता है क्योंकि यह ऊपरी होस्ट लेयर्स और निचली नेटवर्क सपोर्ट लेयर्स को जोड़ती है।</li>
+                <li><strong>Lower Layers (Hardware / Media Layers — Layers 3, 2, 1):</strong> Network, Data Link और Physical लेयर्स डेटा के भौतिक संचरण, फ्रेमिंग और राउटिंग का कार्य करती हैं।</li>
+            </ul>
+
+            <!-- NEW SVG Diagram: Complete OSI 7-Layer Architecture with Encapsulation & Decapsulation -->
+            <div class="diagram-box">
+                <div class="font-bold text-gray-800 mb-3">Figure 1.1: OSI 7-Layer Reference Model — Encapsulation, Peer-to-Peer Protocols &amp; Decapsulation</div>
+                <svg viewBox="0 0 780 395" class="w-full max-w-3xl mx-auto h-auto" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <marker id="osiDown" markerWidth="8" markerHeight="8" refX="4" refY="7" orient="auto">
+                            <path d="M0,0 L8,0 L4,8 z" fill="#dc2626"/>
+                        </marker>
+                        <marker id="osiUp" markerWidth="8" markerHeight="8" refX="4" refY="1" orient="auto">
+                            <path d="M0,8 L8,8 L4,0 z" fill="#16a34a"/>
+                        </marker>
+                        <marker id="osiRight" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                            <path d="M0,0 L0,8 L8,4 z" fill="#1e3a8a"/>
+                        </marker>
+                    </defs>
+
+                    <!-- Column Headers -->
+                    <text x="175" y="22" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#1e3a8a">SENDER HOST (Encapsulation)</text>
+                    <text x="390" y="22" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#475569">PDU / Virtual Peer Link</text>
+                    <text x="605" y="22" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#15803d">RECEIVER HOST (Decapsulation)</text>
+
+                    <!-- Left Encapsulation Vertical Arrow -->
+                    <line x1="42" y1="45" x2="42" y2="310" stroke="#dc2626" stroke-width="3" marker-end="url(#osiDown)"/>
+                    <text x="27" y="178" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c" transform="rotate(-90 27 178)">Encapsulation (Headers Added)</text>
+
+                    <!-- Right Decapsulation Vertical Arrow -->
+                    <line x1="738" y1="310" x2="738" y2="45" stroke="#16a34a" stroke-width="3" marker-end="url(#osiUp)"/>
+                    <text x="755" y="178" text-anchor="middle" font-size="11" font-weight="800" fill="#15803d" transform="rotate(90 755 178)">Decapsulation (Headers Removed)</text>
+
+                    <!-- Layer 7 -->
+                    <rect x="65" y="34" width="220" height="34" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+                    <text x="175" y="55" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">7. Application Layer</text>
+                    <line x1="285" y1="51" x2="495" y2="51" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,4"/>
+                    <rect x="352" y="40" width="76" height="22" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
+                    <text x="390" y="55" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">Data</text>
+                    <rect x="495" y="34" width="220" height="34" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+                    <text x="605" y="55" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">7. Application Layer</text>
+
+                    <!-- Layer 6 -->
+                    <rect x="65" y="74" width="220" height="34" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+                    <text x="175" y="95" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">6. Presentation Layer</text>
+                    <line x1="285" y1="91" x2="495" y2="91" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,4"/>
+                    <rect x="352" y="80" width="76" height="22" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
+                    <text x="390" y="95" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">Data</text>
+                    <rect x="495" y="74" width="220" height="34" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+                    <text x="605" y="95" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">6. Presentation Layer</text>
+
+                    <!-- Layer 5 -->
+                    <rect x="65" y="114" width="220" height="34" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+                    <text x="175" y="135" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">5. Session Layer</text>
+                    <line x1="285" y1="131" x2="495" y2="131" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,4"/>
+                    <rect x="352" y="120" width="76" height="22" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
+                    <text x="390" y="135" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">Data</text>
+                    <rect x="495" y="114" width="220" height="34" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+                    <text x="605" y="135" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">5. Session Layer</text>
+
+                    <!-- Layer 4 -->
+                    <rect x="65" y="156" width="220" height="36" rx="5" fill="#fef08a" stroke="#ca8a04" stroke-width="2.2"/>
+                    <text x="175" y="178" text-anchor="middle" font-size="11.5" font-weight="800" fill="#854d0e">4. Transport Layer</text>
+                    <line x1="285" y1="174" x2="495" y2="174" stroke="#ca8a04" stroke-width="1.5" stroke-dasharray="4,4"/>
+                    <rect x="342" y="163" width="96" height="22" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.3"/>
+                    <text x="390" y="178" text-anchor="middle" font-size="10" font-weight="800" fill="#854d0e">Segment</text>
+                    <rect x="495" y="156" width="220" height="36" rx="5" fill="#fef08a" stroke="#ca8a04" stroke-width="2.2"/>
+                    <text x="605" y="178" text-anchor="middle" font-size="11.5" font-weight="800" fill="#854d0e">4. Transport Layer</text>
+
+                    <!-- Layer 3 -->
+                    <rect x="65" y="198" width="220" height="34" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+                    <text x="175" y="219" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">3. Network Layer</text>
+                    <line x1="285" y1="215" x2="495" y2="215" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4,4"/>
+                    <rect x="342" y="204" width="96" height="22" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.3"/>
+                    <text x="390" y="219" text-anchor="middle" font-size="10" font-weight="800" fill="#166534">Packet</text>
+                    <rect x="495" y="198" width="220" height="34" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+                    <text x="605" y="219" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">3. Network Layer</text>
+
+                    <!-- Layer 2 -->
+                    <rect x="65" y="238" width="220" height="34" rx="5" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2"/>
+                    <text x="175" y="259" text-anchor="middle" font-size="11.5" font-weight="700" fill="#581c87">2. Data Link Layer</text>
+                    <line x1="285" y1="255" x2="495" y2="255" stroke="#7e22ce" stroke-width="1.5" stroke-dasharray="4,4"/>
+                    <rect x="342" y="244" width="96" height="22" rx="10" fill="#faf5ff" stroke="#7e22ce" stroke-width="1.3"/>
+                    <text x="390" y="259" text-anchor="middle" font-size="10" font-weight="800" fill="#581c87">Frame</text>
+                    <rect x="495" y="238" width="220" height="34" rx="5" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2"/>
+                    <text x="605" y="259" text-anchor="middle" font-size="11.5" font-weight="700" fill="#581c87">2. Data Link Layer</text>
+
+                    <!-- Layer 1 -->
+                    <rect x="65" y="278" width="220" height="34" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+                    <text x="175" y="299" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">1. Physical Layer</text>
+                    <rect x="495" y="278" width="220" height="34" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+                    <text x="605" y="299" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">1. Physical Layer</text>
+
+                    <!-- Physical Transmission Medium Path (Bottom) -->
+                    <path d="M 175 312 L 175 352 L 605 352 L 605 318" fill="none" stroke="#1e3a8a" stroke-width="3.5" marker-end="url(#osiUp)"/>
+                    <rect x="245" y="336" width="290" height="30" rx="6" fill="#1e3a8a"/>
+                    <text x="390" y="355" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">Physical Transmission Medium (Bits: 10110...)</text>
+                    <text x="390" y="384" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">Actual Physical Data Flow occurs downward at Sender, across the Medium, and upward at Receiver</text>
+                </svg>
+            </div>
+
+            <div class="ncert-box ncert-tip">
+                <div class="ncert-box-title text-green-800"><i class="fa-solid fa-brain"></i> Exam Memory Trick (Remembering All 7 Layers in Order)</div>
+                <p class="text-sm m-0">
+                    • <strong>Bottom to Top (Layer 1 &rarr; Layer 7):</strong> <strong>"P</strong>lease <strong>D</strong>o <strong>N</strong>ot <strong>T</strong>hrow <strong>S</strong>ausage <strong>P</strong>izza <strong>A</strong>way" (Physical, Data Link, Network, Transport, Session, Presentation, Application)<br>
+                    • <strong>Top to Bottom (Layer 7 &rarr; Layer 1):</strong> <strong>"A</strong>ll <strong>P</strong>eople <strong>S</strong>eem <strong>T</strong>o <strong>N</strong>eed <strong>D</strong>ata <strong>P</strong>rocessing"
+                </p>
+            </div>
+
+            <h3 class="sub-title">1.2 Detailed Functions of All Seven Layers (Layer 7 to Layer 1)</h3>
+
+            <!-- Layer 7 -->
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h4 class="mini-title m-0" style="margin:0;">Layer 7: Application Layer</h4>
+                    <span class="tag-pill">PDU: Data / Message | Protocols: HTTP, FTP, SMTP, DNS</span>
+                </div>
+                <div class="definition-box">
+                    <span class="definition-label">Definition</span>
+                    The <strong>Application Layer</strong> is the topmost layer of the OSI model that serves as the direct interface between end-user software applications and the underlying network services, providing standardized communication protocols for resource access and information exchange.
+                </div>
+                <ul class="ncert-list text-sm m-0">
+                    <li><strong>Network Virtual Terminal (NVT):</strong> यूज़र को रिमोट होस्ट पर लॉगिन करने की सुविधा (जैसे Telnet / SSH)।</li>
+                    <li><strong>File Transfer, Access &amp; Management (FTAM):</strong> रिमोट कंप्यूटर से फाइल अपलोड या डाउनलोड करना (FTP)।</li>
+                    <li><strong>Mail &amp; Directory Services:</strong> ईमेल भेजना/प्राप्त करना (SMTP, POP3, IMAP) और डोमेन नाम को IP में बदलना (DNS)।</li>
+                </ul>
+            </div>
+
+            <!-- Layer 6 -->
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h4 class="mini-title m-0" style="margin:0;">Layer 6: Presentation Layer</h4>
+                    <span class="tag-pill">PDU: Data | "Syntax &amp; Semantics Layer"</span>
+                </div>
+                <div class="definition-box">
+                    <span class="definition-label">Definition</span>
+                    The <strong>Presentation Layer</strong> is responsible for the syntax and semantics of the information exchanged between two communicating systems, performing data representation translation, cryptographic encryption/decryption, and data compression.
+                </div>
+                <ul class="ncert-list text-sm m-0">
+                    <li><strong>Translation (अनुवाद):</strong> डेटा को एक कोडिंग मानक से दूसरे में बदलना (जैसे <span class="inline-code">ASCII</span> से <span class="inline-code">EBCDIC</span> या <span class="inline-code">JPEG/MP4</span> फॉर्मेटिंग)।</li>
+                    <li><strong>Encryption &amp; Decryption (गोपनीयता):</strong> संवेदनशील डेटा (जैसे पासवर्ड, बैंकिंग डेटा) को भेजने से पहले गुप्त कोड (Ciphertext) में बदलना और प्राप्तकर्ता पर पुनः मूल रूप में लाना (SSL/TLS)।</li>
+                    <li><strong>Compression (संपीड़न):</strong> डेटा में बिट्स की संख्या को कम करना ताकि ऑडियो/वीडियो तेज़ी से ट्रांसमिट हो सकें।</li>
+                </ul>
+            </div>
+
+            <!-- Layer 5 -->
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h4 class="mini-title m-0" style="margin:0;">Layer 5: Session Layer</h4>
+                    <span class="tag-pill">PDU: Data | "Network Dialog Controller"</span>
+                </div>
+                <div class="definition-box">
+                    <span class="definition-label">Definition</span>
+                    The <strong>Session Layer</strong> functions as the network dialog controller that establishes, manages, synchronizes, and terminates persistent communication sessions (logical dialogues) between communicating application processes.
+                </div>
+                <ul class="ncert-list text-sm m-0">
+                    <li><strong>Dialog Control (संवाद नियंत्रण):</strong> यह तय करती है कि दो सिस्टम Half-Duplex या Full-Duplex मोड में कैसे संवाद करेंगे।</li>
+                    <li><strong>Synchronization (Checkpoints):</strong> बड़ी फाइल भेजते समय यह डेटा में <strong>Checkpoints</strong> जोड़ती है। यदि 500 पेज की फाइल में 250वें पेज पर नेटवर्क टूट जाए, तो पुनः जुड़ने पर पूरी फाइल शुरू से नहीं बल्कि 250वें पेज से ही भेजी जाती है!</li>
+                    <li><strong>Authentication &amp; Authorization:</strong> यूज़र की पहचान और अनुमतियों का प्रबंधन।</li>
+                </ul>
+            </div>
+
+            <!-- Layer 4 -->
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h4 class="mini-title m-0" style="margin:0;">Layer 4: Transport Layer</h4>
+                    <span class="tag-pill">PDU: Segment (TCP) / Datagram (UDP) | Heart of OSI</span>
+                </div>
+                <div class="definition-box">
+                    <span class="definition-label">Definition</span>
+                    The <strong>Transport Layer</strong> provides transparent, end-to-end <strong>process-to-process delivery</strong> of an entire message between source and destination applications, ensuring reliable segmentation, port addressing, connection control, flow control, and error recovery.
+                </div>
+                <ul class="ncert-list text-sm m-0">
+                    <li><strong>Service-Point (Port) Addressing:</strong> प्रत्येक एप्लीकेशन की पहचान के लिए हेडर में <strong>Port Number</strong> (जैसे HTTP: 80, HTTPS: 443) जोड़ती है।</li>
+                    <li><strong>Segmentation &amp; Reassembly:</strong> बड़े संदेश को छोटे <strong>Segments</strong> में तोड़कर Sequence Number देती है, और प्राप्तकर्ता पर उन्हें सही क्रम में पुनः जोड़ती है।</li>
+                    <li><strong>Connection Control:</strong> यह <em>Connection-oriented</em> (<strong>TCP</strong> - विश्वसनीय) या <em>Connectionless</em> (<strong>UDP</strong> - तेज़) सेवा प्रदान करती है।</li>
+                    <li><strong>End-to-End Flow &amp; Error Control:</strong> सुनिश्चित करती है कि Sender तेज़ी से डेटा भेजकर Receiver को ओवरलोड न करे और खोए हुए सेगमेंट्स को पुनः भेजा जाए।</li>
+                </ul>
+            </div>
+
+            <!-- Layer 3 -->
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h4 class="mini-title m-0" style="margin:0;">Layer 3: Network Layer</h4>
+                    <span class="tag-pill">PDU: Packet | Device: Router | Protocols: IP, ICMP, ARP</span>
+                </div>
+                <div class="definition-box">
+                    <span class="definition-label">Definition</span>
+                    The <strong>Network Layer</strong> is responsible for <strong>source-to-destination (host-to-host) delivery</strong> of individual packets across multiple interconnected networks via logical addressing (IP) and optimal path determination (routing).
+                </div>
+                <ul class="ncert-list text-sm m-0">
+                    <li><strong>Logical Addressing (IP Address):</strong> यह प्रत्येक पैकेट के हेडर में Sender और Receiver का <strong>Logical Address (IPv4 / IPv6)</strong> जोड़ती है।</li>
+                    <li><strong>Routing (मार्ग निर्धारण):</strong> विभिन्न नेटवर्कों के बीच पैकेट को गंतव्य तक पहुँचाने के लिए <strong>सबसे छोटा और सबसे तेज़ रास्ता (Best Path)</strong> चुनती है।</li>
+                    <li><strong>Packetizing &amp; Fragmentation:</strong> ऊपरी लेयर से प्राप्त सेगमेंट्स को पैकेट्स में बदलना और आवश्यकता पड़ने पर छोटे टुकड़ों में विभाजित करना।</li>
+                </ul>
+            </div>
+
+            <!-- Layer 2 -->
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h4 class="mini-title m-0" style="margin:0;">Layer 2: Data Link Layer</h4>
+                    <span class="tag-pill">PDU: Frame | Devices: Switch, Bridge, NIC</span>
+                </div>
+                <div class="definition-box">
+                    <span class="definition-label">Definition</span>
+                    The <strong>Data Link Layer</strong> transforms an unreliable raw physical transmission facility into a reliable link by providing error-free <strong>node-to-node (hop-to-hop) delivery</strong> of frames across a single network segment. It comprises two sublayers: <strong>Logical Link Control (LLC)</strong> and <strong>Media Access Control (MAC)</strong>.
+                </div>
+                <ul class="ncert-list text-sm m-0">
+                    <li><strong>Framing:</strong> नेटवर्क लेयर से आए पैकेट को Header और Trailer जोड़कर <strong>Frames</strong> में विभाजित करती है।</li>
+                    <li><strong>Physical Addressing (MAC Address):</strong> फ्रेम में Sender और अगले Hop का 48-bit <strong>MAC Address</strong> जोड़ती है।</li>
+                    <li><strong>Error Control &amp; Flow Control:</strong> फ्रेम के अंत में <strong>CRC / Trailer</strong> जोड़कर त्रुटियों का पता लगाती है और डेटा की गति नियंत्रित करती है।</li>
+                    <li><strong>Access Control (CSMA/CD, CSMA/CA):</strong> यदि कई डिवाइस एक ही लिंक साझा कर रहे हैं, तो यह तय करती है कि किस समय कौन सा डिवाइस डेटा भेजेगा।</li>
+                </ul>
+            </div>
+
+            <!-- Layer 1 -->
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h4 class="mini-title m-0" style="margin:0;">Layer 1: Physical Layer</h4>
+                    <span class="tag-pill">PDU: Bits (0, 1) | Devices: Hub, Repeater, Cables</span>
+                </div>
+                <div class="definition-box">
+                    <span class="definition-label">Definition</span>
+                    The <strong>Physical Layer</strong> governs the mechanical, electrical, functional, and procedural specifications required to transmit an unstructured raw bit stream (<span class="inline-code">0</span>s and <span class="inline-code">1</span>s) over a physical transmission medium.
+                </div>
+                <ul class="ncert-list text-sm m-0">
+                    <li><strong>Representation of Bits:</strong> बाइनरी बिट्स को विद्युत वोल्टेज, रेडियो तरंग या प्रकाश स्पंद (Optical Pulses) में बदलना।</li>
+                    <li><strong>Data Rate (Bit Rate) &amp; Bit Synchronization:</strong> प्रति सेकंड भेजे जाने वाले बिट्स की संख्या तय करना और Sender व Receiver की क्लॉक को सिंक्रोनाइज़ रखना।</li>
+                    <li><strong>Physical Topology &amp; Transmission Mode:</strong> केबल कनेक्टर्स, पिन कॉन्फ़िगरेशन, टोपोलॉजी (Bus/Star/Ring) और Simplex/Half/Full Duplex मोड को परिभाषित करना।</li>
+                </ul>
+            </div>
+
+            <!-- Interactive OSI 7-Layer Explorer -->
+            <div class="terminal-sim">
+                <div class="terminal-header">
+                    <span><i class="fa-solid fa-terminal text-blue-400 mr-2"></i>Interactive OSI 7-Layer Quick Inspector</span>
+                    <span>Select Any Layer (1 to 7)</span>
+                </div>
+                <div class="sim-controls">
+                    <label class="text-xs font-bold text-gray-700">Choose OSI Layer:</label>
+                    <select id="osiSelect" class="sim-select" onchange="inspectOSI()">
+                        <option value="7">Layer 7 - Application Layer</option>
+                        <option value="6">Layer 6 - Presentation Layer</option>
+                        <option value="5">Layer 5 - Session Layer</option>
+                        <option value="4" selected>Layer 4 - Transport Layer</option>
+                        <option value="3">Layer 3 - Network Layer</option>
+                        <option value="2">Layer 2 - Data Link Layer</option>
+                        <option value="1">Layer 1 - Physical Layer</option>
+                    </select>
+                    <button class="sim-btn" onclick="inspectOSI()">Inspect Layer</button>
+                </div>
+                <div id="osiOutput" class="terminal-body">Layer          : Layer 4 — Transport Layer (Heart of OSI)
+PDU (Unit)     : Segment (TCP) / Datagram (UDP)
+Delivery Type  : Process-to-Process (End-to-End) Delivery
+Addressing     : Port Number (16-bit, e.g., 80, 443, 21)
+Key Protocols  : TCP, UDP, SCTP
+Core Functions : Segmentation, Reassembly, Flow Control, Error Control</div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             UNIT 2: TCP/IP REFERENCE MODEL & OSI vs TCP/IP COMPARISON
+             ============================================================ -->
+        <section id="sec-tcpip" class="ncert-chapter topic-section">
+            <span class="chapter-badge">Unit 2: Internet Protocol Suite</span>
+            <h2 class="section-title"><i class="fa-solid fa-scale-balanced text-primary-600"></i> TCP/IP Reference Model &amp; Comparison with OSI Model</h2>
+
+            <h3 class="sub-title">2.1 TCP/IP Reference Model (DoD Model)</h3>
+            <div class="definition-box">
+                <span class="definition-label">Formal Definition</span>
+                The <strong>Transmission Control Protocol / Internet Protocol (TCP/IP) Reference Model</strong>, originally developed by the U.S. Department of Defense (DARPA) in the 1970s, is a four-layer practical networking protocol suite that defines end-to-end data encapsulation, addressing, transmission, and routing standards forming the architectural foundation of the global Internet.
+            </div>
+            <p>मूल TCP/IP मॉडल में <strong>4 प्रमुख लेयर्स</strong> होती हैं:</p>
+
+            <ol class="ncert-list">
+                <li><strong>Layer 4 — Application Layer:</strong> यह OSI की ऊपरी तीन लेयर्स (<em>Application + Presentation + Session</em>) के सभी कार्यों को एक साथ संभालती है। यह यूज़र को वेब ब्राउज़िंग, ईमेल और फाइल ट्रांसफर जैसी सेवाएँ देती है। <em>प्रोटोकॉल्स: HTTP, HTTPS, FTP, SMTP, DNS, TELNET, SSH।</em></li>
+                <li><strong>Layer 3 — Transport Layer (Host-to-Host Layer):</strong> यह OSI की Transport लेयर के समान है और एंड-टू-एंड संचार सुनिश्चित करती है। इसके दो मुख्य प्रोटोकॉल हैं:
+                    <ul class="ncert-list mt-1 mb-1">
+                        <li><strong>TCP (Transmission Control Protocol):</strong> Connection-oriented, विश्वसनीय (Reliable), त्रुटि-रहित और क्रमानुसार डेटा डिलीवरी करता है (जैसे Web, Email)।</li>
+                        <li><strong>UDP (User Datagram Protocol):</strong> Connectionless, अत्यंत तेज़, कम ओवरहेड वाला प्रोटोकॉल जो लाइव वीडियो स्ट्रीमिंग, ऑनलाइन गेमिंग और DNS में उपयोग होता है।</li>
+                    </ul>
+                </li>
+                <li><strong>Layer 2 — Internet Layer:</strong> यह OSI की Network लेयर के समतुल्य है। यह विभिन्न नेटवर्कों के पार पैकेट की Logical Addressing और Routing करती है। <em>प्रोटोकॉल्स: IP (IPv4/IPv6), ICMP (त्रुटि संदेश व Ping), ARP (IP से MAC पता निकालना), IGMP।</em></li>
+                <li><strong>Layer 1 — Network Access Layer (Link Layer / Host-to-Network):</strong> यह OSI की निचली दो लेयर्स (<em>Data Link + Physical</em>) का संयोजन है। यह स्थानीय भौतिक नेटवर्क पर फ्रेम्स और बिट्स के संचरण को संभालती है। <em>तकनीकें: Ethernet (IEEE 802.3), Wi-Fi (802.11), PPP, Frame Relay।</em></li>
+            </ol>
+
+            <!-- SVG Diagram: Side-by-Side Mapping of OSI (7 Layers) vs TCP/IP (4 Layers) -->
+            <div class="diagram-box">
+                <div class="font-bold text-gray-800 mb-3">Figure 2.1: Structural Mapping between OSI Model (7 Layers) and TCP/IP Model (4 Layers)</div>
+                <svg viewBox="0 0 740 315" class="w-full max-w-3xl mx-auto h-auto" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Column Titles -->
+                    <text x="195" y="22" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#1e3a8a">OSI Reference Model (7 Layers)</text>
+                    <text x="545" y="22" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#b91c1c">TCP/IP Model (4 Layers)</text>
+
+                    <!-- OSI 7 Layers (Left) -->
+                    <rect x="70" y="35" width="250" height="34" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+                    <text x="195" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">7. Application Layer</text>
+
+                    <rect x="70" y="73" width="250" height="34" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+                    <text x="195" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">6. Presentation Layer</text>
+
+                    <rect x="70" y="111" width="250" height="34" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+                    <text x="195" y="132" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">5. Session Layer</text>
+
+                    <rect x="70" y="152" width="250" height="36" rx="5" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+                    <text x="195" y="175" text-anchor="middle" font-size="12" font-weight="700" fill="#854d0e">4. Transport Layer</text>
+
+                    <rect x="70" y="194" width="250" height="36" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+                    <text x="195" y="217" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">3. Network Layer</text>
+
+                    <rect x="70" y="236" width="250" height="34" rx="5" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2"/>
+                    <text x="195" y="257" text-anchor="middle" font-size="12" font-weight="700" fill="#581c87">2. Data Link Layer</text>
+
+                    <rect x="70" y="274" width="250" height="34" rx="5" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2"/>
+                    <text x="195" y="295" text-anchor="middle" font-size="12" font-weight="700" fill="#581c87">1. Physical Layer</text>
+
+                    <!-- TCP/IP 4 Layers (Right) -->
+                    <rect x="420" y="35" width="250" height="110" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5"/>
+                    <text x="545" y="84" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">4. Application Layer</text>
+                    <text x="545" y="104" text-anchor="middle" font-size="10.5" fill="#1e40af">(HTTP, FTP, SMTP, DNS, SSH)</text>
+
+                    <rect x="420" y="152" width="250" height="36" rx="6" fill="#fef9c3" stroke="#ca8a04" stroke-width="2.5"/>
+                    <text x="545" y="175" text-anchor="middle" font-size="13" font-weight="800" fill="#854d0e">3. Transport Layer (TCP / UDP)</text>
+
+                    <rect x="420" y="194" width="250" height="36" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+                    <text x="545" y="217" text-anchor="middle" font-size="13" font-weight="800" fill="#166534">2. Internet Layer (IP, ICMP, ARP)</text>
+
+                    <rect x="420" y="236" width="250" height="72" rx="6" fill="#faf5ff" stroke="#7e22ce" stroke-width="2.5"/>
+                    <text x="545" y="268" text-anchor="middle" font-size="13" font-weight="800" fill="#581c87">1. Network Access Layer</text>
+                    <text x="545" y="287" text-anchor="middle" font-size="10.5" fill="#6b21a8">(Ethernet, Wi-Fi, Physical Medium)</text>
+
+                    <!-- Dashed Connecting Mapping Lines -->
+                    <line x1="320" y1="90" x2="420" y2="90" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="5,4"/>
+                    <line x1="320" y1="170" x2="420" y2="170" stroke="#ca8a04" stroke-width="2" stroke-dasharray="5,4"/>
+                    <line x1="320" y1="212" x2="420" y2="212" stroke="#16a34a" stroke-width="2" stroke-dasharray="5,4"/>
+                    <line x1="320" y1="272" x2="420" y2="272" stroke="#7e22ce" stroke-width="2" stroke-dasharray="5,4"/>
+                </svg>
+            </div>
+
+            <h3 class="sub-title">2.2 Comparison between OSI and TCP/IP Models</h3>
+            <div class="ncert-table-wrapper">
+                <table class="ncert-table">
+                    <thead>
+                        <tr>
+                            <th>Basis of Comparison</th>
+                            <th>OSI Reference Model</th>
+                            <th>TCP/IP Reference Model</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Full Form</strong></td>
+                            <td>Open Systems Interconnection</td>
+                            <td>Transmission Control Protocol / Internet Protocol</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Developed By</strong></td>
+                            <td>ISO (International Organization for Standardization)</td>
+                            <td>US Department of Defense (DARPA / ARPANET)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Number of Layers</strong></td>
+                            <td><strong>7 Layers</strong></td>
+                            <td><strong>4 Layers</strong> (5-layer updated version also exists)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Nature / Approach</strong></td>
+                            <td>सैद्धांतिक (Theoretical / Conceptual) संदर्भ मॉडल — पहले मॉडल बना, बाद में प्रोटोकॉल बने।</td>
+                            <td>व्यावहारिक (Practical / Implementation) मॉडल — पहले प्रोटोकॉल बने, बाद में मॉडल बना।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Protocol Dependency</strong></td>
+                            <td><strong>Protocol Independent:</strong> यह किसी विशेष प्रोटोकॉल से बंधा नहीं है।</td>
+                            <td><strong>Protocol Dependent:</strong> यह विशेष रूप से TCP/IP प्रोटोकॉल सूट पर आधारित है।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Session &amp; Presentation</strong></td>
+                            <td>इन दोनों के लिए अलग-अलग स्वतंत्र लेयर्स (Layer 5 और Layer 6) होती हैं।</td>
+                            <td>इनकी अलग लेयर्स नहीं होतीं; इनके कार्य Application Layer में ही समाहित होते हैं।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Network Layer Connection</strong></td>
+                            <td>Connectionless और Connection-oriented दोनों को सपोर्ट करती है।</td>
+                            <td>Internet Layer केवल <strong>Connectionless (IP)</strong> सेवा प्रदान करती है।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Transport Layer</strong></td>
+                            <td>केवल Connection-oriented सेवा पर जोर देती है।</td>
+                            <td>Connection-oriented (TCP) और Connectionless (UDP) दोनों प्रदान करती है।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Boundary Strictness</strong></td>
+                            <td>प्रत्येक लेयर की सीमाएँ और जिम्मेदारियाँ अत्यंत स्पष्ट और कठोर (Strict) हैं।</td>
+                            <td>लेयर्स की सीमाएँ अपेक्षाकृत लचीली (Flexible) हैं।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Real-World Usage</strong></td>
+                            <td>मुख्य रूप से शिक्षण, नेटवर्किंग समझने और Troubleshooting गाइड के रूप में।</td>
+                            <td>आधुनिक <strong>इंटरनेट</strong> और लगभग सभी वास्तविक नेटवर्कों में प्रयुक्त।</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             UNIT 3: DATA TRANSMISSION, SIGNALS & BANDWIDTH
+             ============================================================ -->
+        <section id="sec-signals" class="ncert-chapter topic-section">
+            <span class="chapter-badge">Unit 3: Physical Layer Signals</span>
+            <h2 class="section-title"><i class="fa-solid fa-wave-square text-primary-600"></i> Data Transmission Concepts, Analog &amp; Digital Signals &amp; Bandwidth</h2>
+
+            <h3 class="sub-title">3.1 Data Transmission Concepts</h3>
+            <div class="definition-box">
+                <span class="definition-label">Formal Definition</span>
+                <strong>Data Transmission</strong> is the physical transfer of digital or analog bit streams over a point-to-point or point-to-multipoint communication channel, governed by synchronization mechanisms, signaling modes, and channel characteristics.
+            </div>
+
+            <h4 class="mini-title">A. Parallel vs. Serial Transmission</h4>
+            <ul class="ncert-list">
+                <li><strong>1. Parallel Transmission:</strong> <em>Simultaneous transmission of multiple data bits (<span class="inline-code">n</span> bits) over <span class="inline-code">n</span> separate parallel conductors during a single clock cycle.</em> यह बहुत तेज़ है लेकिन महंगा होता है और केवल <strong>कम दूरी</strong> (जैसे CPU और RAM) के लिए उपयुक्त है।</li>
+                <li><strong>2. Serial Transmission:</strong> <em>Sequential transmission of data bits one after another over a single communication channel.</em> यह सस्ता है और <strong>लंबी दूरी के नेटवर्कों</strong> (USB, Ethernet, Internet) के लिए आदर्श है। इसके दो प्रमुख प्रकार हैं:
+                    <ul class="ncert-list mt-1 mb-1">
+                        <li><strong>Asynchronous Serial Transmission:</strong> डेटा को 1 बाइट (8-bit) के टुकड़ों में भेजा जाता है, जिसके आगे <strong>Start Bit (0)</strong> और पीछे <strong>Stop Bit (1)</strong> लगा होता है। बाइट्स के बीच खाली अंतराल हो सकता है।</li>
+                        <li><strong>Synchronous Serial Transmission:</strong> बिना Start/Stop बिट्स के डेटा को एक सतत प्रवाह (Continuous Bit Stream / Frames) में भेजा जाता है और दोनों सिरों पर साझा क्लॉक (Clock Synchronization) होती है।</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h4 class="mini-title">B. Baseband vs. Broadband Transmission &amp; Transmission Impairments</h4>
+            <ul class="ncert-list">
+                <li><strong>Baseband Transmission:</strong> <em>Transmission of a digital signal directly over a channel without modulation, utilizing the entire bandwidth for a single signal at a time</em> (e.g., Ethernet LAN)।</li>
+                <li><strong>Broadband Transmission:</strong> <em>Transmission of multiple analog-modulated signals simultaneously over distinct frequency bands on a single medium</em> (e.g., Cable TV, DSL)।</li>
+                <li><strong>Transmission Impairments (संचरण बाधाएँ):</strong> माध्यम पूरी तरह आदर्श न होने के कारण सिग्नल में 3 प्रकार की खराबियाँ आ सकती हैं:
+                    <ol class="ncert-list mt-1 mb-0">
+                        <li><strong>Attenuation:</strong> <em>Loss of signal energy/strength as it propagates through a transmission medium over distance</em> (जिसे Repeater/Amplifier से दूर करते हैं)।</li>
+                        <li><strong>Distortion:</strong> <em>Alteration of the waveform shape due to varying propagation velocities of different frequency components within a composite signal.</em></li>
+                        <li><strong>Noise:</strong> <em>Unwanted extraneous electromagnetic energy (Thermal, Induced, Crosstalk, or Impulse noise) that corrupts the transmitted signal.</em></li>
+                    </ol>
+                </li>
+            </ul>
+
+            <h3 class="sub-title">3.2 Analog and Digital Signals</h3>
+            <div class="definition-box">
+                <span class="definition-label">Formal Definitions</span>
+                • <strong>Analog Signal:</strong> A continuous time-varying electromagnetic waveform that can assume an infinite number of amplitude values over a continuous range of time.<br>
+                • <strong>Digital Signal:</strong> A discrete-time, discrete-amplitude signal that assumes only a finite number of defined voltage levels (conventionally binary states <span class="inline-code">0</span> and <span class="inline-code">1</span>).
+            </div>
+
+            <!-- SVG Diagram: Analog Sine Wave vs Digital Square Wave -->
+            <div class="diagram-box">
+                <div class="font-bold text-gray-800 mb-3">Figure 3.1: Analog Signal (Continuous Sine Wave) vs Digital Signal (Discrete Square Wave)</div>
+                <svg viewBox="0 0 740 165" class="w-full max-w-3xl mx-auto h-auto" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Analog Side -->
+                    <text x="175" y="20" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">1. Analog Signal (Continuous Wave)</text>
+                    <!-- Axes -->
+                    <line x1="30" y1="90" x2="330" y2="90" stroke="#64748b" stroke-width="1.5"/>
+                    <line x1="40" y1="32" x2="40" y2="145" stroke="#64748b" stroke-width="1.5"/>
+                    <text x="322" y="105" font-size="10" fill="#475569">Time</text>
+                    <text x="20" y="45" font-size="10" fill="#475569">+V</text>
+                    <!-- Smooth Sine Wave -->
+                    <path d="M 40 90 Q 75 20, 110 90 T 180 90 T 250 90 T 320 90" fill="none" stroke="#2563eb" stroke-width="3.5"/>
+                    <!-- Amplitude indicator -->
+                    <line x1="75" y1="90" x2="75" y2="55" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,2"/>
+                    <text x="80" y="47" font-size="9.5" font-weight="700" fill="#dc2626">Peak Amplitude</text>
+
+                    <!-- Divider -->
+                    <line x1="370" y1="15" x2="370" y2="155" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5,5"/>
+
+                    <!-- Digital Side -->
+                    <text x="555" y="20" text-anchor="middle" font-size="13" font-weight="800" fill="#15803d">2. Digital Signal (Discrete 0s &amp; 1s)</text>
+                    <!-- Axes -->
+                    <line x1="410" y1="125" x2="710" y2="125" stroke="#64748b" stroke-width="1.5"/>
+                    <line x1="420" y1="32" x2="420" y2="145" stroke="#64748b" stroke-width="1.5"/>
+                    <text x="702" y="140" font-size="10" fill="#475569">Time</text>
+                    <!-- Square Wave: 1 0 1 1 0 1 -->
+                    <polyline points="420,125 420,55 465,55 465,125 510,125 510,55 600,55 600,125 645,125 645,55 690,55 690,125" fill="none" stroke="#16a34a" stroke-width="3.5"/>
+                    <!-- Bit Labels -->
+                    <text x="442" y="48" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">1</text>
+                    <text x="487" y="118" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">0</text>
+                    <text x="532" y="48" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">1</text>
+                    <text x="577" y="48" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">1</text>
+                    <text x="622" y="118" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">0</text>
+                    <text x="667" y="48" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">1</text>
+                </svg>
+            </div>
+
+            <div class="ncert-table-wrapper">
+                <table class="ncert-table">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Analog Signal (एनालॉग सिग्नल)</th>
+                            <th>Digital Signal (डिजिटल सिग्नल)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Nature</strong></td>
+                            <td>समय के साथ <strong>निरंतर (Continuous Wave)</strong> बदलने वाला सिग्नल; इसके अनंत (Infinite) मान हो सकते हैं।</td>
+                            <td><strong>असतत (Discrete)</strong> सिग्नल जिसके केवल सीमित मान (आमतौर पर 2 स्तर: <strong>0 और 1</strong>) होते हैं।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Waveform</strong></td>
+                            <td>Sine Wave (ज्या तरंग) द्वारा दर्शाया जाता है।</td>
+                            <td>Square Wave (वर्गाकार तरंग) द्वारा दर्शाया जाता है।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Key Parameters</strong></td>
+                            <td><strong>Amplitude</strong> (ऊँचाई), <strong>Frequency</strong> (<i>f</i> = 1/<i>T</i> in Hz), <strong>Period</strong> (<i>T</i>), <strong>Phase</strong>।</td>
+                            <td><strong>Bit Rate</strong> (bits per second - bps), <strong>Bit Length</strong>, <strong>Baud Rate</strong> (signal elements per second)।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Noise Sensitivity</strong></td>
+                            <td>Noise (शोर) से आसानी से प्रभावित हो जाता है; सिग्नल सुधारना कठिन होता है।</td>
+                            <td>Noise के प्रति अत्यंत सुरक्षित (High Noise Immunity); Repeater से शुद्ध रूप में रीजेनरेट हो जाता है।</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Examples</strong></td>
+                            <td>मानव आवाज़, पारंपरिक रेडियो तरंगें, लैंडलाइन फोन सिग्नल।</td>
+                            <td>कंप्यूटर डेटा, Ethernet, USB, आधुनिक इंटरनेट डेटा।</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="sub-title">3.3 Bandwidth, Throughput &amp; Latency</h3>
+            <div class="definition-box">
+                <span class="definition-label">Formal Definitions</span>
+                • <strong>Bandwidth (Analog — Hz):</strong> The width of the range of frequencies that a communication channel can transmit without significant attenuation (<i>B = f<sub>max</sub> &minus; f<sub>min</sub></i>).<br>
+                • <strong>Bandwidth (Digital — bps):</strong> The maximum theoretical data transfer capacity (bit rate) that a network link can sustain per unit time.<br>
+                • <strong>Throughput:</strong> The actual measured rate of successful data delivery across a communication channel (always &le; Bandwidth).<br>
+                • <strong>Latency (End-to-End Delay):</strong> The total elapsed time required for an entire message to arrive at the destination from the moment the first bit is transmitted by the source.
+            </div>
+            <p class="text-sm"><em>व्यावहारिक उदाहरण:</em> यदि आपका इंटरनेट प्लान <strong>100 Mbps</strong> का है, तो वह उसकी <strong>Bandwidth</strong> (अधिकतम क्षमता) है; लेकिन नेटवर्क भीड़ के समय वास्तव में <strong>75 Mbps</strong> की गति मिलना <strong>Throughput</strong> कहलाता है।</p>
+
+            <!-- Academic Formula Cards replacing dark code-block -->
+            <div class="formula-grid">
+                <div class="formula-card">
+                    <div class="formula-title">1. Frequency &amp; Time Period</div>
+                    <div class="formula-expr"><i>f</i> = 1 / <i>T</i> &nbsp;&nbsp;(Unit: Hz)</div>
+                    <p class="formula-note">Frequency (<i>f</i>) is the reciprocal of Period (<i>T</i>), measured in cycles per second (Hertz).</p>
+                </div>
+                <div class="formula-card">
+                    <div class="formula-title">2. Analog Bandwidth</div>
+                    <div class="formula-expr"><i>B</i> = <i>f</i><sub>max</sub> &minus; <i>f</i><sub>min</sub></div>
+                    <p class="formula-note">Difference between the highest and lowest supported frequencies of a composite signal or channel.</p>
+                </div>
+                <div class="formula-card">
+                    <div class="formula-title">3. Total End-to-End Latency</div>
+                    <div class="formula-expr"><i>L</i> = <i>T</i><sub>prop</sub> + <i>T</i><sub>trans</sub> + <i>T</i><sub>queue</sub> + <i>T</i><sub>proc</sub></div>
+                    <p class="formula-note">Sum of Propagation, Transmission, Queuing, and Processing delays along the path.</p>
+                </div>
+                <div class="formula-card">
+                    <div class="formula-title">4. Nyquist Bit Rate (Noiseless Channel)</div>
+                    <div class="formula-expr"><i>C</i><sub>max</sub> = 2 &times; <i>B</i> &times; log<sub>2</sub>(<i>L</i>) &nbsp;bps</div>
+                    <p class="formula-note">Defines theoretical maximum bit rate for a noiseless channel with bandwidth <i>B</i> and <i>L</i> discrete signal levels.</p>
+                </div>
+                <div class="formula-card">
+                    <div class="formula-title">5. Shannon Capacity (Noisy Channel)</div>
+                    <div class="formula-expr"><i>C</i> = <i>B</i> &times; log<sub>2</sub>(1 + SNR) &nbsp;bps</div>
+                    <p class="formula-note">Defines theoretical upper limit of data rate over a noisy channel where SNR is Signal-to-Noise Ratio.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             UNIT 4: SWITCHING TECHNIQUES
+             ============================================================ -->
+        <section id="sec-switching" class="ncert-chapter topic-section">
+            <span class="chapter-badge">Unit 4: Data Forwarding Methods</span>
+            <h2 class="section-title"><i class="fa-solid fa-shuffle text-primary-600"></i> Switching Techniques (Circuit, Message &amp; Packet Switching)</h2>
+
+            <div class="definition-box">
+                <span class="definition-label">Formal Definition</span>
+                <strong>Switching</strong> is the mechanism by which intermediate network nodes (switches or routers) dynamically establish temporary connections or forward data units from an incoming link to an appropriate outgoing link in order to relay information from a source to a destination across a switched network.
+            </div>
+            <p>बड़े नेटवर्कों में हर कंप्यूटर को हर दूसरे कंप्यूटर से सीधे तार द्वारा जोड़ना असंभव है। इसलिए नेटवर्क में बीच-बीच में <strong>Switches</strong> लगाए जाते हैं। स्विचिंग मुख्य रूप से तीन प्रकार की होती है:</p>
+
+            <!-- NEW SVG Diagram: Visual Comparison of Circuit, Message, and Packet Switching -->
+            <div class="diagram-box">
+                <div class="font-bold text-gray-800 mb-3">Figure 4.1: Architectural Comparison of Circuit, Message, and Packet Switching</div>
+                <svg viewBox="0 0 780 375" class="w-full max-w-3xl mx-auto h-auto" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <marker id="swGreen" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                            <path d="M0,0 L0,8 L8,4 z" fill="#16a34a"/>
+                        </marker>
+                        <marker id="swBlue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                            <path d="M0,0 L0,8 L8,4 z" fill="#2563eb"/>
+                        </marker>
+                        <marker id="swRed" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                            <path d="M0,0 L0,8 L8,4 z" fill="#dc2626"/>
+                        </marker>
+                    </defs>
+
+                    <!-- PANEL 1: CIRCUIT SWITCHING -->
+                    <rect x="10" y="8" width="760" height="106" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+                    <text x="25" y="28" font-size="12.5" font-weight="800" fill="#166534">1. Circuit Switching (Dedicated Physical Path Reserved Before Data Transfer)</text>
+
+                    <!-- Sender & Receiver -->
+                    <rect x="28" y="45" width="84" height="44" rx="6" fill="#1e3a8a"/>
+                    <text x="70" y="71" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Sender A</text>
+                    <rect x="668" y="45" width="84" height="44" rx="6" fill="#1e3a8a"/>
+                    <text x="710" y="71" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Receiver B</text>
+
+                    <!-- Unused Background Links -->
+                    <line x1="215" y1="67" x2="385" y2="96" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4,3"/>
+                    <line x1="385" y1="96" x2="555" y2="67" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4,3"/>
+                    <!-- Reserved Active Green Path -->
+                    <line x1="112" y1="67" x2="195" y2="67" stroke="#16a34a" stroke-width="4" marker-end="url(#swGreen)"/>
+                    <line x1="235" y1="67" x2="365" y2="56" stroke="#16a34a" stroke-width="4" marker-end="url(#swGreen)"/>
+                    <line x1="405" y1="56" x2="535" y2="67" stroke="#16a34a" stroke-width="4" marker-end="url(#swGreen)"/>
+                    <line x1="575" y1="67" x2="660" y2="67" stroke="#16a34a" stroke-width="4" marker-end="url(#swGreen)"/>
+
+                    <!-- Switch Nodes -->
+                    <circle cx="215" cy="67" r="17" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+                    <text x="215" y="71" text-anchor="middle" font-size="10" font-weight="800" fill="#166534">S1</text>
+                    <circle cx="385" cy="54" r="17" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+                    <text x="385" y="58" text-anchor="middle" font-size="10" font-weight="800" fill="#166534">S2</text>
+                    <circle cx="385" cy="96" r="13" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+                    <text x="385" y="100" text-anchor="middle" font-size="9" font-weight="700" fill="#64748b">S3</text>
+                    <circle cx="555" cy="67" r="17" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+                    <text x="555" y="71" text-anchor="middle" font-size="10" font-weight="800" fill="#166534">S4</text>
+
+                    <!-- PANEL 2: MESSAGE SWITCHING -->
+                    <rect x="10" y="124" width="760" height="106" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+                    <text x="25" y="144" font-size="12.5" font-weight="800" fill="#1e3a8a">2. Message Switching (Store-and-Forward Entire Message as a Single Unit)</text>
+
+                    <rect x="28" y="162" width="84" height="44" rx="6" fill="#1e3a8a"/>
+                    <text x="70" y="188" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Sender A</text>
+                    <rect x="668" y="162" width="84" height="44" rx="6" fill="#1e3a8a"/>
+                    <text x="710" y="188" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Receiver B</text>
+
+                    <!-- Arrows & Intermediate Store Nodes -->
+                    <line x1="112" y1="184" x2="222" y2="184" stroke="#2563eb" stroke-width="3" marker-end="url(#swBlue)"/>
+                    <rect x="230" y="156" width="125" height="58" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+                    <text x="292" y="175" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">Node 1 (Disk)</text>
+                    <rect x="242" y="182" width="100" height="22" rx="4" fill="#fef08a" stroke="#ca8a04" stroke-width="1.2"/>
+                    <text x="292" y="197" text-anchor="middle" font-size="9" font-weight="800" fill="#854d0e">FULL MESSAGE</text>
+
+                    <line x1="355" y1="184" x2="428" y2="184" stroke="#2563eb" stroke-width="3" marker-end="url(#swBlue)"/>
+                    <text x="392" y="176" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1d4ed8">Store &amp; Fwd</text>
+
+                    <rect x="436" y="156" width="125" height="58" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+                    <text x="498" y="175" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">Node 2 (Disk)</text>
+                    <rect x="448" y="182" width="100" height="22" rx="4" fill="#fef08a" stroke="#ca8a04" stroke-width="1.2"/>
+                    <text x="498" y="197" text-anchor="middle" font-size="9" font-weight="800" fill="#854d0e">FULL MESSAGE</text>
+
+                    <line x1="561" y1="184" x2="660" y2="184" stroke="#2563eb" stroke-width="3" marker-end="url(#swBlue)"/>
+
+                    <!-- PANEL 3: PACKET SWITCHING -->
+                    <rect x="10" y="240" width="760" height="126" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+                    <text x="25" y="260" font-size="12.5" font-weight="800" fill="#991b1b">3. Packet Switching (Message Split into Packets; Independent Dynamic Routing &amp; Reassembly)</text>
+
+                    <rect x="28" y="286" width="84" height="46" rx="6" fill="#1e3a8a"/>
+                    <text x="70" y="307" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">Sender A</text>
+                    <text x="70" y="322" text-anchor="middle" font-size="9" fill="#bfdbfe">[P1][P2][P3]</text>
+
+                    <rect x="668" y="286" width="84" height="46" rx="6" fill="#1e3a8a"/>
+                    <text x="710" y="307" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">Receiver B</text>
+                    <text x="710" y="322" text-anchor="middle" font-size="9" fill="#bfdbfe">Reassemble</text>
+
+                    <!-- Routers -->
+                    <circle cx="220" cy="309" r="16" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+                    <text x="220" y="313" text-anchor="middle" font-size="9.5" font-weight="800" fill="#991b1b">R1</text>
+                    <circle cx="390" cy="282" r="16" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+                    <text x="390" y="286" text-anchor="middle" font-size="9.5" font-weight="800" fill="#991b1b">R2</text>
+                    <circle cx="390" cy="340" r="16" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+                    <text x="390" y="344" text-anchor="middle" font-size="9.5" font-weight="800" fill="#991b1b">R3</text>
+                    <circle cx="560" cy="309" r="16" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+                    <text x="560" y="313" text-anchor="middle" font-size="9.5" font-weight="800" fill="#991b1b">R4</text>
+
+                    <!-- Packet Routes -->
+                    <line x1="112" y1="309" x2="196" y2="309" stroke="#dc2626" stroke-width="2.5" marker-end="url(#swRed)"/>
+                    <!-- Upper Route for P1, P3 -->
+                    <line x1="236" y1="304" x2="368" y2="285" stroke="#dc2626" stroke-width="2.5" marker-end="url(#swRed)"/>
+                    <line x1="406" y1="285" x2="538" y2="304" stroke="#dc2626" stroke-width="2.5" marker-end="url(#swRed)"/>
+                    <!-- Lower Route for P2 -->
+                    <line x1="236" y1="314" x2="368" y2="337" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="5,3" marker-end="url(#swBlue)"/>
+                    <line x1="406" y1="337" x2="538" y2="314" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="5,3" marker-end="url(#swBlue)"/>
+                    <line x1="576" y1="309" x2="660" y2="309" stroke="#dc2626" stroke-width="2.5" marker-end="url(#swRed)"/>
+
+                    <!-- Packet Badges on Paths -->
+                    <rect x="285" y="274" width="38" height="16" rx="3" fill="#fef08a" stroke="#ca8a04"/>
+                    <text x="304" y="285" text-anchor="middle" font-size="8.5" font-weight="800" fill="#854d0e">P1, P3</text>
+                    <rect x="292" y="330" width="26" height="16" rx="3" fill="#dbeafe" stroke="#2563eb"/>
+                    <text x="305" y="341" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1e3a8a">P2</text>
+                    <rect x="462" y="274" width="38" height="16" rx="3" fill="#fef08a" stroke="#ca8a04"/>
+                    <text x="481" y="285" text-anchor="middle" font-size="8.5" font-weight="800" fill="#854d0e">P1, P3</text>
+                    <rect x="468" y="330" width="26" height="16" rx="3" fill="#dbeafe" stroke="#2563eb"/>
+                    <text x="481" y="341" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1e3a8a">P2</text>
+                </svg>
+            </div>
+
+            <!-- 1. Circuit Switching -->
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h3 class="sub-title m-0" style="margin:0;">4.1 Circuit Switching</h3>
+                    <span class="tag-pill">Physical Layer | Dedicated Path | Telephone Network</span>
+                </div>
+                <div class="definition-box">
+                    <span class="definition-label">Definition</span>
+                    <strong>Circuit Switching</strong> is a connection-oriented switching methodology in which a dedicated physical communication path (circuit) is established and exclusively reserved between two communicating stations for the entire duration of the session prior to data transmission.
+                </div>
+                <p class="text-sm mb-2">इसमें <strong>3 चरण (Phases)</strong> होते हैं:</p>
+                <ol class="ncert-list text-sm mb-2">
+                    <li><strong>Circuit Establishment (कनेक्शन स्थापना):</strong> कॉल लगाने पर स्विचों के बीच एक समर्पित रास्ता रिज़र्व किया जाता है।</li>
+                    <li><strong>Data Transfer (डेटा संचरण):</strong> बिना किसी देरी के लगातार डेटा या आवाज़ का आदान-प्रदान होता है।</li>
+                    <li><strong>Circuit Disconnect (कनेक्शन समाप्ति):</strong> कॉल कटने पर आरक्षित रास्ता अन्य यूज़र्स के लिए खाली कर दिया जाता है।</li>
+                </ol>
+                <p class="text-sm m-0"><strong>लाभ:</strong> डेटा क्रमानुसार व बिना देरी (Real-time voice के लिए श्रेष्ठ) पहुँचता है। <strong>हानि:</strong> यदि दोनों व्यक्ति चुप हैं, तब भी बैंडविड्थ बर्बाद होती है और कॉल सेटअप में समय लगता है।</p>
+            </div>
+
+            <!-- 2. Message Switching -->
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h3 class="sub-title m-0" style="margin:0;">4.2 Message Switching</h3>
+                    <span class="tag-pill">Store-and-Forward Entire Message</span>
+                </div>
+                <div class="definition-box">
+                    <span class="definition-label">Definition</span>
+                    <strong>Message Switching</strong> is a connectionless <em>store-and-forward</em> switching technique in which a complete message is treated as an indivisible logical unit, appended with destination addressing, fully buffered at each intermediate switching node, verified, and subsequently forwarded when an outgoing channel becomes available.
+                </div>
+                <p class="text-sm m-0"><strong>लाभ:</strong> चैनल की बैंडविड्थ का बेहतर उपयोग (साझा चैनल)। <strong>हानि:</strong> हर नोड पर विशाल मेमोरी (Storage) चाहिए और पूरे संदेश का इंतज़ार करने से <strong>अत्यधिक देरी (High Delay)</strong> होती है, इसलिए यह Real-time ऑडियो/वीडियो के लिए अनुपयुक्त है।</p>
+            </div>
+
+            <!-- 3. Packet Switching -->
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h3 class="sub-title m-0" style="margin:0;">4.3 Packet Switching (Modern Internet Standard)</h3>
+                    <span class="tag-pill">Network / Data Link | Store-and-Forward Small Packets</span>
+                </div>
+                <div class="definition-box">
+                    <span class="definition-label">Definition</span>
+                    <strong>Packet Switching</strong> is a network communication paradigm in which messages are segmented into bounded-size blocks called <strong>packets</strong>—each carrying control headers (source/destination addresses and sequence numbers)—that are independently routed over shared links and reassembled at the destination.
+                </div>
+                <p class="text-sm mb-2">इसके <strong>दो प्रमुख तरीके</strong> हैं:</p>
+                <ul class="ncert-list text-sm mb-2">
+                    <li><strong>1. Datagram Packet Switching (Connectionless):</strong> प्रत्येक पैकेट को स्वतंत्र माना जाता है। एक ही संदेश के अलग-अलग पैकेट नेटवर्क में <strong>अलग-अलग रास्तों</strong> से जा सकते हैं और आगे-पीछे (Out-of-Order) पहुँच सकते हैं, जिन्हें Receiver पर Sequence Number से पुनः जोड़ा जाता है (जैसे <strong>IP / Internet</strong>)।</li>
+                    <li><strong>2. Virtual Circuit Packet Switching (Connection-Oriented):</strong> डेटा भेजने से पहले एक तार्किक मार्ग (Logical Path / Virtual Circuit ID) तय किया जाता है और सभी पैकेट <strong>एक ही तय रास्ते से क्रमबद्ध (In-order)</strong> पहुँचते हैं (जैसे ATM, MPLS, Frame Relay)।</li>
+                </ul>
+                <p class="text-sm m-0"><strong>लाभ:</strong> उच्च बैंडविड्थ दक्षता, कम लागत, कम देरी (Pipelining के कारण), और एक लिंक टूटने पर पैकेट दूसरे रास्ते से जा सकते हैं (High Reliability)।</p>
+            </div>
+
+            <h3 class="sub-title">4.4 Comparison: Circuit vs. Message vs. Packet Switching</h3>
+            <div class="ncert-table-wrapper">
+                <table class="ncert-table">
+                    <thead>
+                        <tr>
+                            <th>Basis</th>
+                            <th>Circuit Switching</th>
+                            <th>Message Switching</th>
+                            <th>Packet Switching</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Dedicated Physical Path</strong></td>
+                            <td>Yes (आवश्यक)</td>
+                            <td>No</td>
+                            <td>No (Shared Links)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Store and Forward</strong></td>
+                            <td>No</td>
+                            <td>Yes (पूरा संदेश)</td>
+                            <td>Yes (छोटे पैकेट्स)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bandwidth Efficiency</strong></td>
+                            <td>कम (बैंडविड्थ बर्बाद होती है)</td>
+                            <td>मध्यम से अधिक</td>
+                            <td><strong>सर्वाधिक (Maximum)</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Call Setup Delay</strong></td>
+                            <td>अधिक (शुरू में सेटअप समय)</td>
+                            <td>कोई सेटअप नहीं</td>
+                            <td>Datagram: No | Virtual Circuit: Yes</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Packet Reordering Needed?</strong></td>
+                            <td>No (हमेशा क्रम में)</td>
+                            <td>No</td>
+                            <td>Yes (Datagram में आवश्यक)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Best Example</strong></td>
+                            <td>Landline Telephone Network</td>
+                            <td>Legacy Telegraph / Early Email</td>
+                            <td><strong>The Modern Internet</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             UNIT 5: MULTIPLEXING TECHNIQUES
+             ============================================================ -->
+        <section id="sec-multiplexing" class="ncert-chapter topic-section">
+            <span class="chapter-badge">Unit 5: Bandwidth Utilization</span>
+            <h2 class="section-title"><i class="fa-solid fa-code-merge text-primary-600"></i> Multiplexing Techniques (FDM, WDM, TDM)</h2>
+
+            <div class="definition-box">
+                <span class="definition-label">Formal Definition</span>
+                <strong>Multiplexing</strong> is a set of physical-layer bandwidth utilization techniques that enables the simultaneous transmission of multiple independent signals across a single shared high-capacity physical data link, utilizing a <strong>Multiplexer (MUX)</strong> at the transmitting end and a <strong>Demultiplexer (DEMUX)</strong> at the receiving end.
+            </div>
+            <ul class="ncert-list">
+                <li><strong>Multiplexer (MUX — n-to-1):</strong> Sender की तरफ <span class="inline-code">n</span> इनपुट लाइनों को मिलाकर <strong>1</strong> उच्च-क्षमता वाले लिंक पर भेजता है।</li>
+                <li><strong>Demultiplexer (DEMUX — 1-to-n):</strong> Receiver की तरफ उस एक संयुक्त सिग्नल को पुनः <span class="inline-code">n</span> अलग-अलग आउटपुट लाइनों में विभाजित कर देता है।</li>
+            </ul>
+
+            <!-- SVG Diagram: Multiplexing & Demultiplexing -->
+            <div class="diagram-box">
+                <div class="font-bold text-gray-800 mb-3">Figure 5.1: Concept of Multiplexing (MUX) and Demultiplexing (DEMUX)</div>
+                <svg viewBox="0 0 740 165" class="w-full max-w-3xl mx-auto h-auto" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Input Lines -->
+                    <line x1="65" y1="35" x2="175" y2="55" stroke="#1976d2" stroke-width="2.5"/>
+                    <line x1="65" y1="82" x2="175" y2="82" stroke="#16a34a" stroke-width="2.5"/>
+                    <line x1="65" y1="130" x2="175" y2="110" stroke="#dc2626" stroke-width="2.5"/>
+                    <text x="38" y="39" font-size="11" font-weight="700" fill="#1e3a8a">Ch 1</text>
+                    <text x="38" y="86" font-size="11" font-weight="700" fill="#166534">Ch 2</text>
+                    <text x="38" y="134" font-size="11" font-weight="700" fill="#991b1b">Ch 3</text>
+
+                    <!-- MUX Trapezoid -->
+                    <polygon points="175,30 255,58 255,107 175,135" fill="#1e3a8a" stroke="#0f172a" stroke-width="2"/>
+                    <text x="212" y="87" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">MUX</text>
+                    <text x="212" y="152" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">(n inputs to 1 link)</text>
+
+                    <!-- Shared High-Bandwidth Link -->
+                    <rect x="255" y="70" width="230" height="25" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+                    <text x="370" y="87" text-anchor="middle" font-size="11.5" font-weight="800" fill="#854d0e">1 Shared Link (n Channels)</text>
+
+                    <!-- DEMUX Trapezoid -->
+                    <polygon points="485,58 565,30 565,135 485,107" fill="#15803d" stroke="#0f172a" stroke-width="2"/>
+                    <text x="528" y="87" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">DEMUX</text>
+                    <text x="528" y="152" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">(1 link to n outputs)</text>
+
+                    <!-- Output Lines -->
+                    <line x1="565" y1="55" x2="675" y2="35" stroke="#1976d2" stroke-width="2.5"/>
+                    <line x1="565" y1="82" x2="675" y2="82" stroke="#16a34a" stroke-width="2.5"/>
+                    <line x1="565" y1="110" x2="675" y2="130" stroke="#dc2626" stroke-width="2.5"/>
+                    <text x="682" y="39" font-size="11" font-weight="700" fill="#1e3a8a">Ch 1</text>
+                    <text x="682" y="86" font-size="11" font-weight="700" fill="#166534">Ch 2</text>
+                    <text x="682" y="134" font-size="11" font-weight="700" fill="#991b1b">Ch 3</text>
+                </svg>
+            </div>
+
+            <h3 class="sub-title">5.1 Three Major Multiplexing Techniques</h3>
+
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h4 class="mini-title m-0" style="margin:0;">1. FDM (Frequency Division Multiplexing)</h4>
+                    <span class="tag-pill">Analog Technique | Frequency Bands</span>
+                </div>
+                <div class="definition-box">
+                    <span class="definition-label">Definition</span>
+                    <strong>Frequency Division Multiplexing (FDM)</strong> is an analog multiplexing technique that partitions the total available bandwidth of a transmission medium into multiple non-overlapping frequency sub-bands, each assigned to a distinct carrier signal and separated by unused <strong>guard bands</strong> to prevent inter-channel interference.
+                </div>
+                <p class="text-sm m-0"><em>व्यावहारिक उदाहरण:</em> AM/FM Radio प्रसारण, केबल टेलीविज़न (Cable TV) और पारंपरिक ब्रॉडबैंड चैनल्स।</p>
+            </div>
+
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h4 class="mini-title m-0" style="margin:0;">2. WDM (Wavelength Division Multiplexing)</h4>
+                    <span class="tag-pill">Analog Optical Technique | Fiber Optic Cables</span>
+                </div>
+                <div class="definition-box">
+                    <span class="definition-label">Definition</span>
+                    <strong>Wavelength Division Multiplexing (WDM)</strong> is an optical analog multiplexing technique designed for fiber-optic cables that combines multiple light signals of distinct wavelengths (&lambda;<sub>1</sub>, &lambda;<sub>2</sub>, &hellip;, &lambda;<sub>n</sub>) onto a single optical fiber using optical prisms or gratings, and separates them at the receiver.
+                </div>
+                <p class="text-sm m-0">उच्च क्षमता वाली आधुनिक ऑप्टिकल तकनीक को <strong>DWDM (Dense Wavelength Division Multiplexing)</strong> कहा जाता है।</p>
+            </div>
+
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h4 class="mini-title m-0" style="margin:0;">3. TDM (Time Division Multiplexing)</h4>
+                    <span class="tag-pill">Digital Technique | Shared Time Slots</span>
+                </div>
+                <div class="definition-box">
+                    <span class="definition-label">Definition</span>
+                    <strong>Time Division Multiplexing (TDM)</strong> is a digital multiplexing technique in which multiple low-rate digital streams share the full bandwidth of a single high-rate link by interleaving data units into recurring, non-overlapping <strong>time slots</strong>.
+                </div>
+                <ul class="ncert-list text-sm m-0">
+                    <li><strong>A. Synchronous TDM:</strong> इसमें प्रत्येक इनपुट डिवाइस को हर फ्रेम में एक <strong>निश्चित (Fixed) टाइम स्लॉट</strong> मिलता है—भले ही उसके पास भेजने के लिए डेटा न हो (जिससे खाली स्लॉट जाने पर बैंडविड्थ बर्बाद होती है)।</li>
+                    <li><strong>B. Statistical (Asynchronous) TDM:</strong> इसमें टाइम स्लॉट केवल उन्हीं सक्रिय (Active) डिवाइस को <strong>डायनामिक रूप से (On-Demand)</strong> दिए जाते हैं जिनके पास वास्तव में भेजने के लिए डेटा होता है। हर स्लॉट के साथ डिवाइस का पता (Address) जुड़ा होता है जिससे बैंडविड्थ की बर्बादी नहीं होती।</li>
+                </ul>
+            </div>
+
+            <div class="ncert-table-wrapper">
+                <table class="ncert-table">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>FDM</th>
+                            <th>WDM</th>
+                            <th>TDM</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Signal Type</strong></td>
+                            <td>Analog</td>
+                            <td>Analog (Optical Light Waves)</td>
+                            <td><strong>Digital</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Division Basis</strong></td>
+                            <td>Frequency</td>
+                            <td>Wavelength of Light</td>
+                            <td>Time (Time Slots)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Key Component</strong></td>
+                            <td>Modulator &amp; Bandpass Filter</td>
+                            <td>Optical Prism</td>
+                            <td>Synchronized Electronic Switches</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Interference Guard</strong></td>
+                            <td>Guard Bands required</td>
+                            <td>Wavelength separation</td>
+                            <td>Synchronization Bits</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Main Application</strong></td>
+                            <td>FM Radio, Cable TV</td>
+                            <td>High-speed Fiber Optic Backbone</td>
+                            <td>Digital Telephony, GSM, ISDN</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             UNIT 6: ERROR DETECTION AND CORRECTION METHODS
+             ============================================================ -->
+        <section id="sec-errors" class="ncert-chapter topic-section">
+            <span class="chapter-badge">Unit 6: Data Integrity &amp; Reliability</span>
+            <h2 class="section-title"><i class="fa-solid fa-shield-virus text-primary-600"></i> Error Detection &amp; Correction Methods</h2>
+
+            <h3 class="sub-title">6.1 Types of Transmission Errors &amp; Redundancy</h3>
+            <div class="definition-box">
+                <span class="definition-label">Formal Definitions</span>
+                • <strong>Transmission Error:</strong> A condition in which the binary bit sequence received at the destination differs from the sequence transmitted by the source due to channel noise or interference.<br>
+                • <strong>Single-Bit Error:</strong> An error in which exactly one bit of a given data unit is inverted (<span class="inline-code">0 &rarr; 1</span> or <span class="inline-code">1 &rarr; 0</span>).<br>
+                • <strong>Burst Error:</strong> An error in which two or more bits in a data unit are altered, with burst length measured from the first corrupted bit to the last corrupted bit.<br>
+                • <strong>Redundancy:</strong> The systematic addition of mathematically computed check bits (redundant bits) to the original dataword to enable error detection or correction at the receiver.
+            </div>
+
+            <h3 class="sub-title">6.2 Error Detection Methods (त्रुटि पहचानने की विधियाँ)</h3>
+
+            <!-- 1. Parity Check (VRC & LRC) -->
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h4 class="mini-title m-0" style="margin:0;">1. Simple Parity Check (VRC) &amp; Two-Dimensional Parity (LRC)</h4>
+                    <span class="tag-pill">Simplest Detection Method</span>
+                </div>
+                <div class="definition-box">
+                    <span class="definition-label">Definition</span>
+                    <strong>Parity Check (Vertical Redundancy Check — VRC)</strong> is an error-detection technique in which a single redundant <em>parity bit</em> is appended to a dataword such that the total count of <span class="inline-code">1</span>s in the resulting codeword conforms to a predefined parity scheme (<strong>Even Parity</strong> or <strong>Odd Parity</strong>).
+                </div>
+                <ul class="ncert-list text-sm mb-2">
+                    <li><strong>Even Parity:</strong> यदि डेटा में <span class="inline-code">1</span> की गिनती विषम है तो Parity Bit = <span class="inline-code">1</span> जोड़ते हैं, सम है तो <span class="inline-code">0</span> जोड़ते हैं (ताकि कुल <span class="inline-code">1</span> सम रहें)।</li>
+                    <li><strong>Odd Parity:</strong> Parity Bit इस प्रकार जोड़ा जाता है कि पूरे डेटा में <span class="inline-code">1</span> की कुल संख्या विषम (Odd) रहे।</li>
+                    <li><strong>सीमा (Limitation):</strong> यह सभी <strong>विषम संख्या (1, 3, 5...)</strong> के बिट एरर तो पकड़ लेता है, लेकिन यदि <strong>2 या सम संख्या (Even)</strong> के बिट्स बदल जाएँ तो यह त्रुटि नहीं पकड़ पाता!</li>
+                </ul>
+                <p class="text-sm m-0"><strong>Two-Dimensional Parity Check (LRC — Longitudinal Redundancy Check):</strong> इसमें डेटा को एक टेबल (Rows और Columns) में व्यवस्थित किया जाता है और हर Row के साथ-साथ हर Column का भी Parity Bit निकालकर एक अतिरिक्त Parity Row भेजी जाती है। यह Burst Errors पकड़ने की क्षमता को काफी बढ़ा देता है।</p>
+            </div>
+
+            <!-- 2. Checksum -->
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h4 class="mini-title m-0" style="margin:0;">2. Checksum Method</h4>
+                    <span class="tag-pill">Used in IP, TCP &amp; UDP Headers</span>
+                </div>
+                <div class="definition-box">
+                    <span class="definition-label">Definition</span>
+                    <strong>Checksum</strong> is an error-detection mechanism based on <strong>1's complement arithmetic</strong>, wherein a message is partitioned into fixed-size <i>k</i>-bit segments, summed with end-around carry, and complemented to produce a check value transmitted alongside the data.
+                </div>
+                <ol class="ncert-list text-sm m-0">
+                    <li><strong>Sender Side:</strong> सभी डेटा खंडों को बाइनरी में जोड़ा जाता है (अतिरिक्त Carry को नीचे जोड़ दिया जाता है — Wrap-around Carry)। अंत में योग का <strong>1's Complement</strong> निकाला जाता है, जिसे <strong>Checksum</strong> कहते हैं और डेटा के साथ भेज दिया जाता है।</li>
+                    <li><strong>Receiver Side:</strong> Receiver प्राप्त सभी डेटा खंडों और Checksum को एक साथ जोड़कर उसका 1's Complement निकालता है। यदि परिणाम <strong>सभी शून्य (<span class="inline-code">0000...0</span>)</strong> आता है, तो डेटा <strong>त्रुटि-रहित (Accept)</strong> है; अन्यथा डेटा को अस्वीकार (Discard) कर दिया जाता है।</li>
+                </ol>
+            </div>
+
+            <!-- 3. CRC -->
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h4 class="mini-title m-0" style="margin:0;">3. CRC (Cyclic Redundancy Check)</h4>
+                    <span class="tag-pill">Most Powerful | Modulo-2 Binary Division (XOR)</span>
+                </div>
+                <div class="definition-box">
+                    <span class="definition-label">Definition</span>
+                    <strong>Cyclic Redundancy Check (CRC)</strong> is a robust polynomial-based error-detection code utilizing <strong>modulo-2 binary division (XOR arithmetic)</strong> against a predetermined generator polynomial to produce a remainder (CRC check sequence) capable of detecting single-bit, double-bit, and high-order burst errors.
+                </div>
+                <ol class="ncert-list text-sm mb-3">
+                    <li><strong>Step 1 (Append Zeros):</strong> यदि Divisor (Generator) की लंबाई <span class="inline-code">k</span> बिट्स है, तो Sender मूल डेटा के अंत में <span class="highlight">(k &minus; 1) शून्य (0s)</span> जोड़ देता है।</li>
+                    <li><strong>Step 2 (Binary XOR Division):</strong> इस नए डेटा को Divisor से <strong>Modulo-2 Division (XOR ऑपरेशन)</strong> द्वारा भाग दिया जाता है।</li>
+                    <li><strong>Step 3 (Attach CRC Remainder):</strong> जो <span class="inline-code">(k &minus; 1)</span> बिट का <strong>शेषफल (Remainder / CRC)</strong> बचता है, उसे जोड़े गए शून्यों के स्थान पर रखकर (Codeword = Data + CRC) भेजा जाता है।</li>
+                    <li><strong>Step 4 (Receiver Verification):</strong> Receiver प्राप्त Codeword को उसी समान Divisor से भाग देता है। यदि अंतिम शेषफल (Syndrome) <strong><span class="inline-code">0</span></strong> आता है तो डेटा सही है; गैर-शून्य शेषफल त्रुटि दर्शाता है।</li>
+                </ol>
+
+                <!-- Clean Academic Worked Example replacing dark code-block -->
+                <div class="example-box">
+                    <div class="example-header"><i class="fa-solid fa-pen-to-square"></i> Worked Example: CRC Encoding &amp; Verification (Modulo-2 XOR Division)</div>
+                    <div class="example-body">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                            <div class="bg-slate-50 border border-slate-200 rounded p-2.5">
+                                <span class="text-xs font-bold uppercase text-slate-500 block">Original Dataword</span>
+                                <span class="font-bold text-primary-700 tracking-widest text-base">1 0 0 1 0 0</span>
+                            </div>
+                            <div class="bg-slate-50 border border-slate-200 rounded p-2.5">
+                                <span class="text-xs font-bold uppercase text-slate-500 block">Generator / Divisor (Length k = 4)</span>
+                                <span class="font-bold text-red-700 tracking-widest text-base">1 1 0 1</span> <span class="text-xs text-slate-600">(x<sup>3</sup> + x<sup>2</sup> + 1)</span>
+                            </div>
+                        </div>
+                        <div class="example-step">
+                            <strong>Step 1 — Append (k &minus; 1) = 3 Zeros:</strong> Augmented Dataword = <strong>100100<span class="text-red-600">000</span></strong>
+                        </div>
+                        <div class="example-step">
+                            <strong>Step 2 — Perform Modulo-2 Division (XOR Rule: Same bits &rarr; 0, Different bits &rarr; 1):</strong><br>
+                            Dividing <strong>100100000</strong> by <strong>1101</strong> yields a 3-bit Remainder (CRC) = <span class="highlight">001</span>
+                        </div>
+                        <div class="example-step">
+                            <strong>Step 3 — Form Transmitted Codeword (Data + CRC):</strong> Replace the appended zeros with the remainder &rarr; <strong>100100<span class="text-green-700">001</span></strong>
+                        </div>
+                        <div class="example-result">
+                            <i class="fa-solid fa-circle-check mr-1"></i> Receiver Verification: Divide received <strong>100100001</strong> by <strong>1101</strong> &rarr; Remainder (Syndrome) = <strong>000</strong> &rArr; No Error Detected (Data Accepted).
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="sub-title">6.3 Error Correction Methods (त्रुटि सुधार की विधियाँ)</h3>
+            <div class="definition-box">
+                <span class="definition-label">Formal Definitions</span>
+                • <strong>Backward Error Correction (ARQ — Automatic Repeat Request):</strong> A mechanism where the receiver discards corrupted frames upon error detection and requests retransmission from the sender.<br>
+                • <strong>Forward Error Correction (FEC):</strong> A mechanism where the receiver uses embedded redundant bits to mathematically locate and correct corrupted bits autonomously without requiring retransmission.
+            </div>
+
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <h4 class="mini-title m-0" style="margin:0;">Hamming Code (Single-Bit Error Correction)</h4>
+                    <span class="tag-pill">Formula: 2<sup>r</sup> &ge; m + r + 1</span>
+                </div>
+                <div class="definition-box">
+                    <span class="definition-label">Definition</span>
+                    <strong>Hamming Code</strong>, invented by Richard Hamming in 1950, is a linear block Forward Error Correction (FEC) code capable of detecting up to two simultaneous bit errors and autonomously correcting any single-bit error by placing redundant parity bits at bit positions corresponding to powers of 2.
+                </div>
+                <ol class="ncert-list text-sm mb-3">
+                    <li><strong>Number of Redundant Bits (<span class="inline-code">r</span>):</strong> यदि डेटा में <span class="inline-code">m</span> बिट्स हैं, तो आवश्यक Parity Bits (<span class="inline-code">r</span>) सूत्र <span class="highlight">2<sup>r</sup> &ge; m + r + 1</span> से निकाले जाते हैं। <em>(जैसे <span class="inline-code">m = 4</span> डेटा बिट्स के लिए <span class="inline-code">r = 3</span> चाहिए क्योंकि 2<sup>3</sup> = 8 &ge; 4 + 3 + 1, जिससे कुल 7-bit Hamming Code बनता है)।</em></li>
+                    <li><strong>Placement of Parity Bits:</strong> Parity bits (<span class="inline-code">P1, P2, P4, P8...</span>) को हमेशा <strong>2 की घात (Powers of 2: Position 1, 2, 4, 8...)</strong> पर रखा जाता है, और बाकी स्थानों (3, 5, 6, 7...) पर मूल डेटा बिट्स रखे जाते हैं।</li>
+                    <li><strong>Parity Coverage Rule:</strong>
+                        <ul class="ncert-list mt-1 mb-1">
+                            <li><strong>P<sub>1</sub> (Pos 1):</strong> 1 बिट चेक, 1 स्किप &rarr; Positions <strong>1, 3, 5, 7</strong></li>
+                            <li><strong>P<sub>2</sub> (Pos 2):</strong> 2 बिट चेक, 2 स्किप &rarr; Positions <strong>2, 3, 6, 7</strong></li>
+                            <li><strong>P<sub>4</sub> (Pos 4):</strong> 4 बिट चेक, 4 स्किप &rarr; Positions <strong>4, 5, 6, 7</strong></li>
+                        </ul>
+                    </li>
+                    <li><strong>Error Detection &amp; Correction at Receiver:</strong> Receiver पुनः <strong>P<sub>4</sub>, P<sub>2</sub>, P<sub>1</sub></strong> की जांच करता है। प्राप्त बाइनरी मान <strong>(P<sub>4</sub>P<sub>2</sub>P<sub>1</sub>)<sub>2</sub></strong> सीधे खराब बिट का <strong>दशमलव स्थान (Error Position)</strong> बता देता है! (जैसे <strong>101<sub>2</sub> = 5</strong> का अर्थ है कि 5वां बिट गलत है — Receiver बस 5वें बिट को पलटकर डेटा ठीक कर लेता है)।</li>
+                </ol>
+
+                <!-- Clean Academic Worked Example with Bit Table replacing dark code-block -->
+                <div class="example-box">
+                    <div class="example-header"><i class="fa-solid fa-table-cells"></i> Worked Example: 7-Bit Hamming Code Construction (Even Parity) for 4-Bit Data = 1011</div>
+                    <div class="example-body">
+                        <p class="text-sm mb-2"><strong>Step 1 — Determine Parity Count &amp; Arrange Bit Positions (Right to Left: 7 down to 1):</strong><br>
+                        Given <i>m</i> = 4 data bits (<i>D<sub>7</sub></i>=1, <i>D<sub>6</sub></i>=0, <i>D<sub>5</sub></i>=1, <i>D<sub>3</sub></i>=1). Since 2<sup>3</sup> = 8 &ge; 4 + 3 + 1, we require <strong><i>r</i> = 3</strong> parity bits at positions 1, 2, and 4.</p>
+
+                        <table class="bit-table">
+                            <thead>
+                                <tr>
+                                    <th>Bit Position</th>
+                                    <th>7</th>
+                                    <th>6</th>
+                                    <th>5</th>
+                                    <th>4</th>
+                                    <th>3</th>
+                                    <th>2</th>
+                                    <th>1</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Designation</strong></td>
+                                    <td class="bit-data">D<sub>7</sub></td>
+                                    <td class="bit-data">D<sub>6</sub></td>
+                                    <td class="bit-data">D<sub>5</sub></td>
+                                    <td class="bit-parity">P<sub>4</sub></td>
+                                    <td class="bit-data">D<sub>3</sub></td>
+                                    <td class="bit-parity">P<sub>2</sub></td>
+                                    <td class="bit-parity">P<sub>1</sub></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Initial Values</strong></td>
+                                    <td class="bit-data">1</td>
+                                    <td class="bit-data">0</td>
+                                    <td class="bit-data">1</td>
+                                    <td class="bit-parity">?</td>
+                                    <td class="bit-data">1</td>
+                                    <td class="bit-parity">?</td>
+                                    <td class="bit-parity">?</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Final Codeword</strong></td>
+                                    <td class="bit-data">1</td>
+                                    <td class="bit-data">0</td>
+                                    <td class="bit-data">1</td>
+                                    <td class="bit-parity">0</td>
+                                    <td class="bit-data">1</td>
+                                    <td class="bit-parity">0</td>
+                                    <td class="bit-parity">1</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="example-step">
+                            <strong>Step 2 — Compute Even Parity Bits:</strong><br>
+                            • <strong>P<sub>1</sub></strong> checks positions (1, 3, 5, 7) &rarr; (P<sub>1</sub>, 1, 1, 1) has three 1s (odd) &rArr; <strong>P<sub>1</sub> = 1</strong><br>
+                            • <strong>P<sub>2</sub></strong> checks positions (2, 3, 6, 7) &rarr; (P<sub>2</sub>, 1, 0, 1) has two 1s (even) &rArr; <strong>P<sub>2</sub> = 0</strong><br>
+                            • <strong>P<sub>4</sub></strong> checks positions (4, 5, 6, 7) &rarr; (P<sub>4</sub>, 1, 0, 1) has two 1s (even) &rArr; <strong>P<sub>4</sub> = 0</strong>
+                        </div>
+
+                        <div class="example-result">
+                            <i class="fa-solid fa-paper-plane mr-1"></i> Final 7-Bit Hamming Codeword Transmitted: <strong class="tracking-widest ml-1">1 0 1 0 1 0 1</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Parity Bit & Error Detection Simulator -->
+            <div class="terminal-sim">
+                <div class="terminal-header">
+                    <span><i class="fa-solid fa-bug-slash text-green-400 mr-2"></i>Interactive Parity Bit &amp; Single-Bit Error Detection Simulator</span>
+                    <span>Even / Odd Parity Checker</span>
+                </div>
+                <div class="sim-controls">
+                    <label class="text-xs font-bold text-gray-700">Binary Data:</label>
+                    <input type="text" id="parityData" class="sim-input w-36" value="1011001" maxlength="16" placeholder="e.g. 1011001">
+                    <select id="parityType" class="sim-select">
+                        <option value="even" selected>Even Parity</option>
+                        <option value="odd">Odd Parity</option>
+                    </select>
+                    <label class="text-xs font-bold text-gray-700">Simulate Flip at Bit #:</label>
+                    <input type="number" id="flipPos" class="sim-input w-20" value="0" min="0" max="17" title="0 means no error">
+                    <button class="sim-btn" onclick="runParitySim()">Generate &amp; Verify</button>
+                </div>
+                <div id="parityOutput" class="terminal-body">Original Data   : 1011001 (Number of 1s = 4)
+Parity Scheme   : EVEN PARITY
+Parity Bit Added: 0
+Transmitted Word: 10110010 (Total 1s = 4 -> Even)
+---------------------------------------------------------
+Simulated Error : None (Flip Bit = 0)
+Received Word   : 10110010 (Total 1s = 4)
+Receiver Status : [OK] Parity Valid -> Data Accepted!</div>
+            </div>
+
+            <div class="ncert-box ncert-tip">
+                <div class="ncert-box-title text-green-800"><i class="fa-solid fa-check-double"></i> Ultimate Revision Checklist (Unit II DCCN)</div>
+                <ul class="ncert-list text-sm m-0">
+                    <li><strong>OSI (7 Layers) vs TCP/IP (4 Layers):</strong> OSI is a conceptual ISO model; TCP/IP is the practical Internet protocol suite.</li>
+                    <li><strong>Analog vs Digital:</strong> Analog = continuous sine wave (Hz); Digital = discrete 0/1 square wave (bps).</li>
+                    <li><strong>Switching:</strong> Circuit (Dedicated path, Phone), Message (Store entire msg), Packet (Small packets — Datagram &amp; Virtual Circuit).</li>
+                    <li><strong>Multiplexing:</strong> FDM (Frequency + Guard Bands), WDM (Light Wavelengths on Fiber), TDM (Digital Time Slots — Sync &amp; Statistical).</li>
+                    <li><strong>Error Control:</strong> Parity (simple), Checksum (1's complement), CRC (XOR Polynomial division — best detection), Hamming Code (2<sup>r</sup> &ge; m + r + 1 — single-bit correction).</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="w-full mt-12 pt-6 border-t border-gray-300 text-center pb-8">
+            <p class="text-gray-700 font-semibold text-lg m-0 flex items-center justify-center">
+                <i class="fa-solid fa-laptop-code text-primary-600 mr-2"></i> Author: Aakash Sen | BitVedas Study Portal
+            </p>
+        </footer>
+
+    </main>
+
+    <script>
+        // Top Sticky Topic Navigation Filter
+        function selectTopic(sectionId, btnElement) {
+            const buttons = document.querySelectorAll('.topic-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+
+            const sections = document.querySelectorAll('.topic-section');
+
+            if (sectionId === 'all') {
+                sections.forEach(sec => sec.style.display = 'block');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                sections.forEach(sec => {
+                    sec.style.display = (sec.id === sectionId) ? 'block' : 'none';
+                });
+                const target = document.getElementById(sectionId);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        }
+
+        // Interactive OSI 7-Layer Inspector
+        function inspectOSI() {
+            const layer = document.getElementById('osiSelect').value;
+            const out = document.getElementById('osiOutput');
+
+            const osiInfo = {
+                "7":
+`Layer          : Layer 7 — Application Layer (Closest to User)
+PDU (Unit)     : Data / Message
+Key Protocols  : HTTP, HTTPS, FTP, SMTP, POP3, DNS, Telnet, SSH
+Core Functions : Network Virtual Terminal, File Transfer, Email & Directory Services`,
+                "6":
+`Layer          : Layer 6 — Presentation Layer (Translator)
+PDU (Unit)     : Data
+Key Standards  : SSL/TLS, ASCII, Unicode, JPEG, MPEG, GIF
+Core Functions : Translation (Syntax/Format), Encryption/Decryption, Data Compression`,
+                "5":
+`Layer          : Layer 5 — Session Layer (Dialog Controller)
+PDU (Unit)     : Data
+Key Protocols  : NetBIOS, RPC, PPTP, SAP
+Core Functions : Session Setup/Maintenance/Teardown, Dialog Control, Synchronization Checkpoints`,
+                "4":
+`Layer          : Layer 4 — Transport Layer (Heart of OSI)
+PDU (Unit)     : Segment (TCP) / Datagram (UDP)
+Delivery Type  : Process-to-Process (End-to-End) Delivery
+Addressing     : Port Number (16-bit, e.g., 80, 443, 21)
+Key Protocols  : TCP, UDP, SCTP
+Core Functions : Segmentation, Reassembly, Flow Control, Error Control`,
+                "3":
+`Layer          : Layer 3 — Network Layer
+PDU (Unit)     : Packet
+Delivery Type  : Source-to-Destination (Host-to-Host) across Networks
+Addressing     : Logical Address (IPv4 / IPv6)
+Devices/Proto  : Router | IP, ICMP, ARP, OSPF, BGP
+Core Functions : Logical Addressing, Routing (Best Path Selection), Fragmentation`,
+                "2":
+`Layer          : Layer 2 — Data Link Layer (Sublayers: LLC & MAC)
+PDU (Unit)     : Frame
+Delivery Type  : Node-to-Node (Hop-to-Hop) within same network
+Addressing     : Physical Address (48-bit MAC Address)
+Devices/Proto  : Switch, Bridge, NIC | Ethernet, Wi-Fi, PPP
+Core Functions : Framing, MAC Addressing, Error Detection (CRC), Flow & Access Control`,
+                "1":
+`Layer          : Layer 1 — Physical Layer
+PDU (Unit)     : Bits (0s and 1s)
+Devices/Media  : Hub, Repeater, Modem, Twisted Pair, Coaxial, Fiber Optic
+Core Functions : Bit Representation (Signals), Bit Rate, Clock Synchronization, Topology & Duplex Mode`
+            };
+
+            out.innerText = osiInfo[layer] || "";
+        }
+
+        // Interactive Parity Bit & Single-Bit Error Simulator
+        function runParitySim() {
+            const raw = document.getElementById('parityData').value.trim();
+            const type = document.getElementById('parityType').value;
+            const flipPos = parseInt(document.getElementById('flipPos').value) || 0;
+            const out = document.getElementById('parityOutput');
+
+            if (!/^[01]+$/.test(raw)) {
+                out.innerText = "Error: Please enter a valid binary string containing ONLY 0s and 1s (e.g., 1011001).";
+                return;
+            }
+
+            const onesCount = (raw.match(/1/g) || []).length;
+            let parityBit = "0";
+            if (type === "even") {
+                parityBit = (onesCount % 2 === 0) ? "0" : "1";
+            } else {
+                parityBit = (onesCount % 2 === 0) ? "1" : "0";
+            }
+
+            const transmitted = raw + parityBit;
+            let received = transmitted;
+            let simNote = "None (Flip Bit = 0)";
+
+            if (flipPos > 0) {
+                if (flipPos > transmitted.length) {
+                    out.innerText = `Error: Flip bit position must be between 0 and ${transmitted.length} (length of transmitted word).`;
+                    return;
+                }
+                const idx = flipPos - 1;
+                const flippedChar = transmitted[idx] === "0" ? "1" : "0";
+                received = transmitted.slice(0, idx) + flippedChar + transmitted.slice(idx + 1);
+                simNote = `Bit #${flipPos} flipped (${transmitted[idx]} -> ${flippedChar})`;
+            }
+
+            const recvOnes = (received.match(/1/g) || []).length;
+            const isValid = (type === "even") ? (recvOnes % 2 === 0) : (recvOnes % 2 === 1);
+            const statusMsg = isValid
+                ? "[OK] Parity Valid -> Data Accepted!"
+                : "[ERROR DETECTED] Parity Mismatch -> Request Retransmission!";
+
+            out.innerText =
+`Original Data   : ${raw} (Number of 1s = ${onesCount})
+Parity Scheme   : ${type.toUpperCase()} PARITY
+Parity Bit Added: ${parityBit}
+Transmitted Word: ${transmitted} (Total 1s = ${onesCount + Number(parityBit)} -> ${type === 'even' ? 'Even' : 'Odd'})
+---------------------------------------------------------
+Simulated Error : ${simNote}
+Received Word   : ${received} (Total 1s = ${recvOnes})
+Receiver Status : ${statusMsg}`;
+        }
+    </script>
+</body>
+</html>

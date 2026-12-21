@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MySQL Complete Queries Cheat Sheet | BitVedas</title>
+    <!-- Google Fonts: Inter, Cascadia Code, Noto Sans Devanagari -->
+    <link href="https://fonts.googleapis.com/css2?family=Cascadia+Code:wght@400;600&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .font-mono-sql {
+            font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+        }
+        /* SQL Code Block Styling */
+        .sql-box {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            border: 1px solid #334155;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+        }
+        .sql-header {
+            background-color: #1e293b;
+            padding: 0.45rem 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #334155;
+            font-size: 0.75rem;
+            color: #94a3b8;
+        }
+        .sql-code {
+            padding: 0.9rem 1.1rem;
+            font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+            font-size: 0.86rem;
+            line-height: 1.65;
+            overflow-x: auto;
+            white-space: pre;
+            margin: 0;
+        }
+        .kw { color: #38bdf8; font-weight: 600; }   /* SQL Keywords */
+        .fn { color: #c084fc; font-weight: 600; }   /* Functions */
+        .str { color: #4ade80; }                    /* Strings */
+        .num { color: #fb923c; }                    /* Numbers */
+        .cmt { color: #64748b; font-style: italic; }/* Comments */
+
+        /* Copy Button */
+        .copy-btn {
+            background-color: #334155;
+            color: #f1f5f9;
+            padding: 0.25rem 0.65rem;
+            border-radius: 0.375rem;
+            font-size: 0.73rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            border: 1px solid #475569;
+        }
+        .copy-btn:hover {
+            background-color: #0284c7;
+            border-color: #38bdf8;
+        }
+        .copy-btn.copied {
+            background-color: #16a34a;
+            border-color: #4ade80;
+            color: #ffffff;
+        }
+
+        /* Category Filter Pills */
+        .cat-btn {
+            padding: 0.45rem 0.95rem;
+            border-radius: 9999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            border: 1.5px solid #cbd5e1;
+            background-color: #ffffff;
+            color: #334155;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        .cat-btn:hover {
+            transform: translateY(-1px);
+            border-color: #6366f1;
+            color: #4f46e5;
+            background-color: #eef2ff;
+        }
+        .cat-btn.active {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+        }
+
+        /* Simulator Tab Buttons */
+        .sim-tab {
+            padding: 0.45rem 0.85rem;
+            border-radius: 0.5rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border: 1.5px solid #cbd5e1;
+            background: #ffffff;
+            color: #334155;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .sim-tab:hover {
+            background: #f1f5f9;
+        }
+        .sim-tab.active {
+            background: #0f172a;
+            color: #38bdf8;
+            border-color: #0f172a;
+        }
+
+        /* Highlight animation for updated row/col in simulator */
+        @keyframes flashHighlight {
+            0% { background-color: #bbf7d0; }
+            100% { background-color: transparent; }
+        }
+        .row-flash {
+            animation: flashHighlight 1.6s ease-out;
+        }
+        .col-flash {
+            animation: flashHighlight 1.6s ease-out;
+        }
+
+        /* Hide scrollbar for horizontal pill bar on mobile */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- =========================================================
+         TOP STICKY HEADER (BitVedas Branding)
+         ========================================================= -->
+    <header class="bg-white/95 backdrop-blur-md shadow-sm w-full sticky top-0 z-50 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
+            <a href="https://bitsvedas.github.io/bitveda/" target="_blank" class="flex items-center gap-3 hover:opacity-85 transition">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md">
+                    <i class="fa-solid fa-book-open-reader text-xl"></i>
+                </div>
+                <span class="font-extrabold text-2xl text-slate-900 tracking-tight">BitVedas</span>
+            </a>
+
+            <a href="https://bitsvedas.github.io/bitveda/" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-600 hover:text-white font-semibold text-sm transition">
+                <i class="fa-solid fa-house"></i> Home
+            </a>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         HERO / PAGE HEADING & SEARCH BAR
+         ========================================================= -->
+    <section class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white py-10 px-4 border-b border-slate-800">
+        <div class="max-w-5xl mx-auto text-center">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-300 text-xs font-bold uppercase tracking-wider mb-3">
+                <i class="fa-solid fa-database"></i> Complete SQL Reference Guide
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-sky-300 via-white to-indigo-300 bg-clip-text text-transparent">
+                MySQL Complete Queries Cheat Sheet
+            </h1>
+            <p class="mt-3 text-slate-300 text-base sm:text-lg max-w-3xl mx-auto leading-relaxed">
+                MySQL की सभी ज़रूरी Queries — <strong>DDL, ALTER TABLE (Add/Drop/Rename Column), DML (Insert/Update/Delete), DQL (Select), Functions, Joins, DCL &amp; TCL</strong> — आसान हिंदी explanation, one-click Copy और Live Simulator के साथ।
+            </p>
+
+            <!-- Real-time Search Bar -->
+            <div class="mt-6 max-w-2xl mx-auto relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                <input
+                    type="text"
+                    id="searchInput"
+                    oninput="applyFilters()"
+                    placeholder="Search any query... e.g. add column, rename, delete, update, truncate, join, group by"
+                    class="w-full pl-11 pr-10 py-3.5 rounded-xl bg-white text-slate-900 placeholder-slate-400 font-medium shadow-lg focus:outline-none focus:ring-4 focus:ring-sky-400/40 text-sm sm:text-base"
+                >
+                <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1.5" title="Clear Search">
+                    <i class="fa-solid fa-circle-xmark text-lg"></i>
+                </button>
+            </div>
+            <p id="searchStatus" class="mt-2 text-xs text-sky-300 font-medium hidden"></p>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         STICKY CATEGORY FILTER BAR
+         ========================================================= -->
+    <nav class="sticky top-16 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center gap-2 overflow-x-auto no-scrollbar">
+            <button onclick="setCategory('all', this)" class="cat-btn active"><i class="fa-solid fa-layer-group mr-1"></i> All</button>
+            <button onclick="setCategory('overview', this)" class="cat-btn"><i class="fa-solid fa-sitemap mr-1 text-indigo-600"></i> Overview &amp; DB</button>
+            <button onclick="setCategory('ddl', this)" class="cat-btn"><i class="fa-solid fa-table mr-1 text-purple-600"></i> DDL</button>
+            <button onclick="setCategory('alter', this)" class="cat-btn"><i class="fa-solid fa-wrench mr-1 text-teal-600"></i> ALTER &amp; Columns</button>
+            <button onclick="setCategory('dml', this)" class="cat-btn"><i class="fa-solid fa-pen-to-square mr-1 text-emerald-600"></i> DML</button>
+            <button onclick="setCategory('dql', this)" class="cat-btn"><i class="fa-solid fa-magnifying-glass-chart mr-1 text-amber-600"></i> DQL (SELECT)</button>
+            <button onclick="setCategory('joins', this)" class="cat-btn"><i class="fa-solid fa-circle-nodes mr-1 text-rose-600"></i> Functions &amp; Joins</button>
+            <button onclick="setCategory('dcl-tcl', this)" class="cat-btn"><i class="fa-solid fa-shield-halved mr-1 text-slate-600"></i> DCL &amp; TCL</button>
+            <button onclick="setCategory('simulator', this)" class="cat-btn"><i class="fa-solid fa-terminal mr-1 text-sky-600"></i> Live Simulator</button>
+        </div>
+    </nav>
+
+    <!-- =========================================================
+         MAIN CONTENT AREA
+         ========================================================= -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full space-y-12">
+
+        <!-- Empty Search Fallback -->
+        <div id="noResultsBox" class="hidden text-center py-14 bg-white rounded-2xl border border-slate-200 shadow-sm">
+            <i class="fa-solid fa-face-frown-open text-4xl text-slate-400 mb-3"></i>
+            <h3 class="text-xl font-bold text-slate-800">No Matching Queries Found</h3>
+            <p class="text-slate-500 text-sm mt-1">कोई दूसरा keyword try करें जैसे <strong>add column</strong>, <strong>update</strong>, <strong>delete</strong>, <strong>join</strong>, या <strong>rollback</strong>।</p>
+            <button onclick="clearSearch()" class="mt-4 px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition">Show All Queries</button>
+        </div>
+
+        <!-- =====================================================
+             SECTION 1: OVERVIEW & DATABASE COMMANDS (INDIGO THEME)
+             ===================================================== -->
+        <section id="sec-overview" data-section="overview" class="cheat-section scroll-mt-36">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b-2 border-indigo-500">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold shadow">1</span>
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-slate-900">SQL Sub-Languages Overview &amp; Database Commands</h2>
+                        <p class="text-sm text-slate-600">SQL के 5 मुख्य प्रकार और Database बनाने/देखने की basic commands</p>
+                    </div>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">INDIGO • BASICS</span>
+            </div>
+
+            <!-- Inline SVG Diagram: 5 SQL Categories -->
+            <div class="query-card bg-white rounded-2xl border border-indigo-200 border-t-4 border-t-indigo-600 p-5 shadow-sm mb-6" data-keywords="sql categories ddl dml dql dcl tcl overview diagram sub-languages">
+                <h3 class="text-lg font-bold text-indigo-900 mb-2"><i class="fa-solid fa-diagram-project mr-2"></i>5 Categories of SQL Commands</h3>
+                <p class="text-sm text-slate-600 mb-4">SQL commands को उनके काम के आधार पर <strong>5 categories</strong> में बाँटा जाता है — Table का structure बनाने से लेकर Data डालने, पढ़ने, permission देने और Transaction control करने तक:</p>
+                <div class="overflow-x-auto">
+                    <svg viewBox="0 0 880 220" class="w-full max-w-4xl mx-auto h-auto" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Root Node -->
+                        <rect x="350" y="10" width="180" height="42" rx="10" fill="#1e1b4b"/>
+                        <text x="440" y="36" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800" font-family="Inter, sans-serif">SQL COMMANDS</text>
+
+                        <!-- Connector Lines -->
+                        <line x1="440" y1="52" x2="440" y2="75" stroke="#6366f1" stroke-width="2.5"/>
+                        <line x1="88" y1="75" x2="792" y2="75" stroke="#6366f1" stroke-width="2.5"/>
+                        <line x1="88" y1="75" x2="88" y2="96" stroke="#9333ea" stroke-width="2.5"/>
+                        <line x1="264" y1="75" x2="264" y2="96" stroke="#059669" stroke-width="2.5"/>
+                        <line x1="440" y1="75" x2="440" y2="96" stroke="#d97706" stroke-width="2.5"/>
+                        <line x1="616" y1="75" x2="616" y2="96" stroke="#e11d48" stroke-width="2.5"/>
+                        <line x1="792" y1="75" x2="792" y2="96" stroke="#0284c7" stroke-width="2.5"/>
+
+                        <!-- DDL -->
+                        <rect x="12" y="96" width="152" height="114" rx="10" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/>
+                        <rect x="12" y="96" width="152" height="30" rx="8" fill="#9333ea"/>
+                        <text x="88" y="116" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">DDL (Structure)</text>
+                        <text x="88" y="144" text-anchor="middle" fill="#581c87" font-size="11" font-weight="700">CREATE, ALTER</text>
+                        <text x="88" y="164" text-anchor="middle" fill="#581c87" font-size="11" font-weight="700">DROP, TRUNCATE</text>
+                        <text x="88" y="184" text-anchor="middle" fill="#581c87" font-size="11" font-weight="700">RENAME</text>
+
+                        <!-- DML -->
+                        <rect x="188" y="96" width="152" height="114" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+                        <rect x="188" y="96" width="152" height="30" rx="8" fill="#059669"/>
+                        <text x="264" y="116" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">DML (Data/Rows)</text>
+                        <text x="264" y="148" text-anchor="middle" fill="#065f46" font-size="11.5" font-weight="700">INSERT</text>
+                        <text x="264" y="169" text-anchor="middle" fill="#065f46" font-size="11.5" font-weight="700">UPDATE</text>
+                        <text x="264" y="190" text-anchor="middle" fill="#065f46" font-size="11.5" font-weight="700">DELETE</text>
+
+                        <!-- DQL -->
+                        <rect x="364" y="96" width="152" height="114" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+                        <rect x="364" y="96" width="152" height="30" rx="8" fill="#d97706"/>
+                        <text x="440" y="116" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">DQL (Querying)</text>
+                        <text x="440" y="150" text-anchor="middle" fill="#92400e" font-size="12" font-weight="800">SELECT</text>
+                        <text x="440" y="171" text-anchor="middle" fill="#92400e" font-size="10.5" font-weight="600">WHERE, ORDER BY</text>
+                        <text x="440" y="189" text-anchor="middle" fill="#92400e" font-size="10.5" font-weight="600">GROUP BY, HAVING</text>
+
+                        <!-- DCL -->
+                        <rect x="540" y="96" width="152" height="114" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+                        <rect x="540" y="96" width="152" height="30" rx="8" fill="#e11d48"/>
+                        <text x="616" y="116" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">DCL (Security)</text>
+                        <text x="616" y="156" text-anchor="middle" fill="#9f1239" font-size="11.5" font-weight="700">GRANT</text>
+                        <text x="616" y="178" text-anchor="middle" fill="#9f1239" font-size="11.5" font-weight="700">REVOKE</text>
+
+                        <!-- TCL -->
+                        <rect x="716" y="96" width="152" height="114" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+                        <rect x="716" y="96" width="152" height="30" rx="8" fill="#0284c7"/>
+                        <text x="792" y="116" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">TCL (Transaction)</text>
+                        <text x="792" y="146" text-anchor="middle" fill="#075985" font-size="11" font-weight="700">START TRANSACTION</text>
+                        <text x="792" y="167" text-anchor="middle" fill="#075985" font-size="11" font-weight="700">COMMIT, ROLLBACK</text>
+                        <text x="792" y="188" text-anchor="middle" fill="#075985" font-size="11" font-weight="700">SAVEPOINT</text>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Database Commands Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <div class="query-card bg-white rounded-2xl border border-indigo-200 border-l-4 border-l-indigo-600 p-5 shadow-sm" data-keywords="show databases create database if not exists use drop database">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-lg text-slate-900">Database Create, Use &amp; Drop</h3>
+                        <span class="px-2.5 py-0.5 rounded bg-indigo-100 text-indigo-700 text-xs font-bold">Database</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3">नया <strong>Database</strong> बनाने, सभी Databases की list देखने, किसी Database को select (active) करने और delete करने के लिए ये commands use होती हैं।</p>
+                    <div class="sql-box">
+                        <div class="sql-header"><span>MySQL</span><button class="copy-btn" onclick="copySQL(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="sql-code"><span class="cmt">-- Show all existing databases</span>
+<span class="kw">SHOW DATABASES</span>;
+
+<span class="cmt">-- Create a new database</span>
+<span class="kw">CREATE DATABASE</span> college_db;
+
+<span class="cmt">-- Create safely only if it does not already exist</span>
+<span class="kw">CREATE DATABASE IF NOT EXISTS</span> college_db;
+
+<span class="cmt">-- Select database to work inside it</span>
+<span class="kw">USE</span> college_db;
+
+<span class="cmt">-- Permanently delete a database and all its tables</span>
+<span class="kw">DROP DATABASE IF EXISTS</span> old_db;</pre>
+                    </div>
+                </div>
+
+                <div class="query-card bg-white rounded-2xl border border-indigo-200 border-l-4 border-l-indigo-600 p-5 shadow-sm" data-keywords="show tables describe desc table structure schema columns">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-lg text-slate-900">Inspect Tables &amp; Table Schema</h3>
+                        <span class="px-2.5 py-0.5 rounded bg-indigo-100 text-indigo-700 text-xs font-bold">Inspect</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3">Current Database में मौजूद सभी <strong>Tables</strong> देखने और किसी Table के सभी <strong>Columns, Data Types, Null &amp; Key Constraints</strong> check करने के लिए।</p>
+                    <div class="sql-box">
+                        <div class="sql-header"><span>MySQL</span><button class="copy-btn" onclick="copySQL(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="sql-code"><span class="cmt">-- List all tables in the selected database</span>
+<span class="kw">SHOW TABLES</span>;
+
+<span class="cmt">-- View full column structure (Schema) of a table</span>
+<span class="kw">DESCRIBE</span> students;
+
+<span class="cmt">-- Short form of DESCRIBE</span>
+<span class="kw">DESC</span> students;
+
+<span class="cmt">-- Show the exact CREATE TABLE SQL statement</span>
+<span class="kw">SHOW CREATE TABLE</span> students;</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SECTION 2: DDL — DATA DEFINITION LANGUAGE (PURPLE)
+             ===================================================== -->
+        <section id="sec-ddl" data-section="ddl" class="cheat-section scroll-mt-36">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b-2 border-purple-500">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-purple-600 text-white flex items-center justify-center font-extrabold shadow">2</span>
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-slate-900">DDL — Data Definition Language</h2>
+                        <p class="text-sm text-slate-600">Table का <strong>Structure (Schema)</strong> बनाने, बदलने या हटाने के लिए — DDL commands <strong>Auto-Committed</strong> होती हैं।</p>
+                    </div>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-bold">PURPLE • STRUCTURE</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <!-- CREATE TABLE with Constraints -->
+                <div class="query-card bg-white rounded-2xl border border-purple-200 border-l-4 border-l-purple-600 p-5 shadow-sm" data-keywords="create table constraints primary key auto_increment not null unique default check foreign key ddl">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-lg text-slate-900">CREATE TABLE with Constraints</h3>
+                        <span class="px-2.5 py-0.5 rounded bg-purple-100 text-purple-700 text-xs font-bold">DDL</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3">नया Table बनाने के साथ ही <strong>Constraints</strong> (नियम) लगाए जाते हैं ताकि Table में हमेशा सही और valid data ही store हो।</p>
+                    <div class="sql-box">
+                        <div class="sql-header"><span>MySQL</span><button class="copy-btn" onclick="copySQL(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="sql-code"><span class="kw">CREATE TABLE</span> students (
+    id <span class="kw">INT PRIMARY KEY AUTO_INCREMENT</span>,
+    name <span class="kw">VARCHAR</span>(<span class="num">50</span>) <span class="kw">NOT NULL</span>,
+    email <span class="kw">VARCHAR</span>(<span class="num">100</span>) <span class="kw">UNIQUE</span>,
+    age <span class="kw">INT CHECK</span> (age >= <span class="num">15</span>),
+    course <span class="kw">VARCHAR</span>(<span class="num">30</span>) <span class="kw">DEFAULT</span> <span class="str">'BCA'</span>,
+    dept_id <span class="kw">INT</span>,
+    <span class="kw">FOREIGN KEY</span> (dept_id) <span class="kw">REFERENCES</span> departments(dept_id)
+);</pre>
+                    </div>
+                </div>
+
+                <!-- DROP, TRUNCATE, RENAME TABLE -->
+                <div class="query-card bg-white rounded-2xl border border-purple-200 border-l-4 border-l-purple-600 p-5 shadow-sm" data-keywords="drop table if exists truncate table rename table ddl">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-lg text-slate-900">DROP, TRUNCATE &amp; RENAME TABLE</h3>
+                        <span class="px-2.5 py-0.5 rounded bg-purple-100 text-purple-700 text-xs font-bold">DDL</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3"><strong>DROP</strong> पूरा Table (data + structure) हटाता है, <strong>TRUNCATE</strong> केवल सारी Rows खाली करके <span class="font-mono-sql text-purple-700 font-semibold">AUTO_INCREMENT</span> reset करता है, और <strong>RENAME</strong> Table का नाम बदलता है।</p>
+                    <div class="sql-box">
+                        <div class="sql-header"><span>MySQL</span><button class="copy-btn" onclick="copySQL(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="sql-code"><span class="cmt">-- Delete entire table (structure + data permanently)</span>
+<span class="kw">DROP TABLE</span> temp_logs;
+
+<span class="cmt">-- Safe drop (no error if table does not exist)</span>
+<span class="kw">DROP TABLE IF EXISTS</span> temp_logs;
+
+<span class="cmt">-- Remove ALL rows fast, keep table structure intact</span>
+<span class="kw">TRUNCATE TABLE</span> students;
+
+<span class="cmt">-- Rename an existing table</span>
+<span class="kw">RENAME TABLE</span> students <span class="kw">TO</span> college_students;</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SECTION 3: ALTER TABLE — COLUMNS & SCHEMA (TEAL/CYAN)
+             ===================================================== -->
+        <section id="sec-alter" data-section="alter" class="cheat-section scroll-mt-36">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b-2 border-teal-500">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center font-extrabold shadow">3</span>
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-slate-900">ALTER TABLE — Column &amp; Schema Modifications</h2>
+                        <p class="text-sm text-slate-600">बने हुए Table में <strong>Add Column, Remove Column, Change Column Name, Modify Data Type</strong> और Constraints जोड़ने/हटाने की सभी queries।</p>
+                    </div>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold">TEAL • MOST USED</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <!-- Add Column & Specific Position -->
+                <div class="query-card bg-white rounded-2xl border border-teal-200 border-l-4 border-l-teal-600 p-5 shadow-sm" data-keywords="alter table add column first after position new column">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-lg text-slate-900">Add New Column (End, FIRST, AFTER)</h3>
+                        <span class="px-2.5 py-0.5 rounded bg-teal-100 text-teal-800 text-xs font-bold">ADD COLUMN</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3">Table में नया Column जोड़ने के लिए <span class="font-mono-sql text-teal-700 font-semibold">ADD COLUMN</span> use होता है। MySQL में आप <span class="font-mono-sql text-teal-700 font-semibold">FIRST</span> या <span class="font-mono-sql text-teal-700 font-semibold">AFTER</span> से exact position भी तय कर सकते हैं।</p>
+                    <div class="sql-box">
+                        <div class="sql-header"><span>MySQL</span><button class="copy-btn" onclick="copySQL(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="sql-code"><span class="cmt">-- Add a new column at the end of the table</span>
+<span class="kw">ALTER TABLE</span> students
+<span class="kw">ADD COLUMN</span> email <span class="kw">VARCHAR</span>(<span class="num">100</span>);
+
+<span class="cmt">-- Add a column as the VERY FIRST column</span>
+<span class="kw">ALTER TABLE</span> students
+<span class="kw">ADD COLUMN</span> roll_no <span class="kw">INT FIRST</span>;
+
+<span class="cmt">-- Add a column right AFTER a specific column</span>
+<span class="kw">ALTER TABLE</span> students
+<span class="kw">ADD COLUMN</span> phone <span class="kw">VARCHAR</span>(<span class="num">15</span>) <span class="kw">AFTER</span> name;</pre>
+                    </div>
+                </div>
+
+                <!-- Remove / Drop Column -->
+                <div class="query-card bg-white rounded-2xl border border-teal-200 border-l-4 border-l-teal-600 p-5 shadow-sm" data-keywords="alter table drop column remove delete column">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-lg text-slate-900">Remove / Delete a Column</h3>
+                        <span class="px-2.5 py-0.5 rounded bg-rose-100 text-rose-700 text-xs font-bold">DROP COLUMN</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3">किसी बेकार या पुराने Column को Table से हमेशा के लिए हटाने के लिए <span class="font-mono-sql text-teal-700 font-semibold">DROP COLUMN</span> का उपयोग होता है। एक साथ कई columns भी हटाए जा सकते हैं।</p>
+                    <div class="sql-box">
+                        <div class="sql-header"><span>MySQL</span><button class="copy-btn" onclick="copySQL(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="sql-code"><span class="cmt">-- Remove a single column from the table</span>
+<span class="kw">ALTER TABLE</span> students
+<span class="kw">DROP COLUMN</span> email;
+
+<span class="cmt">-- Remove multiple columns in one query</span>
+<span class="kw">ALTER TABLE</span> students
+<span class="kw">DROP COLUMN</span> phone,
+<span class="kw">DROP COLUMN</span> roll_no;</pre>
+                    </div>
+                </div>
+
+                <!-- Change Column Name (RENAME & CHANGE) -->
+                <div class="query-card bg-white rounded-2xl border border-teal-200 border-l-4 border-l-teal-600 p-5 shadow-sm" data-keywords="alter table rename column change column name old_name new_name">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-lg text-slate-900">Change Column Name (RENAME &amp; CHANGE)</h3>
+                        <span class="px-2.5 py-0.5 rounded bg-teal-100 text-teal-800 text-xs font-bold">RENAME</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3"><strong>MySQL 8.0+</strong> में केवल नाम बदलने के लिए <span class="font-mono-sql text-teal-700 font-semibold">RENAME COLUMN</span> सबसे आसान है। अगर नाम के साथ Data Type भी बदलना हो (या पुराने MySQL में), तो <span class="font-mono-sql text-teal-700 font-semibold">CHANGE</span> use करें।</p>
+                    <div class="sql-box">
+                        <div class="sql-header"><span>MySQL</span><button class="copy-btn" onclick="copySQL(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="sql-code"><span class="cmt">-- Method 1: MySQL 8.0+ (Clean &amp; Recommended)</span>
+<span class="kw">ALTER TABLE</span> students
+<span class="kw">RENAME COLUMN</span> name <span class="kw">TO</span> full_name;
+
+<span class="cmt">-- Method 2: Works in ALL versions (Must re-specify Data Type)</span>
+<span class="kw">ALTER TABLE</span> students
+<span class="kw">CHANGE</span> marks total_marks <span class="kw">DECIMAL</span>(<span class="num">5</span>,<span class="num">2</span>);</pre>
+                    </div>
+                </div>
+
+                <!-- Modify Column & Add/Drop Constraints -->
+                <div class="query-card bg-white rounded-2xl border border-teal-200 border-l-4 border-l-teal-600 p-5 shadow-sm" data-keywords="alter table modify column datatype size add primary key unique foreign key drop constraint">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-lg text-slate-900">Modify Data Type &amp; Add/Drop Constraints</h3>
+                        <span class="px-2.5 py-0.5 rounded bg-teal-100 text-teal-800 text-xs font-bold">MODIFY &amp; KEYS</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3">Column का नाम बदले बिना उसका <strong>Data Type / Size / NOT NULL</strong> बदलने के लिए <span class="font-mono-sql text-teal-700 font-semibold">MODIFY COLUMN</span> और Keys जोड़ने/हटाने के लिए <span class="font-mono-sql text-teal-700 font-semibold">ADD / DROP</span> use होता है।</p>
+                    <div class="sql-box">
+                        <div class="sql-header"><span>MySQL</span><button class="copy-btn" onclick="copySQL(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="sql-code"><span class="cmt">-- Change Data Type, Size or NOT NULL constraint</span>
+<span class="kw">ALTER TABLE</span> students
+<span class="kw">MODIFY COLUMN</span> full_name <span class="kw">VARCHAR</span>(<span class="num">120</span>) <span class="kw">NOT NULL</span>;
+
+<span class="cmt">-- Add Primary Key, Unique, and Foreign Key constraints</span>
+<span class="kw">ALTER TABLE</span> students <span class="kw">ADD PRIMARY KEY</span> (id);
+<span class="kw">ALTER TABLE</span> students <span class="kw">ADD UNIQUE</span> (email);
+<span class="kw">ALTER TABLE</span> students <span class="kw">ADD CONSTRAINT</span> fk_dept
+    <span class="kw">FOREIGN KEY</span> (dept_id) <span class="kw">REFERENCES</span> departments(dept_id);
+
+<span class="cmt">-- Drop Primary Key or Foreign Key</span>
+<span class="kw">ALTER TABLE</span> students <span class="kw">DROP PRIMARY KEY</span>;
+<span class="kw">ALTER TABLE</span> students <span class="kw">DROP FOREIGN KEY</span> fk_dept;</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SECTION 4: DML — DATA MANIPULATION LANGUAGE (EMERALD)
+             ===================================================== -->
+        <section id="sec-dml" data-section="dml" class="cheat-section scroll-mt-36">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b-2 border-emerald-500">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-extrabold shadow">4</span>
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-slate-900">DML — Data Manipulation Language</h2>
+                        <p class="text-sm text-slate-600">Table के अंदर मौजूद <strong>Rows (Records / Data)</strong> को Insert, Update और Delete करने के लिए।</p>
+                    </div>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">EMERALD • DATA &amp; ROWS</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <!-- INSERT INTO -->
+                <div class="query-card bg-white rounded-2xl border border-emerald-200 border-l-4 border-l-emerald-600 p-5 shadow-sm" data-keywords="insert into values single row multiple rows specific columns dml">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-lg text-slate-900">INSERT INTO (Single &amp; Multiple Rows)</h3>
+                        <span class="px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-700 text-xs font-bold">INSERT</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3">Table में नई <strong>Row</strong> जोड़ने के लिए। एक ही query में comma लगाकर multiple rows भी insert की जा सकती हैं।</p>
+                    <div class="sql-box">
+                        <div class="sql-header"><span>MySQL</span><button class="copy-btn" onclick="copySQL(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="sql-code"><span class="cmt">-- Insert a single row with specific columns</span>
+<span class="kw">INSERT INTO</span> students (name, course, marks)
+<span class="kw">VALUES</span> (<span class="str">'Rohan'</span>, <span class="str">'BCA'</span>, <span class="num">88</span>);
+
+<span class="cmt">-- Insert multiple rows in one query</span>
+<span class="kw">INSERT INTO</span> students (name, course, marks)
+<span class="kw">VALUES</span>
+    (<span class="str">'Priya'</span>, <span class="str">'B.Tech'</span>, <span class="num">94</span>),
+    (<span class="str">'Amit'</span>,  <span class="str">'MCA'</span>,    <span class="num">76</span>),
+    (<span class="str">'Neha'</span>,  <span class="str">'BCA'</span>,    <span class="num">91</span>);</pre>
+                    </div>
+                </div>
+
+                <!-- UPDATE DATA -->
+                <div class="query-card bg-white rounded-2xl border border-emerald-200 border-l-4 border-l-emerald-600 p-5 shadow-sm" data-keywords="update set where modify data change value warning dml">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-lg text-slate-900">UPDATE Data (Single, Multiple &amp; Conditional)</h3>
+                        <span class="px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-700 text-xs font-bold">UPDATE</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3">पहले से मौजूद Rows का data बदलने के लिए <span class="font-mono-sql text-emerald-700 font-semibold">UPDATE ... SET ... WHERE</span> use होता है।</p>
+                    <div class="sql-box mb-3">
+                        <div class="sql-header"><span>MySQL</span><button class="copy-btn" onclick="copySQL(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="sql-code"><span class="cmt">-- Update a single column for a specific row</span>
+<span class="kw">UPDATE</span> students
+<span class="kw">SET</span> marks = <span class="num">95</span>
+<span class="kw">WHERE</span> id = <span class="num">1</span>;
+
+<span class="cmt">-- Update multiple columns at once</span>
+<span class="kw">UPDATE</span> students
+<span class="kw">SET</span> course = <span class="str">'MCA'</span>, marks = <span class="num">89</span>
+<span class="kw">WHERE</span> name = <span class="str">'Amit'</span>;
+
+<span class="cmt">-- Conditional update (add 5 grace marks)</span>
+<span class="kw">UPDATE</span> students
+<span class="kw">SET</span> marks = marks + <span class="num">5</span>
+<span class="kw">WHERE</span> course = <span class="str">'BCA'</span> <span class="kw">AND</span> marks < <span class="num">80</span>;</pre>
+                    </div>
+                    <!-- Warning Card -->
+                    <div class="bg-red-50 border border-red-200 border-l-4 border-l-red-600 rounded-lg p-3 text-xs text-red-900 flex items-start gap-2.5">
+                        <i class="fa-solid fa-triangle-exclamation text-red-600 text-base mt-0.5"></i>
+                        <div><strong>Warning (सावधान!):</strong> अगर आप <span class="font-mono-sql font-bold">UPDATE</span> या <span class="font-mono-sql font-bold">DELETE</span> query में <span class="font-mono-sql font-bold">WHERE</span> clause लगाना भूल गए, तो Table की <strong>सभी Rows</strong> एक साथ बदल या delete हो जाएँगी!</div>
+                    </div>
+                </div>
+
+                <!-- DELETE ROWS -->
+                <div class="query-card bg-white rounded-2xl border border-emerald-200 border-l-4 border-l-emerald-600 p-5 shadow-sm lg:col-span-2" data-keywords="delete from where remove rows delete all rows dml">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-lg text-slate-900">DELETE Rows (Specific, Conditional &amp; All Rows)</h3>
+                        <span class="px-2.5 py-0.5 rounded bg-rose-100 text-rose-700 text-xs font-bold">DELETE</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3">Table से एक या एक से ज़्यादा Rows हटाने के लिए <span class="font-mono-sql text-emerald-700 font-semibold">DELETE FROM</span> use होता है। यह Table का structure सुरक्षित रखता है और Transaction के अंदर <strong>Rollback</strong> किया जा सकता है।</p>
+                    <div class="sql-box">
+                        <div class="sql-header"><span>MySQL</span><button class="copy-btn" onclick="copySQL(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="sql-code"><span class="cmt">-- Delete a specific row by Primary Key</span>
+<span class="kw">DELETE FROM</span> students <span class="kw">WHERE</span> id = <span class="num">4</span>;
+
+<span class="cmt">-- Delete rows matching multiple conditions</span>
+<span class="kw">DELETE FROM</span> students <span class="kw">WHERE</span> course = <span class="str">'BCA'</span> <span class="kw">AND</span> marks < <span class="num">40</span>;
+
+<span class="cmt">-- Delete ALL rows (keeps table structure, slower than TRUNCATE)</span>
+<span class="kw">DELETE FROM</span> students;</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comparison Table: DELETE vs TRUNCATE vs DROP -->
+            <div class="query-card mt-6 bg-white rounded-2xl border border-emerald-200 p-5 shadow-sm" data-keywords="delete vs truncate vs drop comparison difference rollback auto_increment">
+                <h3 class="text-lg font-bold text-slate-900 mb-3"><i class="fa-solid fa-scale-balanced text-emerald-600 mr-2"></i>Exam Favorite: DELETE vs TRUNCATE vs DROP</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left border-collapse rounded-xl overflow-hidden">
+                        <thead>
+                            <tr class="bg-emerald-700 text-white">
+                                <th class="p-3 border border-emerald-800">Feature</th>
+                                <th class="p-3 border border-emerald-800">DELETE</th>
+                                <th class="p-3 border border-emerald-800">TRUNCATE</th>
+                                <th class="p-3 border border-emerald-800">DROP</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr class="bg-white">
+                                <td class="p-3 font-bold text-slate-800">SQL Category</td>
+                                <td class="p-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-xs">DML</span></td>
+                                <td class="p-3"><span class="px-2 py-0.5 rounded bg-purple-100 text-purple-800 font-bold text-xs">DDL</span></td>
+                                <td class="p-3"><span class="px-2 py-0.5 rounded bg-purple-100 text-purple-800 font-bold text-xs">DDL</span></td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="p-3 font-bold text-slate-800">WHERE Clause</td>
+                                <td class="p-3 text-emerald-700 font-semibold">Yes (Specific rows हटा सकते हैं)</td>
+                                <td class="p-3 text-rose-700 font-semibold">No (हमेशा सारी rows हटती हैं)</td>
+                                <td class="p-3 text-rose-700 font-semibold">No (पूरा Table हटता है)</td>
+                            </tr>
+                            <tr class="bg-white">
+                                <td class="p-3 font-bold text-slate-800">Rollback Possible?</td>
+                                <td class="p-3 text-emerald-700 font-semibold">Yes (Transaction के अंदर)</td>
+                                <td class="p-3 text-rose-700 font-semibold">No (Auto-Committed)</td>
+                                <td class="p-3 text-rose-700 font-semibold">No (Auto-Committed)</td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="p-3 font-bold text-slate-800">Speed</td>
+                                <td class="p-3">Slow (Row-by-row delete करता है)</td>
+                                <td class="p-3 font-semibold text-emerald-700">Very Fast (Pages सीधे free करता है)</td>
+                                <td class="p-3 font-semibold text-emerald-700">Fastest</td>
+                            </tr>
+                            <tr class="bg-white">
+                                <td class="p-3 font-bold text-slate-800">Table Structure</td>
+                                <td class="p-3">सुरक्षित रहता है</td>
+                                <td class="p-3">सुरक्षित रहता है</td>
+                                <td class="p-3 text-rose-700 font-semibold">पूरी तरह Delete हो जाता है</td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="p-3 font-bold text-slate-800">AUTO_INCREMENT</td>
+                                <td class="p-3">Reset नहीं होता (आगे से गिनती चलती है)</td>
+                                <td class="p-3 font-semibold text-indigo-700">Reset होकर 1 से शुरू होता है</td>
+                                <td class="p-3">N/A (Table ही नहीं बचता)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SECTION 5: DQL — DATA QUERY LANGUAGE (AMBER/ORANGE)
+             ===================================================== -->
+        <section id="sec-dql" data-section="dql" class="cheat-section scroll-mt-36">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b-2 border-amber-500">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center font-extrabold shadow">5</span>
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-slate-900">DQL — Data Query Language (SELECT &amp; Clauses)</h2>
+                        <p class="text-sm text-slate-600">Database से data को search, filter, sort और group करके देखने की सभी queries।</p>
+                    </div>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">AMBER • QUERYING</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <!-- Basic SELECT, DISTINCT, ALIAS -->
+                <div class="query-card bg-white rounded-2xl border border-amber-200 border-l-4 border-l-amber-500 p-5 shadow-sm" data-keywords="select all distinct alias as columns dql">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-lg text-slate-900">SELECT, DISTINCT &amp; Column Alias (AS)</h3>
+                        <span class="px-2.5 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-bold">SELECT</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3"><strong>DISTINCT</strong> duplicate values को हटाकर केवल unique values दिखाता है, और <strong>AS</strong> किसी Column को temporary नाम (Alias) देता है।</p>
+                    <div class="sql-box">
+                        <div class="sql-header"><span>MySQL</span><button class="copy-btn" onclick="copySQL(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="sql-code"><span class="cmt">-- Fetch all columns and all rows</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> students;
+
+<span class="cmt">-- Fetch specific columns with Alias</span>
+<span class="kw">SELECT</span> name <span class="kw">AS</span> student_name, marks <span class="kw">AS</span> score
+<span class="kw">FROM</span> students;
+
+<span class="cmt">-- Fetch only unique course names</span>
+<span class="kw">SELECT DISTINCT</span> course <span class="kw">FROM</span> students;</pre>
+                    </div>
+                </div>
+
+                <!-- WHERE, Comparison & Logical Operators -->
+                <div class="query-card bg-white rounded-2xl border border-amber-200 border-l-4 border-l-amber-500 p-5 shadow-sm" data-keywords="where comparison logical operators and or not between in not in is null">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-lg text-slate-900">WHERE, BETWEEN, IN &amp; IS NULL</h3>
+                        <span class="px-2.5 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-bold">FILTERING</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3">Condition के आधार पर Rows filter करने के लिए <span class="font-mono-sql text-amber-700 font-semibold">=, !=, &lt;&gt;, &gt;, &lt;, &gt;=, &lt;=</span> और <strong>AND, OR, NOT, BETWEEN, IN, IS NULL</strong> use होते हैं।</p>
+                    <div class="sql-box">
+                        <div class="sql-header"><span>MySQL</span><button class="copy-btn" onclick="copySQL(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="sql-code"><span class="cmt">-- Comparison &amp; Logical Operators</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> students
+<span class="kw">WHERE</span> course = <span class="str">'BCA'</span> <span class="kw">AND</span> marks >= <span class="num">80</span>;
+
+<span class="cmt">-- Range check (inclusive of 70 and 90)</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> students <span class="kw">WHERE</span> marks <span class="kw">BETWEEN</span> <span class="num">70</span> <span class="kw">AND</span> <span class="num">90</span>;
+
+<span class="cmt">-- Match multiple values using IN / NOT IN</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> students <span class="kw">WHERE</span> course <span class="kw">IN</span> (<span class="str">'BCA'</span>, <span class="str">'MCA'</span>);
+
+<span class="cmt">-- Check for NULL / NOT NULL values</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> students <span class="kw">WHERE</span> email <span class="kw">IS NOT NULL</span>;</pre>
+                    </div>
+                </div>
+
+                <!-- LIKE Pattern Matching -->
+                <div class="query-card bg-white rounded-2xl border border-amber-200 border-l-4 border-l-amber-500 p-5 shadow-sm" data-keywords="like pattern matching wildcard percent underscore starts with ends with">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-lg text-slate-900">LIKE Pattern Matching (% &amp; _)</h3>
+                        <span class="px-2.5 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-bold">WILDCARDS</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3">Text में pattern खोजने के लिए: <strong><span class="font-mono-sql">%</span></strong> = 0 या कितने भी characters, और <strong><span class="font-mono-sql">_</span></strong> = ठीक 1 single character।</p>
+                    <div class="sql-box">
+                        <div class="sql-header"><span>MySQL</span><button class="copy-btn" onclick="copySQL(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="sql-code"><span class="cmt">-- Names starting with 'R' (e.g., Rohan)</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> students <span class="kw">WHERE</span> name <span class="kw">LIKE</span> <span class="str">'R%'</span>;
+
+<span class="cmt">-- Names ending with 'a' (e.g., Priya, Neha, Sneha)</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> students <span class="kw">WHERE</span> name <span class="kw">LIKE</span> <span class="str">'%a'</span>;
+
+<span class="cmt">-- Names containing 'mi' anywhere (e.g., Amit)</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> students <span class="kw">WHERE</span> name <span class="kw">LIKE</span> <span class="str">'%mi%'</span>;
+
+<span class="cmt">-- Exactly 4-letter names (e.g., Amit, Neha)</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> students <span class="kw">WHERE</span> name <span class="kw">LIKE</span> <span class="str">'____'</span>;</pre>
+                    </div>
+                </div>
+
+                <!-- ORDER BY, LIMIT, OFFSET -->
+                <div class="query-card bg-white rounded-2xl border border-amber-200 border-l-4 border-l-amber-500 p-5 shadow-sm" data-keywords="order by asc desc sort limit offset pagination top records">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-lg text-slate-900">ORDER BY, LIMIT &amp; OFFSET</h3>
+                        <span class="px-2.5 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-bold">SORT &amp; LIMIT</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3">Result को ascending (<strong>ASC</strong>) या descending (<strong>DESC</strong>) में sort करने और केवल Top N rows (Pagination) लाने के लिए।</p>
+                    <div class="sql-box">
+                        <div class="sql-header"><span>MySQL</span><button class="copy-btn" onclick="copySQL(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="sql-code"><span class="cmt">-- Sort students by highest marks first</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> students <span class="kw">ORDER BY</span> marks <span class="kw">DESC</span>;
+
+<span class="cmt">-- Get Top 3 toppers</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> students
+<span class="kw">ORDER BY</span> marks <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> <span class="num">3</span>;
+
+<span class="cmt">-- Skip first 2 rows and fetch next 3 rows (Pagination)</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> students
+<span class="kw">ORDER BY</span> id <span class="kw">ASC</span>
+<span class="kw">LIMIT</span> <span class="num">3</span> <span class="kw">OFFSET</span> <span class="num">2</span>;</pre>
+                    </div>
+                </div>
+
+                <!-- GROUP BY & HAVING + WHERE vs HAVING -->
+                <div class="query-card bg-white rounded-2xl border border-amber-200 border-l-4 border-l-amber-500 p-5 shadow-sm lg:col-span-2" data-keywords="group by having where vs having aggregate filter groups">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-lg text-slate-900">GROUP BY &amp; HAVING (plus WHERE vs HAVING)</h3>
+                        <span class="px-2.5 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-bold">GROUPING</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3"><strong>GROUP BY</strong> एक जैसी values वाली Rows का group बनाता है (जैसे course-wise), और <strong>HAVING</strong> उन groups पर condition लगाता है।</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+                        <div class="sql-box">
+                            <div class="sql-header"><span>MySQL</span><button class="copy-btn" onclick="copySQL(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                            <pre class="sql-code"><span class="cmt">-- Course-wise average marks &amp; student count</span>
+<span class="kw">SELECT</span> course, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> total_students, <span class="fn">AVG</span>(marks) <span class="kw">AS</span> avg_marks
+<span class="kw">FROM</span> students
+<span class="kw">WHERE</span> marks >= <span class="num">50</span>
+<span class="kw">GROUP BY</span> course
+<span class="kw">HAVING</span> <span class="fn">AVG</span>(marks) > <span class="num">80</span>;</pre>
+                        </div>
+                        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs sm:text-sm space-y-2">
+                            <h4 class="font-bold text-amber-900"><i class="fa-solid fa-lightbulb mr-1"></i> Quick Difference: WHERE vs HAVING</h4>
+                            <p class="text-slate-700"><strong>1. WHERE:</strong> Grouping से <strong>पहले</strong> individual Rows को filter करता है। इसमें <span class="font-mono-sql">COUNT(), AVG()</span> जैसे Aggregate Functions सीधे use <strong>नहीं</strong> होते।</p>
+                            <p class="text-slate-700"><strong>2. HAVING:</strong> <span class="font-mono-sql">GROUP BY</span> के <strong>बाद</strong> बने हुए Groups को filter करता है। इसमें Aggregate Functions आराम से use होते हैं।</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SECTION 6: AGGREGATE FUNCTIONS, JOINS, VIEWS & INDEXES (ROSE)
+             ===================================================== -->
+        <section id="sec-joins" data-section="joins" class="cheat-section scroll-mt-36">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b-2 border-rose-500">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-rose-600 text-white flex items-center justify-center font-extrabold shadow">6</span>
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-slate-900">Aggregate Functions, MySQL Joins, Views &amp; Indexes</h2>
+                        <p class="text-sm text-slate-600">Summary calculations, दो या ज़्यादा Tables को जोड़ना (Joins), Virtual Views और Fast Search Indexes।</p>
+                    </div>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-bold">ROSE • ANALYTICS &amp; JOINS</span>
+            </div>
+
+            <!-- Aggregate Functions -->
+            <div class="query-card bg-white rounded-2xl border border-rose-200 border-l-4 border-l-rose-600 p-5 shadow-sm mb-6" data-keywords="aggregate functions count sum avg min max">
+                <div class="flex justify-between items-center mb-2">
+                    <h3 class="font-bold text-lg text-slate-900">Aggregate Functions (COUNT, SUM, AVG, MIN, MAX)</h3>
+                    <span class="px-2.5 py-0.5 rounded bg-rose-100 text-rose-700 text-xs font-bold">FUNCTIONS</span>
+                </div>
+                <p class="text-sm text-slate-600 mb-3">कई Rows के data पर calculation करके एक single summary value निकालने के लिए Aggregate Functions का use होता है।</p>
+                <div class="sql-box">
+                    <div class="sql-header"><span>MySQL</span><button class="copy-btn" onclick="copySQL(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                    <pre class="sql-code"><span class="kw">SELECT</span>
+    <span class="fn">COUNT</span>(*)     <span class="kw">AS</span> total_students,
+    <span class="fn">SUM</span>(marks)   <span class="kw">AS</span> total_marks,
+    <span class="fn">AVG</span>(marks)   <span class="kw">AS</span> average_marks,
+    <span class="fn">MIN</span>(marks)   <span class="kw">AS</span> lowest_marks,
+    <span class="fn">MAX</span>(marks)   <span class="kw">AS</span> highest_marks
+<span class="kw">FROM</span> students;</pre>
+                </div>
+            </div>
+
+            <!-- MySQL Joins with SVG Venn Diagrams -->
+            <div class="query-card bg-white rounded-2xl border border-rose-200 border-t-4 border-t-rose-600 p-5 shadow-sm mb-6" data-keywords="joins inner join left join right join cross join self join venn diagram">
+                <div class="flex justify-between items-center mb-3">
+                    <h3 class="font-bold text-lg text-slate-900"><i class="fa-solid fa-circle-nodes text-rose-600 mr-2"></i>MySQL Joins (Visual Venn Diagrams &amp; Queries)</h3>
+                    <span class="px-2.5 py-0.5 rounded bg-rose-100 text-rose-700 text-xs font-bold">JOINS</span>
+                </div>
+                <p class="text-sm text-slate-600 mb-4">किसी common column (जैसे <span class="font-mono-sql text-rose-700 font-semibold">dept_id</span>) के आधार पर दो Tables का data मिलाकर देखने के लिए <strong>Joins</strong> का उपयोग होता है:</p>
+
+                <!-- Inline SVG Venn Diagrams for Joins -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+                    <!-- INNER JOIN SVG -->
+                    <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-3 text-center">
+                        <svg viewBox="0 0 180 100" class="w-40 mx-auto h-auto">
+                            <defs><clipPath id="clipRight"><circle cx="115" cy="50" r="36"/></clipPath></defs>
+                            <circle cx="65" cy="50" r="36" fill="#ffffff" stroke="#e11d48" stroke-width="2"/>
+                            <circle cx="115" cy="50" r="36" fill="#ffffff" stroke="#e11d48" stroke-width="2"/>
+                            <circle cx="65" cy="50" r="36" fill="#e11d48" fill-opacity="0.75" clip-path="url(#clipRight)"/>
+                            <text x="45" y="54" font-size="11" font-weight="800" fill="#881337">A</text>
+                            <text x="128" y="54" font-size="11" font-weight="800" fill="#881337">B</text>
+                        </svg>
+                        <div class="font-bold text-sm text-rose-900 mt-1">INNER JOIN</div>
+                        <p class="text-xs text-slate-600">केवल दोनों Tables के matching records।</p>
+                    </div>
+                    <!-- LEFT JOIN SVG -->
+                    <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-3 text-center">
+                        <svg viewBox="0 0 180 100" class="w-40 mx-auto h-auto">
+                            <circle cx="115" cy="50" r="36" fill="#ffffff" stroke="#e11d48" stroke-width="2"/>
+                            <circle cx="65" cy="50" r="36" fill="#e11d48" fill-opacity="0.75" stroke="#e11d48" stroke-width="2"/>
+                            <text x="45" y="54" font-size="11" font-weight="800" fill="#ffffff">A</text>
+                            <text x="128" y="54" font-size="11" font-weight="800" fill="#881337">B</text>
+                        </svg>
+                        <div class="font-bold text-sm text-rose-900 mt-1">LEFT JOIN</div>
+                        <p class="text-xs text-slate-600">Left Table की सभी Rows + Right के matches।</p>
+                    </div>
+                    <!-- RIGHT JOIN SVG -->
+                    <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-3 text-center">
+                        <svg viewBox="0 0 180 100" class="w-40 mx-auto h-auto">
+                            <circle cx="65" cy="50" r="36" fill="#ffffff" stroke="#e11d48" stroke-width="2"/>
+                            <circle cx="115" cy="50" r="36" fill="#e11d48" fill-opacity="0.75" stroke="#e11d48" stroke-width="2"/>
+                            <text x="45" y="54" font-size="11" font-weight="800" fill="#881337">A</text>
+                            <text x="128" y="54" font-size="11" font-weight="800" fill="#ffffff">B</text>
+                        </svg>
+                        <div class="font-bold text-sm text-rose-900 mt-1">RIGHT JOIN</div>
+                        <p class="text-xs text-slate-600">Right Table की सभी Rows + Left के matches।</p>
+                    </div>
+                </div>
+
+                <div class="sql-box">
+                    <div class="sql-header"><span>MySQL</span><button class="copy-btn" onclick="copySQL(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                    <pre class="sql-code"><span class="cmt">-- 1. INNER JOIN (Only matching rows in both tables)</span>
+<span class="kw">SELECT</span> s.name, d.dept_name
+<span class="kw">FROM</span> students s
+<span class="kw">INNER JOIN</span> departments d <span class="kw">ON</span> s.dept_id = d.dept_id;
+
+<span class="cmt">-- 2. LEFT JOIN (All students + matching department, NULL if no match)</span>
+<span class="kw">SELECT</span> s.name, d.dept_name
+<span class="kw">FROM</span> students s
+<span class="kw">LEFT JOIN</span> departments d <span class="kw">ON</span> s.dept_id = d.dept_id;
+
+<span class="cmt">-- 3. RIGHT JOIN (All departments + matching students)</span>
+<span class="kw">SELECT</span> s.name, d.dept_name
+<span class="kw">FROM</span> students s
+<span class="kw">RIGHT JOIN</span> departments d <span class="kw">ON</span> s.dept_id = d.dept_id;
+
+<span class="cmt">-- 4. CROSS JOIN (Cartesian product: every row of A with every row of B)</span>
+<span class="kw">SELECT</span> s.name, c.course_name <span class="kw">FROM</span> students s <span class="kw">CROSS JOIN</span> courses c;
+
+<span class="cmt">-- 5. SELF JOIN (Joining a table with itself, e.g., Employee &amp; Manager)</span>
+<span class="kw">SELECT</span> e.name <span class="kw">AS</span> employee, m.name <span class="kw">AS</span> manager
+<span class="kw">FROM</span> employees e
+<span class="kw">LEFT JOIN</span> employees m <span class="kw">ON</span> e.manager_id = m.emp_id;</pre>
+                </div>
+            </div>
+
+            <!-- Bonus: Views & Indexes -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <div class="query-card bg-white rounded-2xl border border-rose-200 border-l-4 border-l-rose-500 p-5 shadow-sm" data-keywords="create view drop view virtual table">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-lg text-slate-900">Views (Virtual Tables)</h3>
+                        <span class="px-2.5 py-0.5 rounded bg-rose-100 text-rose-700 text-xs font-bold">BONUS</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3"><strong>View</strong> एक virtual table है जो किसी saved <span class="font-mono-sql">SELECT</span> query का result दिखाता है—यह security और readability बढ़ाता है।</p>
+                    <div class="sql-box">
+                        <div class="sql-header"><span>MySQL</span><button class="copy-btn" onclick="copySQL(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="sql-code"><span class="cmt">-- Create a view of topper students</span>
+<span class="kw">CREATE VIEW</span> topper_view <span class="kw">AS</span>
+<span class="kw">SELECT</span> name, course, marks <span class="kw">FROM</span> students <span class="kw">WHERE</span> marks >= <span class="num">85</span>;
+
+<span class="cmt">-- Query the view like a normal table</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> topper_view;
+
+<span class="cmt">-- Remove the view</span>
+<span class="kw">DROP VIEW IF EXISTS</span> topper_view;</pre>
+                    </div>
+                </div>
+
+                <div class="query-card bg-white rounded-2xl border border-rose-200 border-l-4 border-l-rose-500 p-5 shadow-sm" data-keywords="create index drop index fast search performance">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-lg text-slate-900">Indexes (Fast Data Retrieval)</h3>
+                        <span class="px-2.5 py-0.5 rounded bg-rose-100 text-rose-700 text-xs font-bold">BONUS</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3">किताब के index की तरह <strong>Index</strong> बड़े Tables में <span class="font-mono-sql">SELECT</span> और <span class="font-mono-sql">WHERE</span> search को बहुत fast बना देता है।</p>
+                    <div class="sql-box">
+                        <div class="sql-header"><span>MySQL</span><button class="copy-btn" onclick="copySQL(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="sql-code"><span class="cmt">-- Create an index on student name column</span>
+<span class="kw">CREATE INDEX</span> idx_student_name <span class="kw">ON</span> students(name);
+
+<span class="cmt">-- Show all indexes of a table</span>
+<span class="kw">SHOW INDEX FROM</span> students;
+
+<span class="cmt">-- Drop an index</span>
+<span class="kw">DROP INDEX</span> idx_student_name <span class="kw">ON</span> students;</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SECTION 7: DCL & TCL (BLUE-SLATE THEME)
+             ===================================================== -->
+        <section id="sec-dcl-tcl" data-section="dcl-tcl" class="cheat-section scroll-mt-36">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b-2 border-slate-600">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-slate-700 text-white flex items-center justify-center font-extrabold shadow">7</span>
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-slate-900">DCL &amp; TCL — Permissions &amp; Transactions</h2>
+                        <p class="text-sm text-slate-600">User permissions control करना (<strong>DCL</strong>) और सुरक्षित Transaction save या undo करना (<strong>TCL</strong>)।</p>
+                    </div>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-slate-200 text-slate-800 text-xs font-bold">SLATE • SECURITY &amp; ACID</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <!-- DCL -->
+                <div class="query-card bg-white rounded-2xl border border-slate-300 border-l-4 border-l-slate-700 p-5 shadow-sm" data-keywords="dcl create user grant all privileges select insert revoke show grants permissions">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-lg text-slate-900">DCL — Data Control Language</h3>
+                        <span class="px-2.5 py-0.5 rounded bg-slate-200 text-slate-800 text-xs font-bold">DCL</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3">Database के Users बनाने, उन्हें <strong>GRANT</strong> से permissions देने और <strong>REVOKE</strong> से permissions वापस लेने के लिए।</p>
+                    <div class="sql-box">
+                        <div class="sql-header"><span>MySQL</span><button class="copy-btn" onclick="copySQL(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="sql-code"><span class="cmt">-- Create a new MySQL user</span>
+<span class="kw">CREATE USER</span> <span class="str">'rohan'</span>@<span class="str">'localhost'</span> <span class="kw">IDENTIFIED BY</span> <span class="str">'StrongPass@123'</span>;
+
+<span class="cmt">-- Grant specific permissions (SELECT, INSERT)</span>
+<span class="kw">GRANT SELECT, INSERT ON</span> college_db.students <span class="kw">TO</span> <span class="str">'rohan'</span>@<span class="str">'localhost'</span>;
+
+<span class="cmt">-- Grant ALL privileges on a database</span>
+<span class="kw">GRANT ALL PRIVILEGES ON</span> college_db.* <span class="kw">TO</span> <span class="str">'rohan'</span>@<span class="str">'localhost'</span>;
+
+<span class="cmt">-- Check permissions of a user</span>
+<span class="kw">SHOW GRANTS FOR</span> <span class="str">'rohan'</span>@<span class="str">'localhost'</span>;
+
+<span class="cmt">-- Take back (revoke) INSERT permission</span>
+<span class="kw">REVOKE INSERT ON</span> college_db.students <span class="kw">FROM</span> <span class="str">'rohan'</span>@<span class="str">'localhost'</span>;</pre>
+                    </div>
+                </div>
+
+                <!-- TCL -->
+                <div class="query-card bg-white rounded-2xl border border-slate-300 border-l-4 border-l-sky-600 p-5 shadow-sm" data-keywords="tcl start transaction commit rollback savepoint rollback to savepoint undo">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-lg text-slate-900">TCL — Transaction Control Language</h3>
+                        <span class="px-2.5 py-0.5 rounded bg-sky-100 text-sky-800 text-xs font-bold">TCL</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3"><strong>COMMIT</strong> बदलाव को हमेशा के लिए save करता है, <strong>ROLLBACK</strong> गलती होने पर undo करता है, और <strong>SAVEPOINT</strong> बीच में checkpoint बनाता है।</p>
+                    <div class="sql-box">
+                        <div class="sql-header"><span>MySQL</span><button class="copy-btn" onclick="copySQL(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="sql-code"><span class="cmt">-- Begin a safe transaction block</span>
+<span class="kw">START TRANSACTION</span>;
+
+<span class="kw">UPDATE</span> students <span class="kw">SET</span> marks = <span class="num">99</span> <span class="kw">WHERE</span> id = <span class="num">1</span>;
+<span class="kw">SAVEPOINT</span> sp1;
+
+<span class="kw">DELETE FROM</span> students <span class="kw">WHERE</span> id = <span class="num">2</span>;
+
+<span class="cmt">-- Undo only the DELETE (go back to sp1)</span>
+<span class="kw">ROLLBACK TO SAVEPOINT</span> sp1;
+
+<span class="cmt">-- Permanently save all valid changes</span>
+<span class="kw">COMMIT</span>;
+
+<span class="cmt">-- Or undo the entire transaction before COMMIT</span>
+<span class="cmt">-- ROLLBACK;</span></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SECTION 8: INTERACTIVE LIVE MYSQL PLAYGROUND / SIMULATOR
+             ===================================================== -->
+        <section id="sec-simulator" data-section="simulator" class="cheat-section scroll-mt-36">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b-2 border-sky-500">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 text-white flex items-center justify-center font-extrabold shadow">
+                        <i class="fa-solid fa-terminal"></i>
+                    </span>
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-slate-900">Live MySQL Playground Simulator</h2>
+                        <p class="text-sm text-slate-600">नीचे दिए गए live <span class="font-mono-sql font-bold text-sky-700">students</span> table पर <strong>INSERT, UPDATE, DELETE, ADD/RENAME/DROP Column</strong> और <strong>SELECT</strong> चलाकर असली MySQL query और output देखें!</p>
+                    </div>
+                </div>
+                <button onclick="resetSimTable()" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold inline-flex items-center gap-2 transition shadow">
+                    <i class="fa-solid fa-rotate-left"></i> Reset Table
+                </button>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-md overflow-hidden">
+                <!-- Simulator Tabs -->
+                <div class="bg-slate-50 border-b border-slate-200 p-3 flex flex-wrap gap-2">
+                    <button onclick="switchSimTab('insert', this)" class="sim-tab active"><i class="fa-solid fa-plus mr-1"></i> INSERT Row</button>
+                    <button onclick="switchSimTab('update', this)" class="sim-tab"><i class="fa-solid fa-pen mr-1"></i> UPDATE Data</button>
+                    <button onclick="switchSimTab('delete', this)" class="sim-tab"><i class="fa-solid fa-trash mr-1"></i> DELETE Row</button>
+                    <button onclick="switchSimTab('addcol', this)" class="sim-tab"><i class="fa-solid fa-table-columns mr-1"></i> ADD Column</button>
+                    <button onclick="switchSimTab('renamecol', this)" class="sim-tab"><i class="fa-solid fa-i-cursor mr-1"></i> RENAME Column</button>
+                    <button onclick="switchSimTab('dropcol', this)" class="sim-tab"><i class="fa-solid fa-scissors mr-1"></i> DROP Column</button>
+                    <button onclick="switchSimTab('select', this)" class="sim-tab"><i class="fa-solid fa-filter mr-1"></i> SELECT / SORT</button>
+                </div>
+
+                <!-- Dynamic Controls Panel -->
+                <div class="p-5 border-b border-slate-200 bg-white">
+                    <!-- 1. INSERT -->
+                    <div id="panel-insert" class="sim-panel flex flex-wrap items-end gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Name</label>
+                            <input type="text" id="insName" value="Sneha" class="px-3 py-2 rounded-lg border border-slate-300 text-sm w-36 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Course</label>
+                            <input type="text" id="insCourse" value="BCA" class="px-3 py-2 rounded-lg border border-slate-300 text-sm w-28 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Marks</label>
+                            <input type="number" id="insMarks" value="89" min="0" max="100" class="px-3 py-2 rounded-lg border border-slate-300 text-sm w-24 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                        </div>
+                        <button onclick="simInsertRow()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition shadow">
+                            <i class="fa-solid fa-play mr-1"></i> Run INSERT
+                        </button>
+                    </div>
+
+                    <!-- 2. UPDATE -->
+                    <div id="panel-update" class="sim-panel hidden flex flex-wrap items-end gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Row ID</label>
+                            <select id="updId" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"></select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Column</label>
+                            <select id="updCol" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"></select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">New Value</label>
+                            <input type="text" id="updVal" value="96" class="px-3 py-2 rounded-lg border border-slate-300 text-sm w-36 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                        </div>
+                        <button onclick="simUpdateRow()" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition shadow">
+                            <i class="fa-solid fa-play mr-1"></i> Run UPDATE
+                        </button>
+                    </div>
+
+                    <!-- 3. DELETE -->
+                    <div id="panel-delete" class="sim-panel hidden flex flex-wrap items-end gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Delete by ID</label>
+                            <select id="delId" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-rose-500"></select>
+                        </div>
+                        <button onclick="simDeleteById()" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition shadow">
+                            <i class="fa-solid fa-trash mr-1"></i> Delete Selected Row
+                        </button>
+                        <div class="h-8 w-px bg-slate-300 hidden sm:block mx-1"></div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Or Delete where marks &lt;</label>
+                            <input type="number" id="delThreshold" value="80" class="px-3 py-2 rounded-lg border border-slate-300 text-sm w-24 focus:outline-none focus:ring-2 focus:ring-rose-500">
+                        </div>
+                        <button onclick="simDeleteByMarks()" class="px-4 py-2 rounded-lg bg-red-700 hover:bg-red-800 text-white font-bold text-sm transition shadow">
+                            Run Conditional DELETE
+                        </button>
+                    </div>
+
+                    <!-- 4. ADD COLUMN -->
+                    <div id="panel-addcol" class="sim-panel hidden flex flex-wrap items-end gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">New Column Name</label>
+                            <input type="text" id="addColName" value="city" class="px-3 py-2 rounded-lg border border-slate-300 text-sm w-36 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Default Value</label>
+                            <input type="text" id="addColDef" value="Indore" class="px-3 py-2 rounded-lg border border-slate-300 text-sm w-36 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                        </div>
+                        <button onclick="simAddColumn()" class="px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm transition shadow">
+                            <i class="fa-solid fa-play mr-1"></i> Run ALTER ADD
+                        </button>
+                    </div>
+
+                    <!-- 5. RENAME COLUMN -->
+                    <div id="panel-renamecol" class="sim-panel hidden flex flex-wrap items-end gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Existing Column</label>
+                            <select id="renOldCol" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"></select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">New Column Name</label>
+                            <input type="text" id="renNewCol" value="student_name" class="px-3 py-2 rounded-lg border border-slate-300 text-sm w-40 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                        </div>
+                        <button onclick="simRenameColumn()" class="px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm transition shadow">
+                            <i class="fa-solid fa-play mr-1"></i> Run RENAME COLUMN
+                        </button>
+                    </div>
+
+                    <!-- 6. DROP COLUMN -->
+                    <div id="panel-dropcol" class="sim-panel hidden flex flex-wrap items-end gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Select Column to Drop</label>
+                            <select id="dropColSelect" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-rose-500"></select>
+                        </div>
+                        <button onclick="simDropColumn()" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition shadow">
+                            <i class="fa-solid fa-play mr-1"></i> Run DROP COLUMN
+                        </button>
+                    </div>
+
+                    <!-- 7. SELECT / FILTER / SORT -->
+                    <div id="panel-select" class="sim-panel hidden flex flex-wrap items-end gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Filter by Course</label>
+                            <select id="selCourse" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+                                <option value="ALL">All Courses</option>
+                                <option value="BCA">BCA</option>
+                                <option value="B.Tech">B.Tech</option>
+                                <option value="MCA">MCA</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Sort by Marks</label>
+                            <select id="selSort" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+                                <option value="NONE">Default (ID ASC)</option>
+                                <option value="DESC">Marks DESC (High to Low)</option>
+                                <option value="ASC">Marks ASC (Low to High)</option>
+                            </select>
+                        </div>
+                        <button onclick="simSelectQuery()" class="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm transition shadow">
+                            <i class="fa-solid fa-play mr-1"></i> Run SELECT
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live SQL Console Output -->
+                <div class="p-5 bg-slate-900 border-b border-slate-800">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-sky-400"><i class="fa-solid fa-code mr-1"></i> Executed MySQL Query</span>
+                        <button class="copy-btn" onclick="copySimSQL(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+                    </div>
+                    <pre id="simSqlConsole" class="font-mono-sql text-sm text-sky-200 overflow-x-auto whitespace-pre-wrap">SELECT * FROM students;</pre>
+                    <div id="simStatusMsg" class="mt-2.5 text-xs font-mono-sql text-emerald-400 font-semibold">
+                        Query OK, 5 rows in set (0.00 sec)
+                    </div>
+                </div>
+
+                <!-- Visual Live Table -->
+                <div class="p-5 overflow-x-auto bg-white">
+                    <table class="w-full text-sm text-left border-collapse rounded-xl overflow-hidden border border-slate-200">
+                        <thead id="simTableHead" class="bg-slate-800 text-white"></thead>
+                        <tbody id="simTableBody" class="divide-y divide-slate-200"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================
+         FOOTER (Author: Aakash Sen)
+         ========================================================= -->
+    <footer class="bg-white border-t border-slate-200 mt-10 py-7 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-600">
+            <div class="font-bold text-slate-800 flex items-center gap-2">
+                <i class="fa-solid fa-laptop-code text-indigo-600"></i> Author: Aakash Sen
+            </div>
+            <div>
+                <a href="https://bitsvedas.github.io/bitveda/" target="_blank" class="text-indigo-600 hover:text-indigo-800 font-semibold transition">
+                    <i class="fa-solid fa-globe mr-1"></i> BitVedas Study Portal
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         JAVASCRIPT: COPY, SEARCH, FILTER & LIVE MYSQL SIMULATOR
+         ========================================================= -->
+    <script>
+        /* ---------------- 1. COPY TO CLIPBOARD ---------------- */
+        function copyTextHelper(text, btn) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                btn.classList.add('copied');
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+                setTimeout(() => {
+                    btn.classList.remove('copied');
+                    btn.innerHTML = '<i class="fa-regular fa-copy"></i> Copy';
+                }, 1600);
+            } catch (err) {
+                btn.innerHTML = 'Copy Failed';
+            }
+            document.body.removeChild(ta);
+        }
+
+        function copySQL(btn) {
+            const codeEl = btn.closest('.sql-box').querySelector('pre.sql-code');
+            copyTextHelper(codeEl.innerText.trim(), btn);
+        }
+
+        function copySimSQL(btn) {
+            const sqlText = document.getElementById('simSqlConsole').innerText.trim();
+            copyTextHelper(sqlText, btn);
+        }
+
+        /* ---------------- 2. CATEGORY FILTER & REAL-TIME SEARCH ---------------- */
+        let activeCategory = 'all';
+
+        function setCategory(cat, btnEl) {
+            activeCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            btnEl.classList.add('active');
+            applyFilters();
+            if (cat !== 'all') {
+                const target = document.querySelector(`[data-section="${cat}"]`);
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            const clearBtn = document.getElementById('clearSearchBtn');
+            const statusEl = document.getElementById('searchStatus');
+            const noResults = document.getElementById('noResultsBox');
+
+            clearBtn.classList.toggle('hidden', query === '');
+
+            let totalVisibleCards = 0;
+            const sections = document.querySelectorAll('.cheat-section');
+
+            sections.forEach(sec => {
+                const secCat = sec.getAttribute('data-section');
+                const catMatch = (activeCategory === 'all' || activeCategory === secCat);
+
+                if (!catMatch) {
+                    sec.style.display = 'none';
+                    return;
+                }
+
+                // Simulator section doesn't have .query-card items; show if matched or empty search
+                if (secCat === 'simulator') {
+                    const simMatch = query === '' || 'live simulator playground insert update delete add column rename drop select'.includes(query);
+                    sec.style.display = simMatch ? 'block' : 'none';
+                    if (simMatch) totalVisibleCards++;
+                    return;
+                }
+
+                const cards = sec.querySelectorAll('.query-card');
+                let visibleInSec = 0;
+
+                cards.forEach(card => {
+                    const text = (card.innerText + ' ' + (card.getAttribute('data-keywords') || '')).toLowerCase();
+                    if (query === '' || text.includes(query)) {
+                        card.style.display = '';
+                        visibleInSec++;
+                        totalVisibleCards++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                sec.style.display = (visibleInSec > 0) ? 'block' : 'none';
+            });
+
+            if (query !== '') {
+                statusEl.classList.remove('hidden');
+                statusEl.innerText = `Showing ${totalVisibleCards} matching result(s) for "${query}"`;
+            } else {
+                statusEl.classList.add('hidden');
+            }
+
+            noResults.classList.toggle('hidden', totalVisibleCards > 0);
+        }
+
+        /* ---------------- 3. LIVE MYSQL PLAYGROUND SIMULATOR ---------------- */
+        const initialColumns = ['id', 'name', 'course', 'marks'];
+        const initialRows = [
+            { id: 1, name: 'Rohan',  course: 'BCA',    marks: 88 },
+            { id: 2, name: 'Priya',  course: 'B.Tech', marks: 94 },
+            { id: 3, name: 'Amit',   course: 'MCA',    marks: 76 },
+            { id: 4, name: 'Neha',   course: 'BCA',    marks: 91 },
+            { id: 5, name: 'Vikram', course: 'B.Tech', marks: 72 }
+        ];
+
+        let simCols = [];
+        let simRows = [];
+        let nextId = 6;
+
+        function resetSimTable() {
+            simCols = [...initialColumns];
+            simRows = initialRows.map(r => ({ ...r }));
+            nextId = 6;
+            updateSimConsole('SELECT * FROM students;', `Table reset! Query OK, ${simRows.length} rows in set (0.00 sec)`, false);
+            renderSimTable(simRows);
+        }
+
+        function switchSimTab(tabId, btnEl) {
+            document.querySelectorAll('.sim-tab').forEach(b => b.classList.remove('active'));
+            btnEl.classList.add('active');
+            document.querySelectorAll('.sim-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('panel-' + tabId).classList.remove('hidden');
+        }
+
+        function updateSimConsole(sql, msg, isError = false) {
+            document.getElementById('simSqlConsole').innerText = sql;
+            const statusEl = document.getElementById('simStatusMsg');
+            statusEl.innerText = msg;
+            statusEl.className = isError
+                ? 'mt-2.5 text-xs font-mono-sql text-rose-400 font-semibold'
+                : 'mt-2.5 text-xs font-mono-sql text-emerald-400 font-semibold';
+        }
+
+        function syncDropdowns() {
+            const updId = document.getElementById('updId');
+            const delId = document.getElementById('delId');
+            const updCol = document.getElementById('updCol');
+            const renOldCol = document.getElementById('renOldCol');
+            const dropColSelect = document.getElementById('dropColSelect');
+
+            const idOptions = simRows.map(r => `<option value="${r.id}">ID ${r.id} (${r[simCols[1]] || ''})</option>`).join('');
+            updId.innerHTML = idOptions || '<option value="">No Rows</option>';
+            delId.innerHTML = idOptions || '<option value="">No Rows</option>';
+
+            const editableCols = simCols.filter(c => c !== 'id');
+            const colOptions = editableCols.map(c => `<option value="${c}">${c}</option>`).join('');
+            updCol.innerHTML = colOptions || '<option value="">None</option>';
+            renOldCol.innerHTML = colOptions || '<option value="">None</option>';
+            dropColSelect.innerHTML = colOptions || '<option value="">None</option>';
+        }
+
+        function renderSimTable(rowsToShow, highlightRowId = null, highlightCol = null) {
+            const thead = document.getElementById('simTableHead');
+            const tbody = document.getElementById('simTableBody');
+
+            thead.innerHTML = '<tr>' + simCols.map(col =>
+                `<th class="p-3 font-mono-sql text-xs uppercase tracking-wider ${highlightCol === col ? 'bg-teal-600' : ''}">${col}</th>`
+            ).join('') + '</tr>';
+
+            if (rowsToShow.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="${simCols.length}" class="p-6 text-center text-slate-400 font-medium">Empty set (0 rows)</td></tr>`;
+            } else {
+                tbody.innerHTML = rowsToShow.map(row => {
+                    const isRowFlash = (highlightRowId !== null && row.id === highlightRowId);
+                    return `<tr class="hover:bg-slate-50 ${isRowFlash ? 'row-flash' : ''}">` +
+                        simCols.map(col => {
+                            const val = row[col] !== undefined ? row[col] : 'NULL';
+                            return `<td class="p-3 font-medium text-slate-700 ${highlightCol === col ? 'col-flash font-bold text-teal-800' : ''}">${val}</td>`;
+                        }).join('') +
+                    '</tr>';
+                }).join('');
+            }
+            syncDropdowns();
+        }
+
+        function simInsertRow() {
+            const name = document.getElementById('insName').value.trim();
+            const course = document.getElementById('insCourse').value.trim();
+            const marks = parseInt(document.getElementById('insMarks').value, 10);
+
+            if (!name || !course || isNaN(marks)) {
+                updateSimConsole('-- Invalid input', 'Error: Please enter valid Name, Course, and Marks.', true);
+                return;
+            }
+            const newRow = { id: nextId++ };
+            simCols.forEach(c => {
+                if (c === 'id') return;
+                if (c === 'name' || c === 'student_name') newRow[c] = name;
+                else if (c === 'course') newRow[c] = course;
+                else if (c === 'marks') newRow[c] = marks;
+                else newRow[c] = 'NULL';
+            });
+            simRows.push(newRow);
+            const sql = `INSERT INTO students (name, course, marks)\nVALUES ('${name}', '${course}', ${marks});`;
+            updateSimConsole(sql, `Query OK, 1 row affected (New ID = ${newRow.id})`);
+            renderSimTable(simRows, newRow.id, null);
+        }
+
+        function simUpdateRow() {
+            const id = parseInt(document.getElementById('updId').value, 10);
+            const col = document.getElementById('updCol').value;
+            const rawVal = document.getElementById('updVal').value.trim();
+            if (isNaN(id) || !col || rawVal === '') {
+                updateSimConsole('-- Invalid input', 'Error: Select a valid Row ID, Column, and New Value.', true);
+                return;
+            }
+            const row = simRows.find(r => r.id === id);
+            if (!row) return;
+
+            const isNum = !isNaN(rawVal) && rawVal !== '';
+            row[col] = isNum ? Number(rawVal) : rawVal;
+            const formattedVal = isNum ? rawVal : `'${rawVal}'`;
+            const sql = `UPDATE students\nSET ${col} = ${formattedVal}\nWHERE id = ${id};`;
+            updateSimConsole(sql, 'Query OK, 1 row affected (Rows matched: 1, Changed: 1)');
+            renderSimTable(simRows, id, col);
+        }
+
+        function simDeleteById() {
+            const id = parseInt(document.getElementById('delId').value, 10);
+            if (isNaN(id)) {
+                updateSimConsole('-- No row selected', 'Error: Table is empty.', true);
+                return;
+            }
+            simRows = simRows.filter(r => r.id !== id);
+            const sql = `DELETE FROM students WHERE id = ${id};`;
+            updateSimConsole(sql, 'Query OK, 1 row affected (0.00 sec)');
+            renderSimTable(simRows);
+        }
+
+        function simDeleteByMarks() {
+            const thresh = parseInt(document.getElementById('delThreshold').value, 10);
+            if (isNaN(thresh) || !simCols.includes('marks')) {
+                updateSimConsole('-- Cannot execute', 'Error: Ensure "marks" column exists and threshold is valid.', true);
+                return;
+            }
+            const before = simRows.length;
+            simRows = simRows.filter(r => Number(r.marks) >= thresh);
+            const affected = before - simRows.length;
+            const sql = `DELETE FROM students WHERE marks < ${thresh};`;
+            updateSimConsole(sql, `Query OK, ${affected} row(s) affected (0.00 sec)`);
+            renderSimTable(simRows);
+        }
+
+        function simAddColumn() {
+            const colName = document.getElementById('addColName').value.trim().replace(/\s+/g, '_');
+            const defVal = document.getElementById('addColDef').value.trim() || 'NULL';
+            if (!colName || !/^[a-zA-Z_][a-zA-Z0-9_]*$/.test(colName)) {
+                updateSimConsole('-- Invalid column name', 'Error: Use letters, numbers, or underscore for column name.', true);
+                return;
+            }
+            if (simCols.includes(colName)) {
+                updateSimConsole('-- Duplicate column', `Error 1060: Duplicate column name '${colName}'`, true);
+                return;
+            }
+            simCols.push(colName);
+            simRows.forEach(r => r[colName] = defVal);
+            const sql = `ALTER TABLE students\nADD COLUMN ${colName} VARCHAR(50) DEFAULT '${defVal}';`;
+            updateSimConsole(sql, `Query OK, 0 rows affected — Column '${colName}' added!`);
+            renderSimTable(simRows, null, colName);
+        }
+
+        function simRenameColumn() {
+            const oldCol = document.getElementById('renOldCol').value;
+            const newCol = document.getElementById('renNewCol').value.trim().replace(/\s+/g, '_');
+            if (!oldCol || !newCol || !/^[a-zA-Z_][a-zA-Z0-9_]*$/.test(newCol)) {
+                updateSimConsole('-- Invalid column name', 'Error: Enter a valid new column name.', true);
+                return;
+            }
+            if (simCols.includes(newCol)) {
+                updateSimConsole('-- Duplicate column', `Error 1060: Duplicate column name '${newCol}'`, true);
+                return;
+            }
+            const idx = simCols.indexOf(oldCol);
+            simCols[idx] = newCol;
+            simRows.forEach(r => {
+                r[newCol] = r[oldCol];
+                delete r[oldCol];
+            });
+            const sql = `ALTER TABLE students\nRENAME COLUMN ${oldCol} TO ${newCol};`;
+            updateSimConsole(sql, `Query OK, 0 rows affected — Column '${oldCol}' renamed to '${newCol}'!`);
+            renderSimTable(simRows, null, newCol);
+        }
+
+        function simDropColumn() {
+            const col = document.getElementById('dropColSelect').value;
+            if (!col) {
+                updateSimConsole('-- No column available', 'Error: No removable column left.', true);
+                return;
+            }
+            simCols = simCols.filter(c => c !== col);
+            simRows.forEach(r => delete r[col]);
+            const sql = `ALTER TABLE students\nDROP COLUMN ${col};`;
+            updateSimConsole(sql, `Query OK, 0 rows affected — Column '${col}' dropped!`);
+            renderSimTable(simRows);
+        }
+
+        function simSelectQuery() {
+            const course = document.getElementById('selCourse').value;
+            const sort = document.getElementById('selSort').value;
+            let result = simRows.map(r => ({ ...r }));
+            let sql = 'SELECT * FROM students';
+
+            if (course !== 'ALL' && simCols.includes('course')) {
+                result = result.filter(r => r.course === course);
+                sql += `\nWHERE course = '${course}'`;
+            }
+            if (sort !== 'NONE' && simCols.includes('marks')) {
+                result.sort((a, b) => sort === 'DESC' ? Number(b.marks) - Number(a.marks) : Number(a.marks) - Number(b.marks));
+                sql += `\nORDER BY marks ${sort}`;
+            }
+            sql += ';';
+            updateSimConsole(sql, `Query OK, ${result.length} row(s) in set (0.00 sec)`);
+            renderSimTable(result);
+        }
+
+        // Initialize Simulator on Page Load
+        window.onload = function () {
+            resetSimTable();
+        };
+    </script>
+</body>
+</html>

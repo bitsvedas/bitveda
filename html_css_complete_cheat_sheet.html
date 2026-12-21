@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML &amp; CSS Complete Cheat Sheet | BitVedas</title>
+    <!-- Google Fonts: Inter, Cascadia Code, Noto Sans Devanagari -->
+    <link href="https://fonts.googleapis.com/css2?family=Cascadia+Code:wght@400;600&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .font-mono-code { font-family: 'Cascadia Code', Consolas, monospace; }
+
+        /* Code Block Styling */
+        .code-box {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            border: 1px solid #334155;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+        }
+        .code-header {
+            background-color: #1e293b;
+            padding: 0.45rem 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #334155;
+            font-size: 0.74rem;
+            color: #94a3b8;
+            font-weight: 600;
+        }
+        .code-pre {
+            padding: 0.9rem 1.05rem;
+            font-family: 'Cascadia Code', Consolas, monospace;
+            font-size: 0.84rem;
+            line-height: 1.65;
+            overflow-x: auto;
+            white-space: pre;
+            margin: 0;
+        }
+        .copy-btn {
+            background-color: #334155;
+            color: #f1f5f9;
+            padding: 0.25rem 0.65rem;
+            border-radius: 0.375rem;
+            font-size: 0.72rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            border: 1px solid #475569;
+        }
+        .copy-btn:hover { background-color: #0284c7; border-color: #38bdf8; }
+        .copy-btn.copied { background-color: #16a34a; border-color: #4ade80; color: #fff; }
+
+        /* Category Filter Pills */
+        .cat-btn {
+            padding: 0.45rem 0.9rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border: 1.5px solid #cbd5e1;
+            background-color: #ffffff;
+            color: #334155;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        .cat-btn:hover {
+            transform: translateY(-1px);
+            border-color: #4f46e5;
+            color: #4f46e5;
+            background-color: #eef2ff;
+        }
+        .cat-btn.active {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* =========================================================
+           LIVE HOVER SHOWCASE EFFECTS (SECTION 7)
+           ========================================================= */
+        /* 1. Smooth Scale & Lift Card */
+        .demo-lift-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .demo-lift-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 18px 30px -8px rgba(236, 72, 153, 0.35);
+        }
+
+        /* 2. Neon Glow Button */
+        .demo-neon-btn {
+            background: #0f172a;
+            color: #38bdf8;
+            border: 2px solid #38bdf8;
+            padding: 0.65rem 1.5rem;
+            border-radius: 0.6rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+        .demo-neon-btn:hover {
+            background: #38bdf8;
+            color: #0f172a;
+            box-shadow: 0 0 18px #38bdf8, 0 0 36px rgba(56, 189, 248, 0.6);
+        }
+
+        /* 3. Animated Sliding Underline Link */
+        .demo-underline-link {
+            position: relative;
+            display: inline-block;
+            font-weight: 800;
+            color: #be123c;
+            padding-bottom: 4px;
+        }
+        .demo-underline-link::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, #f43f5e, #ec4899);
+            transition: width 0.35s ease;
+            border-radius: 99px;
+        }
+        .demo-underline-link:hover::after { width: 100%; }
+
+        /* 4. 3D Card Flip on Hover */
+        .flip-scene { perspective: 800px; width: 180px; height: 96px; margin: 0 auto; }
+        .flip-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.65s ease;
+            transform-style: preserve-3d;
+        }
+        .flip-scene:hover .flip-inner { transform: rotateY(180deg); }
+        .flip-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.9rem;
+        }
+        .flip-front { background: linear-gradient(135deg, #ec4899, #f43f5e); color: #fff; }
+        .flip-back { background: linear-gradient(135deg, #0f172a, #312e81); color: #38bdf8; transform: rotateY(180deg); }
+
+        /* 5. Gradient Slide Button */
+        .demo-grad-btn {
+            background: linear-gradient(90deg, #ec4899, #8b5cf6, #06b6d4);
+            background-size: 200% auto;
+            color: #ffffff;
+            padding: 0.65rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 700;
+            transition: background-position 0.45s ease, transform 0.25s ease;
+        }
+        .demo-grad-btn:hover {
+            background-position: right center;
+            transform: scale(1.05);
+        }
+
+        /* 6. Image Zoom & Overlay Reveal */
+        .demo-overlay-box {
+            position: relative;
+            overflow: hidden;
+            border-radius: 0.75rem;
+            height: 105px;
+            width: 100%;
+            max-width: 220px;
+            margin: 0 auto;
+        }
+        .demo-overlay-bg {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #fb7185, #f97316, #facc15);
+            transition: transform 0.45s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 800;
+        }
+        .demo-overlay-box:hover .demo-overlay-bg { transform: scale(1.18); }
+        .demo-overlay-caption {
+            position: absolute;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.78);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+        .demo-overlay-box:hover .demo-overlay-caption { opacity: 1; }
+
+        /* =========================================================
+           LIVE KEYFRAME ANIMATIONS (SECTION 8 & LIVE STUDIO)
+           ========================================================= */
+        @keyframes kfBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-18px); }
+        }
+        @keyframes kfPulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.7); }
+            70% { transform: scale(1.06); box-shadow: 0 0 0 16px rgba(99, 102, 241, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
+        }
+        @keyframes kfSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes kfFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+        @keyframes kfShake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-7px); }
+            40%, 80% { transform: translateX(7px); }
+        }
+        @keyframes kfGradWave {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .anim-bounce { animation: kfBounce 1.1s ease-in-out infinite; }
+        .anim-pulse { animation: kfPulse 1.6s ease-out infinite; }
+        .anim-spin { animation: kfSpin 1.1s linear infinite; }
+        .anim-float { animation: kfFloat 2.4s ease-in-out infinite; }
+        .anim-shake { animation: kfShake 0.9s ease-in-out infinite; }
+        .anim-gradwave {
+            background: linear-gradient(-45deg, #6366f1, #ec4899, #06b6d4, #8b5cf6);
+            background-size: 300% 300%;
+            animation: kfGradWave 3.5s ease infinite;
+        }
+        .animations-paused .anim-item { animation-play-state: paused !important; }
+
+        /* Live Studio Dynamic Preview Box */
+        #studioBox {
+            --st-scale: 1.12;
+            --st-rotate: 6deg;
+            --st-dur: 0.35s;
+            transition: transform var(--st-dur) ease, box-shadow var(--st-dur) ease, border-radius 0.25s ease;
+        }
+        #studioBox:hover {
+            transform: scale(var(--st-scale)) rotate(var(--st-rotate));
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- =========================================================
+         TOP STICKY HEADER (BitVedas Branding)
+         ========================================================= -->
+    <header class="bg-white/95 backdrop-blur-md shadow-sm w-full sticky top-0 z-50 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
+            <a href="https://bitsvedas.github.io/bitveda/" target="_blank" class="flex items-center gap-3 hover:opacity-85 transition">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 via-pink-500 to-indigo-600 flex items-center justify-center text-white shadow-md">
+                    <i class="fa-solid fa-book-open-reader text-xl"></i>
+                </div>
+                <span class="font-extrabold text-2xl text-slate-900 tracking-tight">BitVedas</span>
+            </a>
+
+            <a href="https://bitsvedas.github.io/bitveda/" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-600 hover:text-white font-semibold text-sm transition">
+                <i class="fa-solid fa-house"></i> Home
+            </a>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         HERO BANNER & REAL-TIME SEARCH BAR
+         ========================================================= -->
+    <section class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white py-10 px-4 border-b border-slate-800">
+        <div class="max-w-5xl mx-auto text-center">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-orange-500/20 border border-orange-400/30 text-orange-300 text-xs font-bold uppercase tracking-wider mb-3">
+                <i class="fa-brands fa-html5"></i> HTML5 &amp; <i class="fa-brands fa-css3-alt"></i> CSS3 Complete Reference
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-orange-300 via-pink-200 to-sky-300 bg-clip-text text-transparent">
+                HTML &amp; CSS Complete Cheat Sheet
+            </h1>
+            <p class="mt-3 text-slate-300 text-base sm:text-lg max-w-3xl mx-auto leading-relaxed">
+                HTML5 के सभी Tags, Forms, Semantic Layout, CSS Selectors, Box Model, Flexbox, Grid, <strong>Live Hover Effects</strong>, <strong>Keyframe Animations</strong> और <strong>Interactive Live Studio</strong> — आसान हिंदी explanation और one-click Copy के साथ।
+            </p>
+
+            <!-- Real-time Search Input -->
+            <div class="mt-6 max-w-2xl mx-auto relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                <input
+                    type="text"
+                    id="searchInput"
+                    oninput="applyFilters()"
+                    placeholder="Search any tag or property... e.g. table, form, input, flexbox, grid, hover, keyframes, box-model"
+                    class="w-full pl-11 pr-10 py-3.5 rounded-xl bg-white text-slate-900 placeholder-slate-400 font-medium shadow-lg focus:outline-none focus:ring-4 focus:ring-sky-400/40 text-sm sm:text-base"
+                >
+                <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1.5" title="Clear Search">
+                    <i class="fa-solid fa-circle-xmark text-lg"></i>
+                </button>
+            </div>
+            <p id="searchStatus" class="mt-2 text-xs text-sky-300 font-medium hidden"></p>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         STICKY CATEGORY FILTER BAR
+         ========================================================= -->
+    <nav class="sticky top-16 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center gap-2 overflow-x-auto no-scrollbar">
+            <button onclick="setCategory('all', this)" class="cat-btn active"><i class="fa-solid fa-layer-group mr-1"></i> All Topics</button>
+            <button onclick="setCategory('html-basics', this)" class="cat-btn"><i class="fa-brands fa-html5 mr-1 text-orange-600"></i> HTML Basics &amp; Text</button>
+            <button onclick="setCategory('html-media', this)" class="cat-btn"><i class="fa-solid fa-photo-film mr-1 text-red-500"></i> Lists/Links/Media</button>
+            <button onclick="setCategory('html-forms', this)" class="cat-btn"><i class="fa-solid fa-table-list mr-1 text-amber-600"></i> Tables &amp; Forms</button>
+            <button onclick="setCategory('html-semantic', this)" class="cat-btn"><i class="fa-solid fa-sitemap mr-1 text-teal-600"></i> Semantic HTML</button>
+            <button onclick="setCategory('css-basics', this)" class="cat-btn"><i class="fa-brands fa-css3-alt mr-1 text-blue-600"></i> CSS Selectors &amp; Box Model</button>
+            <button onclick="setCategory('css-layout', this)" class="cat-btn"><i class="fa-solid fa-table-cells-large mr-1 text-purple-600"></i> Flexbox &amp; Grid</button>
+            <button onclick="setCategory('css-hover', this)" class="cat-btn"><i class="fa-solid fa-hand-pointer mr-1 text-pink-600"></i> Hover &amp; Transitions</button>
+            <button onclick="setCategory('css-anim', this)" class="cat-btn"><i class="fa-solid fa-wand-magic-sparkles mr-1 text-indigo-600"></i> CSS Animations</button>
+            <button onclick="setCategory('live-studio', this)" class="cat-btn"><i class="fa-solid fa-sliders mr-1 text-sky-600"></i> Live Studio</button>
+        </div>
+    </nav>
+
+    <!-- =========================================================
+         MAIN CONTENT
+         ========================================================= -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full space-y-12">
+
+        <!-- Empty Search Fallback -->
+        <div id="noResultsBox" class="hidden text-center py-14 bg-white rounded-2xl border border-slate-200 shadow-sm">
+            <i class="fa-solid fa-face-frown-open text-4xl text-slate-400 mb-3"></i>
+            <h3 class="text-xl font-bold text-slate-800">No Matching Tags or Properties Found</h3>
+            <p class="text-slate-500 text-sm mt-1">कोई दूसरा keyword try करें जैसे <strong>form</strong>, <strong>semantic</strong>, <strong>flexbox</strong>, <strong>hover</strong>, या <strong>keyframes</strong>।</p>
+            <button onclick="clearSearch()" class="mt-4 px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition">Show All Topics</button>
+        </div>
+
+        <!-- =====================================================
+             SECTION 1: HTML BASICS, STRUCTURE & TEXT FORMATTING (ORANGE/RED)
+             ===================================================== -->
+        <section id="sec-html-basics" data-section="html-basics" class="cheat-section scroll-mt-36">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b-2 border-orange-500">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-orange-600 text-white flex items-center justify-center font-extrabold shadow">1</span>
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-slate-900">HTML Basics, Document Structure &amp; Text Formatting</h2>
+                        <p class="text-sm text-slate-600">HTML5 Boilerplate, Headings, Text Formatting Tags, Block vs Inline Elements और Global Attributes।</p>
+                    </div>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold">HTML5 • BASICS</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <!-- HTML5 Boilerplate -->
+                <div class="query-card bg-white rounded-2xl border border-orange-200 border-l-4 border-l-orange-600 p-5 shadow-sm" data-keywords="doctype html head meta title link style script body boilerplate structure">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-lg text-slate-900">HTML5 Boilerplate Structure</h3>
+                        <span class="px-2.5 py-0.5 rounded bg-orange-100 text-orange-700 text-xs font-bold">Structure</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3">हर webpage की शुरुआत <span class="font-mono-code text-orange-700 font-semibold">&lt;!DOCTYPE html&gt;</span> से होती है। <span class="font-mono-code">&lt;head&gt;</span> में metadata, title और CSS/JS links रहते हैं, जबकि <span class="font-mono-code">&lt;body&gt;</span> में screen पर दिखने वाला content होता है।</p>
+                    <div class="code-box">
+                        <div class="code-header"><span>HTML5</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="code-pre">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;My First Webpage&lt;/title&gt;
+    &lt;link rel="stylesheet" href="styles.css"&gt;
+    &lt;style&gt;body { font-family: sans-serif; }&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Hello, World!&lt;/h1&gt;
+    &lt;script src="app.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+                    </div>
+                </div>
+
+                <!-- Headings & Text Formatting -->
+                <div class="query-card bg-white rounded-2xl border border-orange-200 border-l-4 border-l-orange-600 p-5 shadow-sm" data-keywords="h1 h2 h3 h4 h5 h6 p br hr strong b em i u mark small del ins sub sup blockquote q code pre abbr">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-lg text-slate-900">Headings &amp; Text Formatting Tags</h3>
+                        <span class="px-2.5 py-0.5 rounded bg-orange-100 text-orange-700 text-xs font-bold">Typography</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3"><span class="font-mono-code">&lt;h1&gt;</span> सबसे बड़ी और <span class="font-mono-code">&lt;h6&gt;</span> सबसे छोटी heading है। SEO के लिए <span class="font-mono-code">&lt;strong&gt;</span> और <span class="font-mono-code">&lt;em&gt;</span> को <span class="font-mono-code">&lt;b&gt;</span> और <span class="font-mono-code">&lt;i&gt;</span> से बेहतर माना जाता है।</p>
+                    <div class="code-box">
+                        <div class="code-header"><span>HTML5</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="code-pre">&lt;h1&gt;Main Heading&lt;/h1&gt; ... &lt;h6&gt;Smallest Heading&lt;/h6&gt;
+&lt;p&gt;This is a paragraph.&lt;br&gt;New line after break.&lt;/p&gt;
+&lt;hr&gt; &lt;!-- Horizontal divider line --&gt;
+
+&lt;strong&gt;Important Bold&lt;/strong&gt; | &lt;b&gt;Visual Bold&lt;/b&gt;
+&lt;em&gt;Emphasized Italic&lt;/em&gt; | &lt;i&gt;Visual Italic&lt;/i&gt; | &lt;u&gt;Underline&lt;/u&gt;
+&lt;mark&gt;Highlighted&lt;/mark&gt; | &lt;small&gt;Small Note&lt;/small&gt;
+&lt;del&gt;Rs. 999&lt;/del&gt; &lt;ins&gt;Rs. 499&lt;/ins&gt;
+H&lt;sub&gt;2&lt;/sub&gt;O | x&lt;sup&gt;2&lt;/sup&gt; + y&lt;sup&gt;2&lt;/sup&gt;
+&lt;blockquote&gt;Long quotation block&lt;/blockquote&gt; | &lt;q&gt;Short quote&lt;/q&gt;
+&lt;code&gt;let x = 10;&lt;/code&gt; | &lt;pre&gt;Preformatted   spaces&lt;/pre&gt;
+&lt;abbr title="HyperText Markup Language"&gt;HTML&lt;/abbr&gt;</pre>
+                    </div>
+                </div>
+
+                <!-- Block vs Inline & Containers -->
+                <div class="query-card bg-white rounded-2xl border border-orange-200 border-l-4 border-l-red-500 p-5 shadow-sm" data-keywords="div span block vs inline elements comparison container">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-lg text-slate-900">Containers (&lt;div&gt; vs &lt;span&gt;) &amp; Block vs Inline</h3>
+                        <span class="px-2.5 py-0.5 rounded bg-red-100 text-red-700 text-xs font-bold">Comparison</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3"><strong>Block Elements</strong> हमेशा नई line से शुरू होकर पूरी width लेते हैं, जबकि <strong>Inline Elements</strong> केवल अपने content जितनी जगह लेते हैं।</p>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs sm:text-sm text-left border-collapse rounded-xl overflow-hidden">
+                            <thead>
+                                <tr class="bg-orange-600 text-white">
+                                    <th class="p-2.5">Feature</th>
+                                    <th class="p-2.5">Block Elements</th>
+                                    <th class="p-2.5">Inline Elements</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200">
+                                <tr class="bg-white">
+                                    <td class="p-2.5 font-bold">Line Break</td>
+                                    <td class="p-2.5">हमेशा नई line से शुरू होते हैं</td>
+                                    <td class="p-2.5">उसी line में continue होते हैं</td>
+                                </tr>
+                                <tr class="bg-slate-50">
+                                    <td class="p-2.5 font-bold">Width / Height</td>
+                                    <td class="p-2.5">100% width; width/height set कर सकते हैं</td>
+                                    <td class="p-2.5">Content जितनी width; width/height लागू नहीं</td>
+                                </tr>
+                                <tr class="bg-white">
+                                    <td class="p-2.5 font-bold">Examples</td>
+                                    <td class="p-2.5 font-mono-code text-xs">&lt;div&gt;, &lt;p&gt;, &lt;h1&gt;-&lt;h6&gt;, &lt;ul&gt;, &lt;section&gt;</td>
+                                    <td class="p-2.5 font-mono-code text-xs">&lt;span&gt;, &lt;a&gt;, &lt;strong&gt;, &lt;img&gt;, &lt;input&gt;</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Global Attributes -->
+                <div class="query-card bg-white rounded-2xl border border-orange-200 border-l-4 border-l-red-500 p-5 shadow-sm" data-keywords="global attributes id class style title data-* hidden">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-lg text-slate-900">Global HTML Attributes</h3>
+                        <span class="px-2.5 py-0.5 rounded bg-red-100 text-red-700 text-xs font-bold">Attributes</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3">ये Attributes लगभग हर HTML Element पर लगाए जा सकते हैं। <span class="font-mono-code">id</span> पूरे page में unique होता है, जबकि <span class="font-mono-code">class</span> कई elements पर repeat हो सकता है।</p>
+                    <div class="code-box">
+                        <div class="code-header"><span>HTML5</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="code-pre">&lt;div id="hero-banner"
+     class="card highlight-box"
+     style="color: navy;"
+     title="Hover tooltip text"
+     data-user-role="student"&gt;
+    Welcome, Rohan!
+&lt;/div&gt;
+
+&lt;p hidden&gt;This paragraph is hidden from the page.&lt;/p&gt;</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SECTION 2: HTML LISTS, LINKS, MEDIA & GRAPHICS (RED/ROSE)
+             ===================================================== -->
+        <section id="sec-html-media" data-section="html-media" class="cheat-section scroll-mt-36">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b-2 border-red-500">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-red-600 text-white flex items-center justify-center font-extrabold shadow">2</span>
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-slate-900">HTML Lists, Links, Media &amp; Graphics</h2>
+                        <p class="text-sm text-slate-600">Ordered/Unordered/Description Lists, Hyperlinks, Images, Audio, Video, Iframe, SVG और Canvas।</p>
+                    </div>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-red-100 text-red-800 text-xs font-bold">HTML5 • MEDIA &amp; LINKS</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <!-- Lists -->
+                <div class="query-card bg-white rounded-2xl border border-red-200 border-l-4 border-l-red-500 p-5 shadow-sm" data-keywords="ul ol li dl dt dd unordered ordered description list type start">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-lg text-slate-900">HTML Lists (&lt;ul&gt;, &lt;ol&gt;, &lt;dl&gt;)</h3>
+                        <span class="px-2.5 py-0.5 rounded bg-red-100 text-red-700 text-xs font-bold">Lists</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3">Bullets के लिए <span class="font-mono-code">&lt;ul&gt;</span>, Numbering के लिए <span class="font-mono-code">&lt;ol&gt;</span> (attributes: <span class="font-mono-code">type="A/a/I/1"</span>, <span class="font-mono-code">start</span>), और Term-Definition के लिए <span class="font-mono-code">&lt;dl&gt;</span> use होता है।</p>
+                    <div class="code-box">
+                        <div class="code-header"><span>HTML5</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="code-pre">&lt;ul&gt;
+    &lt;li&gt;HTML5&lt;/li&gt;
+    &lt;li&gt;CSS3&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;ol type="A" start="3"&gt;
+    &lt;li&gt;JavaScript&lt;/li&gt;
+    &lt;li&gt;Python&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;dl&gt;
+    &lt;dt&gt;CSS&lt;/dt&gt;
+    &lt;dd&gt;Cascading Style Sheets for webpage styling.&lt;/dd&gt;
+&lt;/dl&gt;</pre>
+                    </div>
+                </div>
+
+                <!-- Hyperlinks -->
+                <div class="query-card bg-white rounded-2xl border border-red-200 border-l-4 border-l-red-500 p-5 shadow-sm" data-keywords="a href target _blank download mailto tel bookmark anchor link">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-lg text-slate-900">Hyperlinks (&lt;a&gt; Anchor Tag)</h3>
+                        <span class="px-2.5 py-0.5 rounded bg-red-100 text-red-700 text-xs font-bold">Links</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3">दूसरे webpage, उसी page के किसी section (<span class="font-mono-code">#id</span>), email, phone call या file download का link बनाने के लिए <span class="font-mono-code">&lt;a&gt;</span> tag use होता है।</p>
+                    <div class="code-box">
+                        <div class="code-header"><span>HTML5</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="code-pre">&lt;!-- Open in new tab safely --&gt;
+&lt;a href="https://example.com" target="_blank" rel="noopener"&gt;Visit Site&lt;/a&gt;
+
+&lt;!-- Direct file download --&gt;
+&lt;a href="notes.pdf" download&gt;Download PDF Notes&lt;/a&gt;
+
+&lt;!-- Email &amp; Phone links --&gt;
+&lt;a href="mailto:priya@example.com"&gt;Send Email&lt;/a&gt;
+&lt;a href="tel:+919876543210"&gt;Call Support&lt;/a&gt;
+
+&lt;!-- Bookmark jump to an element with id="contact" --&gt;
+&lt;a href="#contact"&gt;Jump to Contact Section&lt;/a&gt;</pre>
+                    </div>
+                </div>
+
+                <!-- Images, Audio, Video -->
+                <div class="query-card bg-white rounded-2xl border border-red-200 border-l-4 border-l-red-500 p-5 shadow-sm" data-keywords="img src alt loading lazy figure figcaption picture audio video controls poster source">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-lg text-slate-900">Images, Audio &amp; Video Tags</h3>
+                        <span class="px-2.5 py-0.5 rounded bg-red-100 text-red-700 text-xs font-bold">Media</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3">Image के लिए <span class="font-mono-code">alt</span> attribute accessibility और SEO के लिए ज़रूरी है। <span class="font-mono-code">loading="lazy"</span> से webpage fast load होता है।</p>
+                    <div class="code-box">
+                        <div class="code-header"><span>HTML5</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="code-pre">&lt;figure&gt;
+    &lt;picture&gt;
+        &lt;source media="(min-width: 800px)" srcset="banner-lg.webp"&gt;
+        &lt;img src="banner.jpg" alt="Course Banner" loading="lazy"&gt;
+    &lt;/picture&gt;
+    &lt;figcaption&gt;Figure 1: Responsive Banner Image&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;audio controls&gt;
+    &lt;source src="lecture.mp3" type="audio/mpeg"&gt;
+&lt;/audio&gt;
+
+&lt;video controls width="320" poster="thumb.jpg"&gt;
+    &lt;source src="demo.mp4" type="video/mp4"&gt;
+&lt;/video&gt;</pre>
+                    </div>
+                </div>
+
+                <!-- Iframe, SVG & Canvas -->
+                <div class="query-card bg-white rounded-2xl border border-red-200 border-l-4 border-l-red-500 p-5 shadow-sm" data-keywords="iframe svg canvas vector graphics embed youtube map">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-lg text-slate-900">Embeds &amp; Graphics (&lt;iframe&gt;, &lt;svg&gt;, &lt;canvas&gt;)</h3>
+                        <span class="px-2.5 py-0.5 rounded bg-red-100 text-red-700 text-xs font-bold">Graphics</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3"><span class="font-mono-code">&lt;iframe&gt;</span> दूसरे webpage/YouTube को embed करता है। <span class="font-mono-code">&lt;svg&gt;</span> zoom करने पर भी blur न होने वाले vector graphics बनाता है, और <span class="font-mono-code">&lt;canvas&gt;</span> JavaScript से 2D/3D drawing के लिए है।</p>
+                    <div class="code-box">
+                        <div class="code-header"><span>HTML5</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="code-pre">&lt;iframe src="https://example.com" title="Embedded Page" width="100%" height="200"&gt;&lt;/iframe&gt;
+
+&lt;svg width="100" height="60" viewBox="0 0 100 60"&gt;
+    &lt;circle cx="30" cy="30" r="22" fill="#ef4444" /&gt;
+    &lt;rect x="60" y="10" width="32" height="40" rx="6" fill="#3b82f6" /&gt;
+&lt;/svg&gt;
+
+&lt;canvas id="gameCanvas" width="300" height="150"&gt;&lt;/canvas&gt;</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SECTION 3: HTML TABLES & COMPLETE FORMS (AMBER)
+             ===================================================== -->
+        <section id="sec-html-forms" data-section="html-forms" class="cheat-section scroll-mt-36">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b-2 border-amber-500">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center font-extrabold shadow">3</span>
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-slate-900">HTML Tables &amp; Complete Forms Reference</h2>
+                        <p class="text-sm text-slate-600">Tables (colspan/rowspan), Complete Form Elements और सभी HTML5 Input Types की reference तालिका।</p>
+                    </div>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">AMBER • TABLES &amp; FORMS</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
+                <!-- HTML Table with Mini Preview -->
+                <div class="query-card bg-white rounded-2xl border border-amber-200 border-l-4 border-l-amber-500 p-5 shadow-sm" data-keywords="table caption thead tbody tfoot tr th td colspan rowspan">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-lg text-slate-900">HTML Table (colspan &amp; rowspan)</h3>
+                        <span class="px-2.5 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-bold">Tables</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3"><span class="font-mono-code">colspan</span> multiple columns को और <span class="font-mono-code">rowspan</span> multiple rows को merge करने के लिए use होता है।</p>
+                    <div class="code-box mb-3">
+                        <div class="code-header"><span>HTML5</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="code-pre">&lt;table border="1"&gt;
+    &lt;caption&gt;Student Result&lt;/caption&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th colspan="2"&gt;Marks&lt;/th&gt;&lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;&lt;td rowspan="2"&gt;Rohan&lt;/td&gt;&lt;td&gt;HTML&lt;/td&gt;&lt;td&gt;95&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;CSS&lt;/td&gt;&lt;td&gt;92&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+    &lt;tfoot&gt;
+        &lt;tr&gt;&lt;td colspan="2"&gt;Total&lt;/td&gt;&lt;td&gt;187&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tfoot&gt;
+&lt;/table&gt;</pre>
+                    </div>
+                    <!-- Clean Mini Rendered Preview -->
+                    <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3">
+                        <div class="text-xs font-bold text-amber-800 mb-1.5 uppercase">Live Rendered Preview:</div>
+                        <table class="w-full text-xs text-center border-collapse bg-white">
+                            <caption class="font-bold text-slate-700 mb-1">Student Result</caption>
+                            <thead><tr class="bg-amber-100"><th class="border border-amber-300 p-1.5">Name</th><th colspan="2" class="border border-amber-300 p-1.5">Marks</th></tr></thead>
+                            <tbody>
+                                <tr><td rowspan="2" class="border border-amber-300 p-1.5 font-semibold">Rohan</td><td class="border border-amber-300 p-1.5">HTML</td><td class="border border-amber-300 p-1.5">95</td></tr>
+                                <tr><td class="border border-amber-300 p-1.5">CSS</td><td class="border border-amber-300 p-1.5">92</td></tr>
+                            </tbody>
+                            <tfoot><tr class="bg-slate-100 font-bold"><td colspan="2" class="border border-amber-300 p-1.5">Total</td><td class="border border-amber-300 p-1.5">187</td></tr></tfoot>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Complete Form Elements -->
+                <div class="query-card bg-white rounded-2xl border border-amber-200 border-l-4 border-l-amber-500 p-5 shadow-sm" data-keywords="form action method label textarea select option optgroup button fieldset legend datalist progress meter">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-lg text-slate-900">Complete HTML5 Form Elements</h3>
+                        <span class="px-2.5 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-bold">Forms</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3">User से data collect करने के लिए <span class="font-mono-code">&lt;form&gt;</span> का use होता है। <span class="font-mono-code">&lt;fieldset&gt;</span> related inputs को group करता है और <span class="font-mono-code">&lt;datalist&gt;</span> auto-complete suggestions देता है।</p>
+                    <div class="code-box">
+                        <div class="code-header"><span>HTML5</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="code-pre">&lt;form action="/submit" method="POST"&gt;
+    &lt;fieldset&gt;
+        &lt;legend&gt;Registration Form&lt;/legend&gt;
+        &lt;label for="uname"&gt;Full Name:&lt;/label&gt;
+        &lt;input id="uname" type="text" placeholder="Priya Sharma" required&gt;
+
+        &lt;label for="course"&gt;Course:&lt;/label&gt;
+        &lt;select id="course"&gt;
+            &lt;optgroup label="UG Courses"&gt;
+                &lt;option value="bca"&gt;BCA&lt;/option&gt;
+                &lt;option value="btech"&gt;B.Tech&lt;/option&gt;
+            &lt;/optgroup&gt;
+        &lt;/select&gt;
+
+        &lt;input list="cities" placeholder="Choose City"&gt;
+        &lt;datalist id="cities"&gt;
+            &lt;option value="Indore"&gt;&lt;option value="Jabalpur"&gt;
+        &lt;/datalist&gt;
+
+        &lt;textarea rows="3" placeholder="Your message..."&gt;&lt;/textarea&gt;
+        &lt;progress value="70" max="100"&gt;70%&lt;/progress&gt;
+        &lt;meter value="0.8" min="0" max="1"&gt;80%&lt;/meter&gt;
+        &lt;button type="submit"&gt;Register&lt;/button&gt;
+    &lt;/fieldset&gt;
+&lt;/form&gt;</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Complete HTML5 Input Types Table -->
+            <div class="query-card bg-white rounded-2xl border border-amber-200 p-5 shadow-sm" data-keywords="input types text password email number tel url date time color range checkbox radio file hidden search submit reset required placeholder readonly disabled minlength maxlength pattern autofocus">
+                <h3 class="font-bold text-lg text-slate-900 mb-2"><i class="fa-solid fa-keyboard text-amber-600 mr-2"></i>All HTML5 &lt;input&gt; Types &amp; Validation Attributes</h3>
+                <p class="text-sm text-slate-600 mb-3"><strong>Common Attributes:</strong> <span class="font-mono-code text-xs bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">required</span>, <span class="font-mono-code text-xs bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">placeholder</span>, <span class="font-mono-code text-xs bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">readonly</span>, <span class="font-mono-code text-xs bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">disabled</span>, <span class="font-mono-code text-xs bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">minlength / maxlength</span>, <span class="font-mono-code text-xs bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">pattern</span>, <span class="font-mono-code text-xs bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">autofocus</span>।</p>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs sm:text-sm text-left border-collapse rounded-xl overflow-hidden">
+                        <thead>
+                            <tr class="bg-amber-600 text-white">
+                                <th class="p-2.5">Input Type</th>
+                                <th class="p-2.5">Purpose (Hindi Explanation)</th>
+                                <th class="p-2.5">Input Type</th>
+                                <th class="p-2.5">Purpose (Hindi Explanation)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr class="bg-white">
+                                <td class="p-2.5 font-mono-code font-bold text-amber-800">type="text"</td>
+                                <td class="p-2.5">Single-line text input (Name, City)</td>
+                                <td class="p-2.5 font-mono-code font-bold text-amber-800">type="password"</td>
+                                <td class="p-2.5">Hidden characters (••••) password के लिए</td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="p-2.5 font-mono-code font-bold text-amber-800">type="email"</td>
+                                <td class="p-2.5">Email format (@) auto-validate करता है</td>
+                                <td class="p-2.5 font-mono-code font-bold text-amber-800">type="number"</td>
+                                <td class="p-2.5">Numeric values (min, max, step के साथ)</td>
+                            </tr>
+                            <tr class="bg-white">
+                                <td class="p-2.5 font-mono-code font-bold text-amber-800">type="tel"</td>
+                                <td class="p-2.5">Phone number input (mobile keypad)</td>
+                                <td class="p-2.5 font-mono-code font-bold text-amber-800">type="url"</td>
+                                <td class="p-2.5">Website URL validate करता है</td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="p-2.5 font-mono-code font-bold text-amber-800">type="date" / "time"</td>
+                                <td class="p-2.5">Calendar date picker और time picker</td>
+                                <td class="p-2.5 font-mono-code font-bold text-amber-800">type="color"</td>
+                                <td class="p-2.5">Color picker dialog खोलता है</td>
+                            </tr>
+                            <tr class="bg-white">
+                                <td class="p-2.5 font-mono-code font-bold text-amber-800">type="range"</td>
+                                <td class="p-2.5">Slider control (volume, price filter)</td>
+                                <td class="p-2.5 font-mono-code font-bold text-amber-800">type="checkbox"</td>
+                                <td class="p-2.5">Multiple options एक साथ select करने के लिए</td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="p-2.5 font-mono-code font-bold text-amber-800">type="radio"</td>
+                                <td class="p-2.5">Group में केवल 1 option चुनने के लिए (same name)</td>
+                                <td class="p-2.5 font-mono-code font-bold text-amber-800">type="file"</td>
+                                <td class="p-2.5">File upload करने के लिए (<span class="font-mono-code">accept</span>, <span class="font-mono-code">multiple</span>)</td>
+                            </tr>
+                            <tr class="bg-white">
+                                <td class="p-2.5 font-mono-code font-bold text-amber-800">type="hidden"</td>
+                                <td class="p-2.5">User से छुपा हुआ data server को भेजने के लिए</td>
+                                <td class="p-2.5 font-mono-code font-bold text-amber-800">type="search"</td>
+                                <td class="p-2.5">Search box (clear button के साथ)</td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="p-2.5 font-mono-code font-bold text-amber-800">type="submit"</td>
+                                <td class="p-2.5">Form data को server पर submit करता है</td>
+                                <td class="p-2.5 font-mono-code font-bold text-amber-800">type="reset"</td>
+                                <td class="p-2.5">सभी form fields को default पर reset करता है</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SECTION 4: HTML5 SEMANTIC & INTERACTIVE TAGS (TEAL)
+             ===================================================== -->
+        <section id="sec-html-semantic" data-section="html-semantic" class="cheat-section scroll-mt-36">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b-2 border-teal-500">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center font-extrabold shadow">4</span>
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-slate-900">HTML5 Semantic &amp; Interactive Tags</h2>
+                        <p class="text-sm text-slate-600">SEO और Accessibility के लिए meaningful layout tags (<span class="font-mono-code">&lt;header&gt;, &lt;nav&gt;, &lt;main&gt;, &lt;footer&gt;</span>) और interactive tags।</p>
+                    </div>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold">TEAL • SEMANTIC HTML5</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <!-- Semantic Layout SVG Diagram -->
+                <div class="query-card bg-white rounded-2xl border border-teal-200 border-t-4 border-t-teal-600 p-5 shadow-sm" data-keywords="semantic html header nav main section article aside footer layout diagram seo">
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">Semantic Page Layout Diagram</h3>
+                    <p class="text-sm text-slate-600 mb-3">हर जगह <span class="font-mono-code">&lt;div&gt;</span> लगाने के बजाय <strong>Semantic Tags</strong> use करने से browser और search engine (Google) को page का structure साफ समझ आता है:</p>
+                    <svg viewBox="0 0 420 265" class="w-full max-w-md mx-auto h-auto" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="8" y="8" width="404" height="36" rx="8" fill="#0d9488"/>
+                        <text x="210" y="31" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">&lt;header&gt; (Logo &amp; Title)</text>
+
+                        <rect x="8" y="52" width="404" height="30" rx="8" fill="#14b8a6"/>
+                        <text x="210" y="71" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">&lt;nav&gt; (Navigation Links)</text>
+
+                        <!-- Main container -->
+                        <rect x="8" y="90" width="272" height="126" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+                        <text x="20" y="108" fill="#0f766e" font-size="11" font-weight="800">&lt;main&gt;</text>
+
+                        <rect x="20" y="116" width="248" height="40" rx="6" fill="#ccfbf1" stroke="#14b8a6"/>
+                        <text x="144" y="140" text-anchor="middle" fill="#115e59" font-size="11.5" font-weight="700">&lt;section&gt; (Grouped Topic)</text>
+
+                        <rect x="20" y="164" width="248" height="42" rx="6" fill="#99f6e4" stroke="#0d9488"/>
+                        <text x="144" y="189" text-anchor="middle" fill="#134e4a" font-size="11.5" font-weight="700">&lt;article&gt; (Blog / News Post)</text>
+
+                        <!-- Aside -->
+                        <rect x="288" y="90" width="124" height="126" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                        <text x="350" y="148" text-anchor="middle" fill="#92400e" font-size="12" font-weight="800">&lt;aside&gt;</text>
+                        <text x="350" y="166" text-anchor="middle" fill="#b45309" font-size="10">(Sidebar / Ads)</text>
+
+                        <rect x="8" y="224" width="404" height="34" rx="8" fill="#1e293b"/>
+                        <text x="210" y="245" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="700">&lt;footer&gt; (Copyright &amp; Author Info)</text>
+                    </svg>
+                </div>
+
+                <!-- Interactive & Utility Semantic Tags -->
+                <div class="query-card bg-white rounded-2xl border border-teal-200 border-l-4 border-l-teal-600 p-5 shadow-sm" data-keywords="details summary dialog time address wbr interactive semantic html5">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-lg text-slate-900">Interactive &amp; Utility Semantic Tags</h3>
+                        <span class="px-2.5 py-0.5 rounded bg-teal-100 text-teal-800 text-xs font-bold">Interactive</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3">बिना JavaScript के accordion बनाने के लिए <span class="font-mono-code">&lt;details&gt;</span> व <span class="font-mono-code">&lt;summary&gt;</span>, popup के लिए <span class="font-mono-code">&lt;dialog&gt;</span>, और dates/contact के लिए <span class="font-mono-code">&lt;time&gt;</span> व <span class="font-mono-code">&lt;address&gt;</span> use होते हैं।</p>
+                    <div class="code-box">
+                        <div class="code-header"><span>HTML5</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="code-pre">&lt;!-- Native Accordion (No JS needed!) --&gt;
+&lt;details open&gt;
+    &lt;summary&gt;What is Semantic HTML?&lt;/summary&gt;
+    &lt;p&gt;Tags that clearly describe their meaning to browsers.&lt;/p&gt;
+&lt;/details&gt;
+
+&lt;!-- Native Modal Dialog --&gt;
+&lt;dialog open&gt;Welcome to BitVedas!&lt;/dialog&gt;
+
+&lt;!-- Machine-readable Date/Time &amp; Contact --&gt;
+&lt;p&gt;Published on &lt;time datetime="2026-12-21"&gt;Dec 21, 2026&lt;/time&gt;&lt;/p&gt;
+&lt;address&gt;Contact: &lt;a href="mailto:team@example.com"&gt;team@example.com&lt;/a&gt;&lt;/address&gt;
+
+&lt;!-- Word Break Opportunity for long URLs --&gt;
+&lt;p&gt;https://example.com/&lt;wbr&gt;very-long-article-slug&lt;/p&gt;</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SECTION 5: CSS FUNDAMENTALS, SELECTORS & BOX MODEL (BLUE)
+             ===================================================== -->
+        <section id="sec-css-basics" data-section="css-basics" class="cheat-section scroll-mt-36">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b-2 border-blue-600">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-extrabold shadow">5</span>
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-slate-900">CSS Fundamentals, Selectors, Typography &amp; Box Model</h2>
+                        <p class="text-sm text-slate-600">CSS जोड़ने के 3 तरीके, Specificity Rules, सभी Selectors, Colors/Gradients और CSS Box Model।</p>
+                    </div>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold">BLUE • CSS3 CORE</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
+                <!-- 3 Ways to Add CSS & Specificity -->
+                <div class="query-card bg-white rounded-2xl border border-blue-200 border-l-4 border-l-blue-600 p-5 shadow-sm" data-keywords="inline internal external css specificity important priority">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-lg text-slate-900">3 Ways to Add CSS &amp; Specificity Hierarchy</h3>
+                        <span class="px-2.5 py-0.5 rounded bg-blue-100 text-blue-800 text-xs font-bold">Core Rules</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3"><strong>1. Inline CSS</strong> (<span class="font-mono-code">style="..."</span>), <strong>2. Internal CSS</strong> (<span class="font-mono-code">&lt;style&gt;</span> in head), और <strong>3. External CSS</strong> (<span class="font-mono-code">&lt;link rel="stylesheet"&gt;</span> — Best Practice)।</p>
+                    <div class="bg-blue-50 border border-blue-200 rounded-xl p-3.5 mb-3 text-xs sm:text-sm">
+                        <div class="font-bold text-blue-900 mb-1">CSS Specificity Priority (Highest &rarr; Lowest):</div>
+                        <div class="font-mono-code font-bold text-blue-700">!important &gt; Inline Style &gt; #ID &gt; .Class / :pseudo-class &gt; Element</div>
+                    </div>
+                    <div class="code-box">
+                        <div class="code-header"><span>CSS3</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="code-pre">/* Colors, Gradients, Typography &amp; Shadows */
+.hero-card {
+    color: #1e293b;                        /* HEX */
+    background-color: rgba(37, 99, 235, 0.1); /* RGBA */
+    background-image: linear-gradient(135deg, #2563eb, #7c3aed);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.6;
+    text-align: center;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.25);
+    border-radius: 12px;
+    opacity: 0.95;
+    cursor: pointer;
+}</pre>
+                    </div>
+                </div>
+
+                <!-- CSS Box Model with SVG Diagram -->
+                <div class="query-card bg-white rounded-2xl border border-blue-200 border-t-4 border-t-blue-600 p-5 shadow-sm" data-keywords="box model content padding border margin box-sizing border-box overflow display">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-lg text-slate-900">CSS Box Model &amp; <span class="font-mono-code text-blue-700">box-sizing</span></h3>
+                        <span class="px-2.5 py-0.5 rounded bg-blue-100 text-blue-800 text-xs font-bold">Box Model</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3">CSS में हर HTML Element एक rectangular box होता है जिसके 4 layers होते हैं। हमेशा <span class="font-mono-code font-bold text-blue-700">box-sizing: border-box;</span> लगाएँ ताकि padding और border से box की width न बढ़े।</p>
+                    <svg viewBox="0 0 420 205" class="w-full max-w-md mx-auto h-auto mb-3" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Margin -->
+                        <rect x="8" y="8" width="404" height="189" rx="10" fill="#fed7aa" stroke="#ea580c" stroke-width="2" stroke-dasharray="6,4"/>
+                        <text x="210" y="26" text-anchor="middle" fill="#9a3412" font-size="11" font-weight="800">MARGIN (Space outside border)</text>
+                        <!-- Border -->
+                        <rect x="38" y="36" width="344" height="135" rx="8" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+                        <text x="210" y="53" text-anchor="middle" fill="#854d0e" font-size="11" font-weight="800">BORDER (Visible outline)</text>
+                        <!-- Padding -->
+                        <rect x="68" y="62" width="284" height="84" rx="6" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/>
+                        <text x="210" y="79" text-anchor="middle" fill="#166534" font-size="11" font-weight="800">PADDING (Space inside border)</text>
+                        <!-- Content -->
+                        <rect x="108" y="88" width="204" height="40" rx="5" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
+                        <text x="210" y="112" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="800">CONTENT (Text / Image)</text>
+                    </svg>
+                    <div class="code-box">
+                        <div class="code-header"><span>CSS3</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="code-pre">* { box-sizing: border-box; } /* Recommended reset */
+.box {
+    width: 240px; padding: 16px; border: 2px solid #2563eb;
+    margin: 20px auto; overflow: hidden; display: inline-block;
+}</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Complete CSS Selectors Table -->
+            <div class="query-card bg-white rounded-2xl border border-blue-200 p-5 shadow-sm" data-keywords="css selectors universal element class id grouping descendant child adjacent general sibling attribute pseudo-class hover focus active first-child last-child nth-child not pseudo-element before after placeholder selection">
+                <h3 class="font-bold text-lg text-slate-900 mb-3"><i class="fa-solid fa-crosshairs text-blue-600 mr-2"></i>Complete CSS Selectors, Pseudo-Classes &amp; Pseudo-Elements</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs sm:text-sm text-left border-collapse rounded-xl overflow-hidden">
+                        <thead>
+                            <tr class="bg-blue-700 text-white">
+                                <th class="p-2.5">Selector</th>
+                                <th class="p-2.5">Example</th>
+                                <th class="p-2.5">What It Selects (Hindi Explanation)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr class="bg-white"><td class="p-2.5 font-bold">Universal / Element</td><td class="p-2.5 font-mono-code text-blue-700">* , p , h1</td><td class="p-2.5"><span class="font-mono-code">*</span> page के सभी elements को, और <span class="font-mono-code">p</span> सभी paragraphs को select करता है।</td></tr>
+                            <tr class="bg-slate-50"><td class="p-2.5 font-bold">Class &amp; ID</td><td class="p-2.5 font-mono-code text-blue-700">.card , #header</td><td class="p-2.5"><span class="font-mono-code">.</span> Class के लिए (reusable) और <span class="font-mono-code">#</span> unique ID के लिए।</td></tr>
+                            <tr class="bg-white"><td class="p-2.5 font-bold">Grouping</td><td class="p-2.5 font-mono-code text-blue-700">h1, h2, p</td><td class="p-2.5">एक साथ multiple selectors पर same style लगाने के लिए।</td></tr>
+                            <tr class="bg-slate-50"><td class="p-2.5 font-bold">Descendant &amp; Child</td><td class="p-2.5 font-mono-code text-blue-700">div p , div &gt; p</td><td class="p-2.5"><span class="font-mono-code">div p</span> अंदर के सभी <span class="font-mono-code">p</span> को, और <span class="font-mono-code">div &gt; p</span> केवल direct child <span class="font-mono-code">p</span> को।</td></tr>
+                            <tr class="bg-white"><td class="p-2.5 font-bold">Siblings (+ and ~)</td><td class="p-2.5 font-mono-code text-blue-700">h2 + p , h2 ~ p</td><td class="p-2.5"><span class="font-mono-code">+</span> ठीक बाद वाले एक sibling को, और <span class="font-mono-code">~</span> बाद के सभी siblings को।</td></tr>
+                            <tr class="bg-slate-50"><td class="p-2.5 font-bold">Attribute Selector</td><td class="p-2.5 font-mono-code text-blue-700">input[type="text"]</td><td class="p-2.5">किसी specific attribute और उसकी value वाले elements को select करता है।</td></tr>
+                            <tr class="bg-white"><td class="p-2.5 font-bold">Pseudo-Classes (:)</td><td class="p-2.5 font-mono-code text-blue-700">:hover, :focus, :active, :first-child, :last-child, :nth-child(even), :not(.off)</td><td class="p-2.5">Element की special state (mouse hover, click, input focus) या position के आधार पर style लगाता है।</td></tr>
+                            <tr class="bg-slate-50"><td class="p-2.5 font-bold">Pseudo-Elements (::)</td><td class="p-2.5 font-mono-code text-blue-700">::before, ::after, ::placeholder, ::selection</td><td class="p-2.5">Element के किसी खास हिस्से (जैसे पहले/बाद में content जोड़ना या selected text का color बदलना) को style करता है।</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SECTION 6: CSS LAYOUT — POSITION, FLEXBOX, GRID & RESPONSIVE (PURPLE)
+             ===================================================== -->
+        <section id="sec-css-layout" data-section="css-layout" class="cheat-section scroll-mt-36">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b-2 border-purple-600">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-purple-600 text-white flex items-center justify-center font-extrabold shadow">6</span>
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-slate-900">CSS Layout: Position, Flexbox, Grid &amp; Responsive Design</h2>
+                        <p class="text-sm text-slate-600">Modern websites बनाने के लिए Positioning, 1D Flexbox, 2D CSS Grid, CSS Variables और Media Queries।</p>
+                    </div>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-bold">PURPLE • LAYOUTS</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <!-- CSS Position -->
+                <div class="query-card bg-white rounded-2xl border border-purple-200 border-l-4 border-l-purple-600 p-5 shadow-sm" data-keywords="position static relative absolute fixed sticky z-index">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-lg text-slate-900">CSS Position &amp; z-index</h3>
+                        <span class="px-2.5 py-0.5 rounded bg-purple-100 text-purple-800 text-xs font-bold">Positioning</span>
+                    </div>
+                    <ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 mb-3 list-disc pl-5">
+                        <li><strong>static:</strong> Default position (<span class="font-mono-code">top/left</span> काम नहीं करते)।</li>
+                        <li><strong>relative:</strong> अपनी normal जगह से थोड़ा खिसकाने के लिए।</li>
+                        <li><strong>absolute:</strong> अपने nearest positioned parent के हिसाब से fix होता है।</li>
+                        <li><strong>fixed:</strong> Screen (viewport) पर chipak जाता है (scroll करने पर भी नहीं हिलता)।</li>
+                        <li><strong>sticky:</strong> Scroll करने पर एक limit के बाद top पर चिपक जाता है (जैसे Navbar)।</li>
+                        <li><strong>z-index:</strong> Overlapping elements में कौन ऊपर दिखेगा, यह तय करता है।</li>
+                    </ul>
+                    <div class="code-box">
+                        <div class="code-header"><span>CSS3</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="code-pre">.navbar { position: sticky; top: 0; z-index: 50; }
+.badge  { position: absolute; top: -8px; right: -8px; }</pre>
+                    </div>
+                </div>
+
+                <!-- CSS Variables & Responsive Media Queries -->
+                <div class="query-card bg-white rounded-2xl border border-purple-200 border-l-4 border-l-purple-600 p-5 shadow-sm" data-keywords="css variables root custom properties media queries responsive rem em vw vh max-width min-width">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-lg text-slate-900">CSS Variables &amp; Responsive Media Queries</h3>
+                        <span class="px-2.5 py-0.5 rounded bg-purple-100 text-purple-800 text-xs font-bold">Responsive</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3"><strong>CSS Variables</strong> (<span class="font-mono-code">:root</span>) से theme colors एक जगह से बदल सकते हैं। Mobile/Tablet के लिए <span class="font-mono-code">@media</span> और relative units (<span class="font-mono-code">rem, em, vw, vh, %</span>) use करें।</p>
+                    <div class="code-box">
+                        <div class="code-header"><span>CSS3</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="code-pre">:root {
+    --primary: #4f46e5;
+    --radius: 0.75rem;
+}
+.btn { background: var(--primary); border-radius: var(--radius); }
+
+/* Mobile Responsive Rule (screens up to 768px) */
+@media (max-width: 768px) {
+    .container { flex-direction: column; padding: 1rem; }
+}</pre>
+                    </div>
+                </div>
+
+                <!-- Flexbox Cheat Sheet -->
+                <div class="query-card bg-white rounded-2xl border border-purple-200 border-l-4 border-l-purple-600 p-5 shadow-sm" data-keywords="flexbox display flex flex-direction justify-content align-items flex-wrap gap flex-grow shrink basis align-self">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-lg text-slate-900">Flexbox Cheat Sheet (1D Layout)</h3>
+                        <span class="px-2.5 py-0.5 rounded bg-purple-100 text-purple-800 text-xs font-bold">Flexbox</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3"><strong>Flexbox</strong> एक direction (Row या Column) में items को align और center करने के लिए सबसे आसान layout system है।</p>
+                    <!-- Visual Mini Flexbox Demo -->
+                    <div class="bg-purple-50 border border-purple-200 rounded-xl p-3 mb-3">
+                        <div class="text-xs font-bold text-purple-800 mb-2">Visual: <span class="font-mono-code">justify-content: space-between; align-items: center;</span></div>
+                        <div class="flex justify-between items-center bg-white p-2 rounded-lg border border-purple-200">
+                            <span class="px-3 py-1 bg-purple-600 text-white rounded font-bold text-xs">Item 1</span>
+                            <span class="px-3 py-2 bg-indigo-600 text-white rounded font-bold text-xs">Item 2</span>
+                            <span class="px-3 py-1 bg-fuchsia-600 text-white rounded font-bold text-xs">Item 3</span>
+                        </div>
+                    </div>
+                    <div class="code-box">
+                        <div class="code-header"><span>CSS3</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="code-pre">.flex-parent {
+    display: flex;
+    flex-direction: row;          /* row | column */
+    justify-content: center;      /* Main axis: flex-start | space-between | center */
+    align-items: center;          /* Cross axis: stretch | center | flex-end */
+    flex-wrap: wrap;              /* Wrap items on smaller screens */
+    gap: 16px;
+}
+.flex-child { flex: 1 1 200px; align-self: flex-start; }</pre>
+                    </div>
+                </div>
+
+                <!-- CSS Grid Cheat Sheet -->
+                <div class="query-card bg-white rounded-2xl border border-purple-200 border-l-4 border-l-purple-600 p-5 shadow-sm" data-keywords="css grid display grid grid-template-columns repeat auto-fit minmax fr gap grid-column grid-row place-items">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-lg text-slate-900">CSS Grid Cheat Sheet (2D Layout)</h3>
+                        <span class="px-2.5 py-0.5 rounded bg-purple-100 text-purple-800 text-xs font-bold">CSS Grid</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3"><strong>CSS Grid</strong> एक साथ Rows और Columns (2D) control करता है। <span class="font-mono-code">repeat(auto-fit, minmax(220px, 1fr))</span> से बिना media query के responsive card grid बन जाता है!</p>
+                    <div class="code-box">
+                        <div class="code-header"><span>CSS3</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="code-pre">.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    place-items: center;          /* Centers both vertically &amp; horizontally */
+}
+.featured-card {
+    grid-column: span 2;          /* Spans across 2 columns */
+    grid-row: 1 / 3;              /* Spans from row line 1 to 3 */
+}</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SECTION 7: CSS HOVER EFFECTS, TRANSFORMS & TRANSITIONS (PINK/ROSE)
+             ===================================================== -->
+        <section id="sec-css-hover" data-section="css-hover" class="cheat-section scroll-mt-36">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b-2 border-pink-500">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-pink-600 text-white flex items-center justify-center font-extrabold shadow">7</span>
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-slate-900">CSS Hover Effects, Transforms &amp; Transitions</h2>
+                        <p class="text-sm text-slate-600">Transition properties, Transform functions और <strong>6 Live Interactive Hover Demos</strong> — नीचे दिए गए cards पर mouse ले जाकर live effect देखें!</p>
+                    </div>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-pink-100 text-pink-800 text-xs font-bold">PINK • LIVE HOVER DEMOS</span>
+            </div>
+
+            <!-- Transition & Transform Reference -->
+            <div class="query-card bg-white rounded-2xl border border-pink-200 border-l-4 border-l-pink-600 p-5 shadow-sm mb-6" data-keywords="transition property duration timing-function delay shorthand transform translate scale rotate skew translate3d">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                        <h3 class="font-bold text-lg text-slate-900 mb-2">CSS Transition Properties</h3>
+                        <p class="text-sm text-slate-600 mb-2"><strong>Transition</strong> किसी भी CSS property के बदलाव (जैसे <span class="font-mono-code">:hover</span> पर color या size बदलना) को झटके के बजाय <strong>smooth</strong> बना देता है:</p>
+                        <ul class="text-xs sm:text-sm text-slate-700 space-y-1 list-disc pl-5">
+                            <li><span class="font-mono-code text-pink-700 font-semibold">transition-property</span>: किस property पर लागू हो (<span class="font-mono-code">all, transform, background</span>)</li>
+                            <li><span class="font-mono-code text-pink-700 font-semibold">transition-duration</span>: कितना समय लगे (<span class="font-mono-code">0.3s, 400ms</span>)</li>
+                            <li><span class="font-mono-code text-pink-700 font-semibold">transition-timing-function</span>: speed curve (<span class="font-mono-code">ease, linear, ease-in-out</span>)</li>
+                            <li><span class="font-mono-code text-pink-700 font-semibold">transition-delay</span>: कितनी देर बाद शुरू हो (<span class="font-mono-code">0.1s</span>)</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg text-slate-900 mb-2">CSS Transform Functions</h3>
+                        <div class="code-box">
+                            <div class="code-header"><span>CSS3 Shorthand &amp; Transforms</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                            <pre class="code-pre">/* Transition Shorthand: property duration timing delay */
+.element { transition: transform 0.3s ease-in-out 0s; }
+
+/* Common Transform Functions */
+.move   { transform: translate(20px, -10px); }
+.zoom   { transform: scale(1.1); }
+.turn   { transform: rotate(15deg); }
+.tilt   { transform: skew(10deg, 5deg); }
+.gpu-3d { transform: translate3d(0, -8px, 0); }</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6 LIVE INTERACTIVE HOVER DEMOS -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Hover Demo 1: Scale & Lift Card -->
+                <div class="query-card bg-white rounded-2xl border border-pink-200 p-5 shadow-sm flex flex-col justify-between" data-keywords="hover scale lift card transform translatey box-shadow">
+                    <div>
+                        <h4 class="font-bold text-base text-slate-900 mb-3">1. Smooth Scale &amp; Lift Card</h4>
+                        <div class="py-5 flex justify-center bg-pink-50/50 rounded-xl mb-3">
+                            <div class="demo-lift-card bg-white border border-pink-200 rounded-xl px-6 py-4 text-center cursor-pointer shadow-sm">
+                                <i class="fa-solid fa-rocket text-pink-600 text-2xl mb-1"></i>
+                                <div class="font-bold text-sm text-slate-800">Hover Me!</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="code-box">
+                        <div class="code-header"><span>CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="code-pre">.lift-card { transition: transform 0.3s, box-shadow 0.3s; }
+.lift-card:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 16px 30px rgba(236,72,153,0.35);
+}</pre>
+                    </div>
+                </div>
+
+                <!-- Hover Demo 2: Neon Glow Button -->
+                <div class="query-card bg-white rounded-2xl border border-pink-200 p-5 shadow-sm flex flex-col justify-between" data-keywords="hover neon glow button box-shadow">
+                    <div>
+                        <h4 class="font-bold text-base text-slate-900 mb-3">2. Neon Glow Button</h4>
+                        <div class="py-6 flex justify-center bg-slate-900 rounded-xl mb-3">
+                            <button class="demo-neon-btn cursor-pointer">Hover Neon</button>
+                        </div>
+                    </div>
+                    <div class="code-box">
+                        <div class="code-header"><span>CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="code-pre">.neon-btn { border: 2px solid #38bdf8; color: #38bdf8; transition: 0.3s; }
+.neon-btn:hover {
+    background: #38bdf8; color: #0f172a;
+    box-shadow: 0 0 18px #38bdf8, 0 0 36px #38bdf8;
+}</pre>
+                    </div>
+                </div>
+
+                <!-- Hover Demo 3: Sliding Underline Link -->
+                <div class="query-card bg-white rounded-2xl border border-pink-200 p-5 shadow-sm flex flex-col justify-between" data-keywords="hover underline link pseudo-element after width">
+                    <div>
+                        <h4 class="font-bold text-base text-slate-900 mb-3">3. Sliding Underline Link</h4>
+                        <div class="py-7 flex justify-center bg-rose-50/60 rounded-xl mb-3">
+                            <a href="javascript:void(0)" class="demo-underline-link text-lg">Hover Over This Link</a>
+                        </div>
+                    </div>
+                    <div class="code-box">
+                        <div class="code-header"><span>CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="code-pre">.link { position: relative; }
+.link::after {
+    content: ""; position: absolute; left: 0; bottom: 0;
+    width: 0; height: 3px; background: #f43f5e; transition: width 0.35s;
+}
+.link:hover::after { width: 100%; }</pre>
+                    </div>
+                </div>
+
+                <!-- Hover Demo 4: 3D Card Flip -->
+                <div class="query-card bg-white rounded-2xl border border-pink-200 p-5 shadow-sm flex flex-col justify-between" data-keywords="hover 3d card flip rotatey perspective backface-visibility">
+                    <div>
+                        <h4 class="font-bold text-base text-slate-900 mb-3">4. 3D Card Flip on Hover</h4>
+                        <div class="py-4 flex justify-center bg-pink-50/50 rounded-xl mb-3">
+                            <div class="flip-scene cursor-pointer">
+                                <div class="flip-inner">
+                                    <div class="flip-face flip-front">Front Side (Hover)</div>
+                                    <div class="flip-face flip-back">Back Side!</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="code-box">
+                        <div class="code-header"><span>CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="code-pre">.scene { perspective: 800px; }
+.inner { transition: transform 0.6s; transform-style: preserve-3d; }
+.scene:hover .inner { transform: rotateY(180deg); }
+.back { transform: rotateY(180deg); backface-visibility: hidden; }</pre>
+                    </div>
+                </div>
+
+                <!-- Hover Demo 5: Gradient Slide Button -->
+                <div class="query-card bg-white rounded-2xl border border-pink-200 p-5 shadow-sm flex flex-col justify-between" data-keywords="hover gradient slide button background-position">
+                    <div>
+                        <h4 class="font-bold text-base text-slate-900 mb-3">5. Gradient Slide Button</h4>
+                        <div class="py-6 flex justify-center bg-slate-50 rounded-xl mb-3">
+                            <button class="demo-grad-btn cursor-pointer shadow">Slide Gradient</button>
+                        </div>
+                    </div>
+                    <div class="code-box">
+                        <div class="code-header"><span>CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="code-pre">.grad-btn {
+    background: linear-gradient(90deg, #ec4899, #8b5cf6, #06b6d4);
+    background-size: 200% auto; transition: background-position 0.45s;
+}
+.grad-btn:hover { background-position: right center; }</pre>
+                    </div>
+                </div>
+
+                <!-- Hover Demo 6: Image Zoom & Overlay Reveal -->
+                <div class="query-card bg-white rounded-2xl border border-pink-200 p-5 shadow-sm flex flex-col justify-between" data-keywords="hover image zoom overlay reveal opacity scale">
+                    <div>
+                        <h4 class="font-bold text-base text-slate-900 mb-3">6. Image Zoom &amp; Overlay Reveal</h4>
+                        <div class="py-3 flex justify-center bg-slate-50 rounded-xl mb-3">
+                            <div class="demo-overlay-box cursor-pointer shadow">
+                                <div class="demo-overlay-bg"><i class="fa-solid fa-image text-3xl"></i></div>
+                                <div class="demo-overlay-caption">View Project Details</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="code-box">
+                        <div class="code-header"><span>CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="code-pre">.box { position: relative; overflow: hidden; }
+.box:hover img { transform: scale(1.18); }
+.overlay { opacity: 0; transition: opacity 0.35s; }
+.box:hover .overlay { opacity: 1; }</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SECTION 8: CSS KEYFRAME ANIMATIONS (INDIGO/VIOLET)
+             ===================================================== -->
+        <section id="sec-css-anim" data-section="css-anim" class="cheat-section scroll-mt-36">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b-2 border-indigo-600">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold shadow">8</span>
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-slate-900">CSS Keyframe Animations</h2>
+                        <p class="text-sm text-slate-600"><span class="font-mono-code">@keyframes</span> rules, सभी 8 Animation properties, Transition vs Animation तुलना और <strong>6 Live Animated Demos</strong>।</p>
+                    </div>
+                </div>
+                <button id="toggleAnimBtn" onclick="toggleAllAnimations()" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold inline-flex items-center gap-2 transition shadow">
+                    <i class="fa-solid fa-pause"></i> Pause All Animations
+                </button>
+            </div>
+
+            <!-- Keyframes & 8 Properties + Comparison -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
+                <div class="query-card bg-white rounded-2xl border border-indigo-200 border-l-4 border-l-indigo-600 p-5 shadow-sm" data-keywords="keyframes animation-name duration timing-function delay iteration-count direction fill-mode play-state shorthand">
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">@keyframes &amp; All 8 Animation Properties</h3>
+                    <p class="text-sm text-slate-600 mb-3"><strong>CSS Animation</strong> बिना hover के भी automatically और बार-बार (<span class="font-mono-code">infinite</span>) चल सकती है। Steps को <span class="font-mono-code">from/to</span> या <span class="font-mono-code">0%, 50%, 100%</span> में लिखते हैं।</p>
+                    <div class="code-box">
+                        <div class="code-header"><span>CSS3</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="code-pre">@keyframes slideFade {
+    0%   { opacity: 0; transform: translateY(20px); }
+    50%  { opacity: 0.7; }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.animated-box {
+    animation-name: slideFade;
+    animation-duration: 1.5s;
+    animation-timing-function: ease-in-out;
+    animation-delay: 0.2s;
+    animation-iteration-count: infinite;  /* or number e.g. 3 */
+    animation-direction: alternate;       /* normal | reverse | alternate */
+    animation-fill-mode: forwards;        /* none | forwards | backwards */
+    animation-play-state: running;        /* running | paused */
+
+    /* Shorthand */
+    animation: slideFade 1.5s ease-in-out 0.2s infinite alternate forwards;
+}</pre>
+                    </div>
+                </div>
+
+                <!-- Transition vs Animation Comparison -->
+                <div class="query-card bg-white rounded-2xl border border-indigo-200 border-l-4 border-l-violet-600 p-5 shadow-sm" data-keywords="css transition vs animation comparison difference">
+                    <h3 class="font-bold text-lg text-slate-900 mb-3">CSS Transition vs CSS Animation</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs sm:text-sm text-left border-collapse rounded-xl overflow-hidden">
+                            <thead>
+                                <tr class="bg-indigo-700 text-white">
+                                    <th class="p-2.5">Feature</th>
+                                    <th class="p-2.5">CSS Transition</th>
+                                    <th class="p-2.5">CSS Animation</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200">
+                                <tr class="bg-white"><td class="p-2.5 font-bold">Trigger</td><td class="p-2.5">Trigger ज़रूरी है (<span class="font-mono-code">:hover, :focus</span>)</td><td class="p-2.5">Page load पर <strong>automatically</strong> चल सकती है</td></tr>
+                                <tr class="bg-slate-50"><td class="p-2.5 font-bold">Steps / States</td><td class="p-2.5">केवल 2 states (Start &rarr; End)</td><td class="p-2.5">कई intermediate steps (<span class="font-mono-code">0%, 25%, 50%, 100%</span>)</td></tr>
+                                <tr class="bg-white"><td class="p-2.5 font-bold">Looping</td><td class="p-2.5">केवल 1 बार चलता है</td><td class="p-2.5"><span class="font-mono-code">infinite</span> या कितनी भी बार loop हो सकता है</td></tr>
+                                <tr class="bg-slate-50"><td class="p-2.5 font-bold">Best Use</td><td class="p-2.5">Buttons, Links, Hover Cards</td><td class="p-2.5">Loaders, Spinners, Floating/Bounce effects</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6 LIVE ANIMATED SHOWCASE GALLERY -->
+            <div id="animGallery" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Anim 1: Bounce -->
+                <div class="query-card bg-white rounded-2xl border border-indigo-200 p-5 shadow-sm flex flex-col justify-between" data-keywords="animation bounce keyframes translatey">
+                    <div>
+                        <h4 class="font-bold text-base text-slate-900 mb-3">1. Bounce Effect</h4>
+                        <div class="h-28 flex items-center justify-center bg-indigo-50/60 rounded-xl mb-3">
+                            <div class="anim-item anim-bounce w-12 h-12 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 shadow-lg flex items-center justify-center text-white font-bold">
+                                <i class="fa-solid fa-basketball"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="code-box">
+                        <div class="code-header"><span>CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="code-pre">@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-18px); }
+}
+.ball { animation: bounce 1.1s ease-in-out infinite; }</pre>
+                    </div>
+                </div>
+
+                <!-- Anim 2: Pulse Ring -->
+                <div class="query-card bg-white rounded-2xl border border-indigo-200 p-5 shadow-sm flex flex-col justify-between" data-keywords="animation pulse heartbeat ring box-shadow">
+                    <div>
+                        <h4 class="font-bold text-base text-slate-900 mb-3">2. Pulse / Heartbeat Ring</h4>
+                        <div class="h-28 flex items-center justify-center bg-indigo-50/60 rounded-xl mb-3">
+                            <div class="anim-item anim-pulse w-12 h-12 rounded-full bg-indigo-600 flex items-center justify-center text-white">
+                                <i class="fa-solid fa-heart"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="code-box">
+                        <div class="code-header"><span>CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="code-pre">@keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(99,102,241,0.7); }
+    70%  { box-shadow: 0 0 0 16px rgba(99,102,241,0); }
+    100% { box-shadow: 0 0 0 0 rgba(99,102,241,0); }
+}
+.ring { animation: pulse 1.6s ease-out infinite; }</pre>
+                    </div>
+                </div>
+
+                <!-- Anim 3: Spinner Loader -->
+                <div class="query-card bg-white rounded-2xl border border-indigo-200 p-5 shadow-sm flex flex-col justify-between" data-keywords="animation spinner loader rotate 360deg">
+                    <div>
+                        <h4 class="font-bold text-base text-slate-900 mb-3">3. Spinner Loader</h4>
+                        <div class="h-28 flex items-center justify-center bg-indigo-50/60 rounded-xl mb-3">
+                            <div class="anim-item anim-spin w-12 h-12 rounded-full border-4 border-indigo-200 border-t-indigo-600"></div>
+                        </div>
+                    </div>
+                    <div class="code-box">
+                        <div class="code-header"><span>CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="code-pre">@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+.loader {
+    border: 4px solid #c7d2fe; border-top-color: #4f46e5;
+    border-radius: 50%; animation: spin 1s linear infinite;
+}</pre>
+                    </div>
+                </div>
+
+                <!-- Anim 4: Floating Card -->
+                <div class="query-card bg-white rounded-2xl border border-indigo-200 p-5 shadow-sm flex flex-col justify-between" data-keywords="animation floating card smooth translatey">
+                    <div>
+                        <h4 class="font-bold text-base text-slate-900 mb-3">4. Floating Card</h4>
+                        <div class="h-28 flex items-center justify-center bg-indigo-50/60 rounded-xl mb-3">
+                            <div class="anim-item anim-float bg-white border border-indigo-200 px-5 py-2.5 rounded-xl shadow-md font-bold text-indigo-700 text-sm">
+                                <i class="fa-solid fa-cloud mr-1"></i> Floating UI
+                            </div>
+                        </div>
+                    </div>
+                    <div class="code-box">
+                        <div class="code-header"><span>CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="code-pre">@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50%      { transform: translateY(-12px); }
+}
+.float-card { animation: float 2.4s ease-in-out infinite; }</pre>
+                    </div>
+                </div>
+
+                <!-- Anim 5: Error Shake -->
+                <div class="query-card bg-white rounded-2xl border border-indigo-200 p-5 shadow-sm flex flex-col justify-between" data-keywords="animation error shake translatex">
+                    <div>
+                        <h4 class="font-bold text-base text-slate-900 mb-3">5. Error Shake Effect</h4>
+                        <div class="h-28 flex items-center justify-center bg-rose-50/60 rounded-xl mb-3">
+                            <div class="anim-item anim-shake bg-rose-600 text-white px-4 py-2 rounded-lg font-bold text-xs shadow">
+                                <i class="fa-solid fa-circle-exclamation mr-1"></i> Invalid Password!
+                            </div>
+                        </div>
+                    </div>
+                    <div class="code-box">
+                        <div class="code-header"><span>CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="code-pre">@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-7px); }
+    40%, 80% { transform: translateX(7px); }
+}
+.error-box { animation: shake 0.9s ease-in-out infinite; }</pre>
+                    </div>
+                </div>
+
+                <!-- Anim 6: Gradient Wave -->
+                <div class="query-card bg-white rounded-2xl border border-indigo-200 p-5 shadow-sm flex flex-col justify-between" data-keywords="animation gradient background wave background-position">
+                    <div>
+                        <h4 class="font-bold text-base text-slate-900 mb-3">6. Animated Gradient Wave</h4>
+                        <div class="h-28 flex items-center justify-center bg-slate-100 rounded-xl mb-3 p-3">
+                            <div class="anim-item anim-gradwave w-full h-full rounded-xl flex items-center justify-center text-white font-extrabold text-sm shadow">
+                                Live Gradient Wave
+                            </div>
+                        </div>
+                    </div>
+                    <div class="code-box">
+                        <div class="code-header"><span>CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <pre class="code-pre">@keyframes gradWave {
+    0%, 100% { background-position: 0% 50%; }
+    50%      { background-position: 100% 50%; }
+}
+.wave { background-size: 300% 300%; animation: gradWave 3.5s ease infinite; }</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SECTION 9: INTERACTIVE LIVE CSS HOVER & ANIMATION STUDIO
+             ===================================================== -->
+        <section id="sec-live-studio" data-section="live-studio" class="cheat-section scroll-mt-36">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b-2 border-sky-500">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white flex items-center justify-center font-extrabold shadow">
+                        <i class="fa-solid fa-sliders"></i>
+                    </span>
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-slate-900">Interactive Live CSS Hover, Transform &amp; Animation Studio</h2>
+                        <p class="text-sm text-slate-600">नीचे दिए गए controls से अपना custom hover और animation effect बनाएँ, live preview पर hover करें और ready-made HTML + CSS code copy करें!</p>
+                    </div>
+                </div>
+                <button onclick="resetStudio()" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold inline-flex items-center gap-2 transition shadow">
+                    <i class="fa-solid fa-rotate-left"></i> Reset Studio
+                </button>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-md overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                <!-- Controls Column -->
+                <div class="lg:col-span-5 p-6 border-b lg:border-b-0 lg:border-r border-slate-200 space-y-4 bg-slate-50/70">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Background Gradient Preset</label>
+                        <select id="stBg" onchange="updateStudio()" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white font-medium">
+                            <option value="linear-gradient(135deg, #2563eb, #7c3aed)">Royal Blue &rarr; Purple</option>
+                            <option value="linear-gradient(135deg, #ec4899, #f97316)">Pink &rarr; Sunset Orange</option>
+                            <option value="linear-gradient(135deg, #0d9488, #0284c7)">Teal &rarr; Ocean Sky</option>
+                            <option value="linear-gradient(135deg, #16a34a, #059669)">Emerald Green</option>
+                            <option value="#0f172a">Midnight Dark</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                            <span>Border Radius</span><span id="valRadius" class="text-indigo-600">16px</span>
+                        </div>
+                        <input type="range" id="stRadius" min="0" max="60" value="16" oninput="updateStudio()" class="w-full accent-indigo-600">
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                            <span>Hover Scale</span><span id="valScale" class="text-indigo-600">1.12</span>
+                        </div>
+                        <input type="range" id="stScale" min="0.85" max="1.35" step="0.01" value="1.12" oninput="updateStudio()" class="w-full accent-indigo-600">
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                            <span>Hover Rotate</span><span id="valRotate" class="text-indigo-600">6deg</span>
+                        </div>
+                        <input type="range" id="stRotate" min="-25" max="25" value="6" oninput="updateStudio()" class="w-full accent-indigo-600">
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                            <span>Transition Duration</span><span id="valDur" class="text-indigo-600">0.35s</span>
+                        </div>
+                        <input type="range" id="stDur" min="0.1" max="1.2" step="0.05" value="0.35" oninput="updateStudio()" class="w-full accent-indigo-600">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 items-center pt-1">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Keyframe Animation</label>
+                            <select id="stAnim" onchange="updateStudio()" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm bg-white font-medium">
+                                <option value="none">None</option>
+                                <option value="anim-bounce">Bounce</option>
+                                <option value="anim-pulse">Pulse</option>
+                                <option value="anim-float">Float</option>
+                                <option value="anim-spin">Spin</option>
+                                <option value="anim-shake">Shake</option>
+                            </select>
+                        </div>
+                        <label class="flex items-center gap-2 text-sm font-bold text-slate-700 mt-5 cursor-pointer">
+                            <input type="checkbox" id="stShadow" checked onchange="updateStudio()" class="w-4 h-4 accent-indigo-600 rounded">
+                            Enable Box Shadow
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Live Preview & Generated Code Column -->
+                <div class="lg:col-span-7 p-6 flex flex-col justify-between gap-5">
+                    <!-- Preview Stage -->
+                    <div class="bg-slate-100 border-2 border-dashed border-slate-300 rounded-2xl h-48 flex flex-col items-center justify-center relative">
+                        <span class="absolute top-2.5 left-3.5 text-xs font-bold text-slate-500 uppercase"><i class="fa-solid fa-eye mr-1"></i> Live Preview (Hover the Box!)</span>
+                        <div id="studioBox" class="w-44 h-24 text-white font-extrabold text-base flex items-center justify-center cursor-pointer select-none">
+                            Hover Me!
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Generated Code -->
+                    <div class="code-box">
+                        <div class="code-header">
+                            <span>Generated HTML + CSS</span>
+                            <button class="copy-btn" onclick="copyStudioCode(this)"><i class="fa-regular fa-copy"></i> Copy Code</button>
+                        </div>
+                        <pre id="studioCodeOutput" class="code-pre"></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================
+         FOOTER (Author: Aakash Sen)
+         ========================================================= -->
+    <footer class="bg-white border-t border-slate-200 mt-10 py-7 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-600">
+            <div class="font-bold text-slate-800 flex items-center gap-2">
+                <i class="fa-solid fa-laptop-code text-indigo-600"></i> Author: Aakash Sen
+            </div>
+            <div>
+                <a href="https://bitsvedas.github.io/bitveda/" target="_blank" class="text-indigo-600 hover:text-indigo-800 font-semibold transition">
+                    <i class="fa-solid fa-globe mr-1"></i> BitVedas Study Portal
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         JAVASCRIPT: COPY, SEARCH, CATEGORY FILTER, ANIMATIONS & LIVE STUDIO
+         ========================================================= -->
+    <script>
+        /* ---------------- 1. COPY TO CLIPBOARD (iFrame Safe) ---------------- */
+        function copyTextHelper(text, btn) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                btn.classList.add('copied');
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+                setTimeout(() => {
+                    btn.classList.remove('copied');
+                    btn.innerHTML = '<i class="fa-regular fa-copy"></i> Copy';
+                }, 1600);
+            } catch (err) {
+                btn.innerHTML = 'Copy Failed';
+            }
+            document.body.removeChild(ta);
+        }
+
+        function copyCode(btn) {
+            const pre = btn.closest('.code-box').querySelector('pre.code-pre');
+            copyTextHelper(pre.innerText.trim(), btn);
+        }
+
+        function copyStudioCode(btn) {
+            const text = document.getElementById('studioCodeOutput').innerText.trim();
+            copyTextHelper(text, btn);
+        }
+
+        /* ---------------- 2. CATEGORY FILTER & REAL-TIME SEARCH ---------------- */
+        let activeCategory = 'all';
+
+        function setCategory(cat, btnEl) {
+            activeCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            btnEl.classList.add('active');
+            applyFilters();
+
+            if (cat !== 'all') {
+                const target = document.querySelector(`[data-section="${cat}"]`);
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            const clearBtn = document.getElementById('clearSearchBtn');
+            const statusEl = document.getElementById('searchStatus');
+            const noResults = document.getElementById('noResultsBox');
+
+            clearBtn.classList.toggle('hidden', query === '');
+
+            let totalVisible = 0;
+            document.querySelectorAll('.cheat-section').forEach(sec => {
+                const secCat = sec.getAttribute('data-section');
+                if (activeCategory !== 'all' && activeCategory !== secCat) {
+                    sec.style.display = 'none';
+                    return;
+                }
+
+                if (secCat === 'live-studio') {
+                    const match = query === '' || 'live studio playground hover transform scale rotate animation interactive'.includes(query);
+                    sec.style.display = match ? 'block' : 'none';
+                    if (match) totalVisible++;
+                    return;
+                }
+
+                const cards = sec.querySelectorAll('.query-card');
+                let visibleInSec = 0;
+                cards.forEach(card => {
+                    const haystack = (card.innerText + ' ' + (card.getAttribute('data-keywords') || '')).toLowerCase();
+                    if (query === '' || haystack.includes(query)) {
+                        card.style.display = '';
+                        visibleInSec++;
+                        totalVisible++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                sec.style.display = (visibleInSec > 0) ? 'block' : 'none';
+            });
+
+            if (query !== '') {
+                statusEl.classList.remove('hidden');
+                statusEl.innerText = `Showing ${totalVisible} matching card(s) for "${query}"`;
+            } else {
+                statusEl.classList.add('hidden');
+            }
+            noResults.classList.toggle('hidden', totalVisible > 0);
+        }
+
+        /* ---------------- 3. PAUSE / PLAY ALL ANIMATIONS ---------------- */
+        let animPaused = false;
+        function toggleAllAnimations() {
+            animPaused = !animPaused;
+            const gallery = document.getElementById('animGallery');
+            const btn = document.getElementById('toggleAnimBtn');
+            gallery.classList.toggle('animations-paused', animPaused);
+            if (animPaused) {
+                btn.innerHTML = '<i class="fa-solid fa-play"></i> Play All Animations';
+                btn.classList.replace('bg-indigo-600', 'bg-emerald-600');
+                btn.classList.replace('hover:bg-indigo-700', 'hover:bg-emerald-700');
+            } else {
+                btn.innerHTML = '<i class="fa-solid fa-pause"></i> Pause All Animations';
+                btn.classList.replace('bg-emerald-600', 'bg-indigo-600');
+                btn.classList.replace('hover:bg-emerald-700', 'hover:bg-indigo-700');
+            }
+        }
+
+        /* ---------------- 4. LIVE CSS HOVER & ANIMATION STUDIO ---------------- */
+        function updateStudio() {
+            const bg = document.getElementById('stBg').value;
+            const radius = document.getElementById('stRadius').value;
+            const scale = document.getElementById('stScale').value;
+            const rotate = document.getElementById('stRotate').value;
+            const dur = document.getElementById('stDur').value;
+            const anim = document.getElementById('stAnim').value;
+            const shadow = document.getElementById('stShadow').checked;
+
+            document.getElementById('valRadius').innerText = radius + 'px';
+            document.getElementById('valScale').innerText = scale;
+            document.getElementById('valRotate').innerText = rotate + 'deg';
+            document.getElementById('valDur').innerText = dur + 's';
+
+            const box = document.getElementById('studioBox');
+            box.style.background = bg;
+            box.style.borderRadius = radius + 'px';
+            box.style.boxShadow = shadow ? '0 14px 28px rgba(15, 23, 42, 0.25)' : 'none';
+            box.style.setProperty('--st-scale', scale);
+            box.style.setProperty('--st-rotate', rotate + 'deg');
+            box.style.setProperty('--st-dur', dur + 's');
+
+            box.classList.remove('anim-bounce', 'anim-pulse', 'anim-float', 'anim-spin', 'anim-shake');
+            if (anim !== 'none') box.classList.add(anim);
+
+            const animMap = {
+                'anim-bounce': 'bounce 1.1s ease-in-out infinite',
+                'anim-pulse': 'pulse 1.6s ease-out infinite',
+                'anim-float': 'float 2.4s ease-in-out infinite',
+                'anim-spin': 'spin 1.1s linear infinite',
+                'anim-shake': 'shake 0.9s ease-in-out infinite'
+            };
+
+            const animLine = anim !== 'none' ? `\n    animation: ${animMap[anim]};` : '';
+            const shadowLine = shadow ? `\n    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.25);` : '';
+
+            const generated =
+`<!-- HTML -->
+<div class="custom-box">Hover Me!</div>
+
+/* CSS */
+.custom-box {
+    background: ${bg};
+    border-radius: ${radius}px;${shadowLine}
+    transition: transform ${dur}s ease;${animLine}
+}
+.custom-box:hover {
+    transform: scale(${scale}) rotate(${rotate}deg);
+}`;
+            document.getElementById('studioCodeOutput').innerText = generated;
+        }
+
+        function resetStudio() {
+            document.getElementById('stBg').selectedIndex = 0;
+            document.getElementById('stRadius').value = 16;
+            document.getElementById('stScale').value = 1.12;
+            document.getElementById('stRotate').value = 6;
+            document.getElementById('stDur').value = 0.35;
+            document.getElementById('stAnim').value = 'none';
+            document.getElementById('stShadow').checked = true;
+            updateStudio();
+        }
+
+        window.onload = function () {
+            updateStudio();
+        };
+    </script>
+</body>
+</html>
